@@ -1,6 +1,9 @@
 # DứaTex OS – bản demo nền tảng số
 
-Nền tảng số theo **LÔ** cho cúi ghép xơ lá dứa: phiếu lá → lô xơ thô → kiện → thùng cúi → đơn hàng. Bản demo kể hành trình một lô qua 7 cảnh: 5 cảnh vận hành (90 giây) và 2 cảnh AI thúc đẩy bán hàng (kịch bản: [`demo/KICH_BAN_DEMO.md`](demo/KICH_BAN_DEMO.md)).
+Nền tảng số theo **LÔ** cho cúi ghép xơ lá dứa: phiếu lá → lô xơ thô → kiện → thùng cúi → đơn hàng. Bản demo có hai lớp:
+
+- **Trang chính `/` – hành trình 3D.** Người xem cuộn qua 10 chương, đi cùng *một ki-lô-gam cúi* từ ruộng dứa tới nhà máy sợi. Một sân khấu WebGL dựng từ ~26.000 hạt biến hình theo từng công đoạn: cây dứa → ruộng → lá → máy tách xơ → bó xơ → thùng cúi → mã QR (QR thật, trỏ tới hồ sơ lô mẫu) → cuộn sợi. Bên phải là "sổ lô" ghi thêm một dòng mỗi công đoạn. Cuối trang có phần kinh tế (lãi gộp 84.860 đ/kg, đổi tự làm ↔ mua xơ thô) và 7 cảnh demo.
+- **`/demo` – bảng demo.** 7 cảnh: 5 cảnh vận hành (90 giây) và 2 cảnh AI thúc đẩy bán hàng (kịch bản: [`demo/KICH_BAN_DEMO.md`](demo/KICH_BAN_DEMO.md)).
 
 > **Toàn bộ dữ liệu là mô phỏng**, sinh tất định từ giả định của `model/financial_model.py` (thông số năm 2030). Tên hộ, SĐT, tài khoản là dữ liệu giả. Mọi trang có dải "Dữ liệu mô phỏng".
 
@@ -16,7 +19,7 @@ npm run dev          # http://localhost:3000
 npm run dev:lan      # cho điện thoại cùng Wi-Fi quét QR (đặt PUBLIC_BASE_URL = IP LAN)
 ```
 
-Khi trình diễn nên dùng bản build: `npm run build && node scripts/dev-lan.mjs --prod`. Nút **"Đặt lại dữ liệu demo"** ở trang chính đưa mọi thứ về trạng thái ban đầu.
+Khi trình diễn nên dùng bản build: `npm run build && node scripts/dev-lan.mjs --prod`. Nút **"Đặt lại dữ liệu demo"** ở `/demo` (và cuối trang chính) đưa mọi thứ về trạng thái ban đầu.
 
 ## Kiểm thử
 
@@ -24,7 +27,7 @@ Khi trình diễn nên dùng bản build: `npm run build && node scripts/dev-lan
 |---|---|---|
 | `npm test` | 102 kiểm thử đơn vị/tích hợp (Vitest), gồm 26 cho AI | đạt |
 | `npm run typecheck` | TypeScript strict | sạch |
-| `npm run build && npm run e2e` | 60 kiểm tra đầu-cuối Playwright qua 7 cảnh (AI ở chế độ mô phỏng), chụp ảnh vào `demo/screenshots/` | đạt |
+| `npm run build && npm run e2e` | 81 kiểm tra đầu-cuối Playwright: hành trình 3D (từng chương ↔ hình 3D ↔ sổ lô, di động, giảm chuyển động) + 7 cảnh (AI ở chế độ mô phỏng); ảnh vào `demo/screenshots/` | đạt |
 | `npm run golden` | xuất lại `data/model_golden.json` từ mô hình Python | – |
 
 Kiểm thử bám số liệu:
@@ -33,10 +36,22 @@ Kiểm thử bám số liệu:
 - **Kịch bản cố ý:** trạm B vượt 200.000 đ/kg từ tuần 5 (đúng 4 cảnh báo); đúng 1 kiện đỏ ở "Xé – loại tạp"; chỉ máy chải 2 báo bất thường, trong tuần 7.
 - **Quy tắc:** bản ghi sản xuất append-only (trigger chặn UPDATE/DELETE ở 17 bảng, gồm phễu bán hàng, thư chào giá và nhật ký AI; sửa = bản ghi mới `supersedes`); hồ sơ lô công khai không lộ tên hộ/SĐT/tài khoản/giá thành; không ghi "đã cấp bằng"; không nhận "xơ có DPP".
 
+## Hành trình 3D (trang chính)
+
+| Phần | Cách làm |
+|---|---|
+| Mô hình 3D | `art/build_journey_assets.py` dựng bằng **Blender (bpy)** theo thủ tục: cây dứa (34 lá xếp góc vàng, quả có mắt xoắn 8/13), lá, máy tách xơ, thùng cúi, cuộn sợi. Xuất `public/models/journey.glb` (≈1,6 MB) và ảnh `public/journey/poster.jpg` (Cycles). Tạo lại: `pip install bpy` rồi `python art/build_journey_assets.py -- public/models/journey.glb --render public/journey/poster.jpg`. |
+| Sân khấu | `components/journey/stage.ts` (three.js): lấy mẫu bề mặt GLB thành hạt, shader trộn giữa hai hình theo tiến độ cuộn, nhiễu simplex lúc chuyển. Ruộng, bó xơ, đám bông hóa, QR dựng bằng mã. 12.000 hạt trên di động. |
+| Cuộn | Lenis + GSAP ScrollTrigger: chữ hiện theo dòng, số đếm, dải chữ chạy, đoạn 6 máy bông hóa cuộn ngang (`components/journey/Machines.tsx`: sơ đồ nét minh họa, không phải bản vẽ kỹ thuật). |
+| Số liệu | `lib/journey.ts` lấy từ mô hình (`lib/calc`) và hồ sơ lô mẫu trong CSDL; không có số gõ tay ngoài các số có nguồn ghi bên cạnh. |
+| Dự phòng | Không có WebGL → ảnh poster; `prefers-reduced-motion` → không hiệu ứng, số hiện ngay. |
+
 ## Kiến trúc
 
 ```
 app/                 Next.js 16 (App Router) – giao diện tiếng Việt
+  page.tsx           Trang chính: hành trình 3D (components/journey/*)
+  demo/              Bảng demo 7 cảnh
   tram/              Cảnh 1: ứng dụng trạm (PWA, hàng đợi IndexedDB khi mất mạng)
   nha-may/           Cảnh 2: cân bằng khối lượng (M1), giám sát máy (M3)
   lot/[code]         Cảnh 3: hồ sơ lô công khai; api/lot/[code] = gói dữ liệu lô JSON
@@ -48,6 +63,7 @@ app/                 Next.js 16 (App Router) – giao diện tiếng Việt
 lib/ai/              config, tools (chỉ đọc), guard (rào chắn), claude (SDK), copilot, sales, offer, lotQa, facts, log
 lib/calc/            Hàm thuần, có kiểm thử: kpi, finance, massBalance, co2, grading, anomaly, vietqr, network
 lib/db/              node:sqlite: schema (append-only), seed tất định, queries, station
+art/                 build_journey_assets.py (Blender bpy → GLB + poster)
 scripts/             seed.ts, make-samples.ts, dev-lan.mjs, e2e.mjs
 tests/               Vitest
 ```

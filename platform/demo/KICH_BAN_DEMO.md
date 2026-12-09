@@ -1,6 +1,8 @@
 # Kịch bản demo 90 giây – DứaTex OS
 
-Chuẩn bị: `npm run build && node scripts/dev-lan.mjs --prod`; mở trang chính trên máy chiếu (zoom 100%, 1920×1080), bấm **Đặt lại dữ liệu demo**. Điện thoại cùng Wi-Fi.
+Chuẩn bị: `npm run build && node scripts/dev-lan.mjs --prod`; mở **`/demo`** trên máy chiếu (zoom 100%, 1920×1080), bấm **Đặt lại dữ liệu demo**. Điện thoại cùng Wi-Fi. Mở sẵn trang chính `/` ở tab thứ hai (để mô hình 3D tải xong).
+
+**Mở đầu (tùy chọn, 15–20 giây, trước 90 giây chính hoặc khi chờ ban giám khảo vào chỗ):** ở trang chính `/`, cuộn chậm qua 3–4 chương đầu (cây dứa → ruộng → lá → máy tách xơ). Lời gợi ý: "Đây là hành trình của một ki-lô-gam cúi: 82,6 kg lá, không nước, không hóa chất, và mỗi công đoạn ghi thêm một dòng vào sổ lô ở góc phải." Rồi bấm **"Bảng demo"** ở góc trên để vào 7 cảnh dưới. Trên máy yếu (không có WebGL) trang tự hiện ảnh tĩnh, chữ và số vẫn đủ.
 
 | Giây | Cảnh | Thao tác | Lời nói (gợi ý) |
 |---|---|---|---|

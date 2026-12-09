@@ -1,4 +1,4 @@
-// Kiểm thử đầu-cuối 5 cảnh demo bằng Playwright + chụp ảnh cho slide.
+// Kiểm thử đầu-cuối: hành trình 3D trang chính + 7 cảnh demo bằng Playwright + chụp ảnh cho slide.
 // Dùng: npm run build && npm run e2e   (tự chạy `next start` ở cổng E2E_PORT, mặc định 3210)
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
@@ -24,22 +24,86 @@ const ready = async () => { for (let i = 0; i < 60; i++) { try { if ((await fetc
 try {
   await ready();
   await fetch(BASE + "/api/reset", { method: "POST" });
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
   const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 2, locale: "vi-VN" });
   const page = await ctx.newPage();
   const errors = [];
   // 422 là phản hồi chủ đích khi rào chắn chặn (giá dưới ngưỡng) – không tính là lỗi
-  page.on("console", (m) => { if (m.type() === "error" && !m.text().includes("status of 422")) errors.push(m.text()); });
+  page.on("console", (m) => { if (m.type() === "error" && !m.text().includes("status of 422") && !m.text().includes("GL Driver")) errors.push(m.text()); });
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("dialog", (d) => d.accept());
   const shot = (name, p = page) => p.screenshot({ path: path.join(SHOTS, name), fullPage: true });
 
-  console.log("Cảnh 0 – trang chính");
+  console.log("Cảnh 0 – hành trình (trang chính)");
   await page.goto(BASE + "/");
+  await page.waitForFunction(() => ["ready", "fallback"].includes(document.querySelector("[data-testid=journey]")?.dataset.stage), null, { timeout: 60000 });
+  const stageMode = await page.getAttribute("[data-testid=journey]", "data-stage");
+  check(stageMode === "ready", `sân khấu 3D chạy (WebGL: ${stageMode})`);
+  await page.waitForTimeout(1500);
+  check(!(await page.getByTestId("preloader").isVisible().catch(() => false)), "màn chờ tắt sau khi tải mô hình");
+  await page.screenshot({ path: path.join(SHOTS, "00a-hanh-trinh-mo-dau.png") });
+  const body0 = await page.textContent("body");
+  check(body0.includes("đang thẩm định nội dung") && !body0.includes("đã cấp bằng"), "trang chính ghi đúng tình trạng đơn sáng chế");
+  check(!/xơ có DPP/i.test(body0) && body0.includes("gói dữ liệu lô"), "không nhận 'xơ có DPP'");
+  // cuộn qua từng chương: chương hiện hành, hình 3D và sổ lô phải đi cùng nhau
+  const expectTarget = { "ruong": "field", "tram": "leaf", "tach-xo": "decort", "bong-hoa": "strands", "cui-ghep": "can", "ho-so-lo": "qr", "soi": "cone" };
+  const goChapter = async (id) => {
+    await page.evaluate((id) => { const el = document.getElementById(id); const r = el.getBoundingClientRect(); window.scrollTo(0, r.top + scrollY + el.offsetHeight / 2 - innerHeight / 2); }, id);
+    await page.waitForTimeout(1800);
+    return page.evaluate(() => ({ ch: document.querySelector("[data-testid=journey]").dataset.activeChapter, s: window.__duatexStage?.stats?.() }));
+  };
+  let ci = 1;
+  for (const [id, target] of Object.entries(expectTarget)) {
+    const st = await goChapter(id);
+    check(st.ch === String(ci) && (stageMode !== "ready" || st.s?.target === target), `chương ${ci} ${id} → hình ${st.s?.target ?? "–"}`);
+    if (["tram", "tach-xo", "cui-ghep", "ho-so-lo", "soi"].includes(id)) await page.screenshot({ path: path.join(SHOTS, `00-${String(ci).padStart(2, "0")}-${id}.png`) });
+    ci++;
+  }
+  check((await page.getByTestId("ledger-row").count()) >= 3 && (await page.getByTestId("ledger").getAttribute("data-rows")) === "7", "sổ lô ghi đủ 7 bản ghi khi tới sợi");
+  check((await page.getByTestId("machine").count()) === 6, "6 máy bông hóa");
+  check((await page.getByTestId("compare").textContent()).includes("64.973"), "so sánh nước: 0 vs 64.973");
+  check((await page.getByTestId("lot-card").textContent()).includes("TC-A-08-03-01"), "thẻ hồ sơ thùng cúi mẫu");
+  await goChapter("kinh-te");
+  await page.getByTestId("econ-gm").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1600);
+  check((await page.getByTestId("econ-gm").textContent()).includes("84.860"), "kinh tế: tự làm 60% → 84.860 đ/kg");
+  await page.screenshot({ path: path.join(SHOTS, "00-08-kinh-te.png") });
+  await page.getByTestId("econ-buy").click();
+  await page.waitForFunction(() => document.querySelector("[data-testid=econ-gm]")?.textContent?.includes("21.140"), null, { timeout: 5000 });
+  check(true, "chuyển 'mua 100% xơ thô' → 21.140 đ/kg");
+  await page.getByTestId("econ-self").click();
+  await page.waitForFunction(() => document.querySelector("[data-testid=econ-gm]")?.textContent?.includes("84.860"), null, { timeout: 5000 });
+  await page.locator("#nen-tang").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(800);
   check(await page.getByTestId("sim-banner").isVisible(), "có nhãn Dữ liệu mô phỏng");
   check((await page.locator("[data-testid^=scene-]").count()) === 7, "đủ 7 cảnh");
-  check((await page.textContent("main")).includes("84.860"), "lãi gộp 84.860 trên trang chính");
-  await shot("00-trang-chinh.png");
+  check((await page.textContent("body")).includes("84.860"), "lãi gộp 84.860 trên trang chính");
+  await page.screenshot({ path: path.join(SHOTS, "00-09-nen-tang.png") });
+
+  // bản di động và chế độ giảm chuyển động
+  const mob = await browser.newContext({ ...devices["iPhone 13"], locale: "vi-VN" });
+  const mj = await mob.newPage();
+  mj.on("pageerror", (e) => errors.push("mobile: " + e));
+  await mj.goto(BASE + "/");
+  await mj.waitForFunction(() => ["ready", "fallback"].includes(document.querySelector("[data-testid=journey]")?.dataset.stage), null, { timeout: 60000 });
+  check((await mj.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0, "di động: không tràn ngang");
+  await mj.waitForTimeout(1200);
+  await mj.screenshot({ path: path.join(SHOTS, "00m-hanh-trinh-dien-thoai.png") });
+  await mob.close();
+  const rm = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce", locale: "vi-VN" });
+  const rp = await rm.newPage();
+  rp.on("pageerror", (e) => errors.push("reduced: " + e));
+  await rp.goto(BASE + "/");
+  await rp.waitForFunction(() => ["ready", "fallback"].includes(document.querySelector("[data-testid=journey]")?.dataset.stage), null, { timeout: 60000 });
+  await rp.locator("#kinh-te").scrollIntoViewIfNeeded();
+  check((await rp.getByTestId("econ-gm").textContent()).includes("84.860"), "giảm chuyển động: số hiện ngay, không cần hiệu ứng");
+  await rm.close();
+
+  console.log("Cảnh 0b – bảng demo");
+  await page.goto(BASE + "/demo");
+  check((await page.locator("[data-testid^=scene-]").count()) === 7, "bảng demo đủ 7 cảnh");
+  check(await page.getByTestId("sim-banner").isVisible(), "bảng demo có nhãn mô phỏng");
+  await shot("00b-bang-demo.png");
 
   console.log("Cảnh 1 – trạm HTX");
   await page.goto(BASE + "/tram");

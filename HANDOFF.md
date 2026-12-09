@@ -5,7 +5,7 @@ Nhánh làm việc: `claude/vietfiber-shipment-demo-3vumqn` (chưa gộp vào ma
 
 ## 1. Trạng thái một dòng
 
-Thuyết minh đã hoàn thiện (38 trang, 19 hình, có phụ lục thuật ngữ). Nền tảng DứaTex OS chạy được 7 cảnh demo (5 vận hành + 2 AI bán hàng/trợ lý) và qua kiểm thử: 102 unit test, 60 e2e. **Còn thiếu thông tin đội, số liệu khảo sát và việc nộp hồ sơ (hạn 10/12).**
+Thuyết minh đã hoàn thiện (38 trang, 19 hình, có phụ lục thuật ngữ). Nền tảng DứaTex OS chạy được 7 cảnh demo (5 vận hành + 2 AI bán hàng/trợ lý) và qua kiểm thử: 102 unit test, 81 e2e. Trang chính là **hành trình 3D** (mô hình Blender → hạt WebGL, 10 chương theo một ki-lô-gam cúi); 7 cảnh demo chuyển sang `/demo`. **Còn thiếu thông tin đội, số liệu khảo sát và việc nộp hồ sơ (hạn 10/12).**
 
 ## 2. Đã làm trong phiên này
 
@@ -18,11 +18,18 @@ Thuyết minh đã hoàn thiện (38 trang, 19 hình, có phụ lục thuật ng
 | Đơn giản hóa từ ngữ + 7 infographic | `docs/charts/make_infographics.py`, `docs/figures/i01–i07` | 5552d04 |
 | Trả lại thuật ngữ chuẩn "cúi ghép" | thuyết minh + hình | 20097c4 |
 | AI thúc đẩy kinh doanh: Bán hàng AI, Trợ lý AI, hỏi đáp hồ sơ lô | `platform/lib/ai/`, `/ban-hang`, `/tro-ly` | 441c608 |
+| Thiết kế lại giao diện: hành trình 3D ở trang chính, hệ chữ/màu mới cho mọi trang | `platform/components/journey/`, `platform/art/`, `/demo` | (commit này) |
 
 ### AI trong nền tảng (chi tiết: `platform/README.md` mục "AI thúc đẩy kinh doanh")
 - Không có khóa → "mô phỏng theo luật", chạy không cần mạng. Có `ANTHROPIC_API_KEY` trong `platform/.env.local` → Claude thật. **Đường gọi Claude thật chưa được chạy thử** vì môi trường này không có khóa; lỗi sẽ tự quay về mô phỏng.
 - Phễu bán hàng là giả định: 20 khách "… mẫu NN (giả định)". Đã có 2 hợp đồng (120 t ở 331.000 và 90 t ở 338.000); cảnh 6 ghi hợp đồng thứ 3 để cổng giải ngân đạt.
 - Bậc giảm giá 2% từ 100 t, 4% từ 200 t, và xác suất thắng theo giai đoạn đều là giả định – cần thống nhất trong đội.
+
+### Giao diện mới (chi tiết: `platform/README.md` mục "Hành trình 3D")
+- Mô hình 3D dựng bằng Blender (`pip install bpy`), script thủ tục `platform/art/build_journey_assets.py` → `public/models/journey.glb` + poster. Không dùng mô hình tải từ ngoài.
+- Sáu máy bông hóa là sơ đồ nét minh họa theo tên máy trong hồ sơ sáng chế, không phải bản vẽ kỹ thuật.
+- Mã QR ở chương "Hồ sơ lô" dựng từ hạt, mã hóa đúng URL hồ sơ lô mẫu. Trang chỉ ghi "trỏ tới hồ sơ thật", không hứa quét được bằng điện thoại (hạt chuyển động, chưa kiểm chứng quét). Khi demo quét QR, dùng `/lot`.
+- Chữ: Fraunces (tiêu đề), Be Vietnam Pro (thân), IBM Plex Mono (số, nhãn); đều có bộ ký tự tiếng Việt, đóng gói qua npm (không gọi Google Fonts lúc chạy).
 
 ### Thuyết minh – các thay đổi về từ ngữ
 - Giữ **"cúi ghép"** (thuật ngữ chuẩn ngành, khớp slide và nền tảng) và **"bông hóa"** (tên sáng chế). Cả hai được giải thích ở khung "Ba từ cần biết" (đầu Tóm tắt điều hành), Hình 2 và Phụ lục E.
@@ -67,7 +74,7 @@ cd platform && npm install
 npm run setup     # tạo CSDL demo từ seed
 npm run dev       # http://localhost:3000 ; npm run dev:lan để mở trên điện thoại
 npm test          # 102 unit test
-npm run build && npm run e2e   # 60 e2e (Playwright, Chromium có sẵn; AI ở chế độ mô phỏng)
+npm run build && npm run e2e   # 81 e2e (Playwright, Chromium có sẵn; AI ở chế độ mô phỏng)
 npm run golden    # xuất lại số chuẩn từ model/financial_model.py
 ```
 
@@ -75,7 +82,8 @@ Kịch bản trình diễn: `platform/demo/KICH_BAN_DEMO.md`. Ảnh cho slide: `
 - Lô mẫu chính: `TC-A-08-03-01`.
 - Lô bất thường: `KB-A-06-02`.
 - Cảnh báo lệch máy M4 ở giờ 1107.
-- Nút "↺ Đặt lại dữ liệu demo" đưa dữ liệu về trạng thái đầu.
+- Nút "↺ Đặt lại dữ liệu demo" (ở `/demo` và cuối trang chính) đưa dữ liệu về trạng thái đầu.
+- Trang chính `/` = hành trình 3D (mở đầu 15–20 giây); `/demo` = 7 cảnh cho 90 giây chính.
 
 ## 4. Việc còn lại (theo thứ tự ưu tiên)
 
