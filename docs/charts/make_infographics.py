@@ -48,7 +48,7 @@ LEAF_MONEY = LEAF_T * 1000 * 300 / 1e9  # tỷ đồng
 # =========================================================================
 fig, ax = canvas(11, 5.0)
 cols = 6; cw = 11 / cols
-names = ["Lá dứa", "Xơ thô", "Xơ bông hóa", "Cúi xơ dứa", "Sợi pha", "Hàng dệt kim"]
+names = ["Lá dứa", "Xơ thô", "Xơ bông hóa", "Cúi ghép", "Sợi pha", "Hàng dệt kim"]
 expl = ["Phần bỏ đi sau thu hoạch quả,\nthường bị đốt tại ruộng",
         "Bó xơ vừa tách khỏi lá,\nphơi khô; còn cứng, dính",
         "Xơ được làm tơi thành từng\nsợi mảnh, mềm như bông",
@@ -148,7 +148,7 @@ save(fig, "i02_mo_hinh_kinh_doanh.png")
 # i03 – Phễu bán hàng và hành trình mua
 # =========================================================================
 fig, ax = canvas(11, 4.2)
-levels = [("20", "bộ mẫu thử", "cúi xơ 5–10 kg\n+ hồ sơ kỹ thuật", G3), ("8", "nhà máy chạy thử", "lô 200–500 kg,\nkỹ sư có mặt", G2), ("≥3", "hợp đồng khung", "tổng ≥250 t/năm,\ngiá ≥304.400 đ/kg", G)]
+levels = [("20", "bộ mẫu thử", "cúi ghép 5–10 kg\n+ hồ sơ kỹ thuật", G3), ("8", "nhà máy chạy thử", "lô 200–500 kg,\nkỹ sư có mặt", G2), ("≥3", "hợp đồng khung", "tổng ≥250 t/năm,\ngiá ≥304.400 đ/kg", G)]
 cx = 2.2; top = 3.85; hh = 1.1
 for k, (n, t, s, col) in enumerate(levels):
     w0 = 4.0 - k * .8; w1 = 4.0 - (k + 1) * .8
@@ -222,7 +222,7 @@ xs = [1.15 + k * 2.175 for k in range(5)]; yc = 2.45
 for (t, col), x in zip(actors, xs):
     ax.add_patch(Circle((x, yc), .62, fc=col, ec="white", lw=3, zorder=3))
     ax.text(x, yc, t, ha="center", va="center", fontsize=8.6, fontweight="bold", color="white" if col in (G, G2, G3) else G, zorder=4, linespacing=1.1)
-prod = ["lá dứa", "xơ thô", "cúi xơ + gói dữ liệu lô", "sợi, vải"]
+prod = ["lá dứa", "xơ thô", "cúi ghép + gói dữ liệu lô", "sợi, vải"]
 gain = [f"~{vn(LEAF_MONEY, 1)} tỷ đ/năm tiền lá\nvốn bị đốt bỏ", "~11 tỷ đ/năm công tách xơ,\nphơi; ~48 lao động", "lãi gộp 84.860 đ/kg\nlợi nhuận 27,4 tỷ/năm", "dòng sợi biên cao;\nbỏ khâu chải; ~9 khách", "dữ liệu cho hộ chiếu số\nvà báo cáo bền vững"]
 for k in range(4):
     a, b = xs[k] + .66, xs[k + 1] - .66
@@ -245,7 +245,7 @@ save(fig, "i05_gia_tri_cac_ben.png")
 # i06 – DứaTex OS: bốn lớp quanh một LÔ
 # =========================================================================
 fig, ax = canvas(11, 5.6)
-chain = ["Phiếu lá\n(theo hộ, thửa)", "Lô xơ thô\n(mã QR, cấp A/B/C)", "Kiện xơ\nđã bông hóa", "Thùng cúi xơ\n(QR cho khách)", "Đơn hàng"]
+chain = ["Phiếu lá\n(theo hộ, thửa)", "Lô xơ thô\n(mã QR, cấp A/B/C)", "Kiện xơ\nđã bông hóa", "Thùng cúi\n(QR cho khách)", "Đơn hàng"]
 ax.text(5.5, 5.32, "MỘT ĐỐI TƯỢNG TRUNG TÂM: LÔ – MỖI BƯỚC GHI KHỐI LƯỢNG VÀO/RA/PHẾ, ĐIỆN NĂNG, NGƯỜI KÝ", ha="center", fontsize=8.8, fontweight="bold", color=G)
 cwid = 1.78; gap = (10.6 - 5 * cwid) / 4
 for k, t in enumerate(chain):

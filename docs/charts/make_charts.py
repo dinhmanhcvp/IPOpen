@@ -46,7 +46,7 @@ steps = [("Lá dứa\nsau thu hoạch", "~80 kg lá\n~25.000 đ cho\nngười tr
          ("Trạm tách xơ\ntại HTX", "Phần 1 sáng chế\nmáy 30–70 kg/ca", G2),
          ("Xơ thô khô\ngắn mã QR", "~1,18 kg\n(hao hụt 18%)", G2),
          ("Nhà máy\nbông hóa khô", "Phần 2 sáng chế\n0 m³ nước", G),
-         ("Cúi xơ dứa\n1 kg", "246 g CO₂\n(VietFiber–CCS)", G),
+         ("Cúi ghép\n1 kg", "246 g CO₂\n(VietFiber–CCS)", G),
          ("Nhà máy sợi\n& dệt kim", "~5 kg sợi\npha 20% dứa", Y)]
 w = 1.42; gap = (10 - 6 * w) / 5
 for i, (t, s, col) in enumerate(steps):
