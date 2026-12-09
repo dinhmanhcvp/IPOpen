@@ -46,7 +46,7 @@ steps = [("Lá dứa\nsau thu hoạch", "~80 kg lá\n~25.000 đ cho\nngười tr
          ("Trạm tách xơ\ntại HTX", "Phần 1 sáng chế\nmáy 30–70 kg/ca", G2),
          ("Xơ thô khô\ngắn mã QR", "~1,18 kg\n(hao hụt 18%)", G2),
          ("Nhà máy\nbông hóa khô", "Phần 2 sáng chế\n0 m³ nước", G),
-         ("Cúi ghép\n1 kg", "246 g CO₂\n(VietFiber–CCS)", G),
+         ("Cúi xơ dứa\n1 kg", "246 g CO₂\n(VietFiber–CCS)", G),
          ("Nhà máy sợi\n& dệt kim", "~5 kg sợi\npha 20% dứa", Y)]
 w = 1.42; gap = (10 - 6 * w) / 5
 for i, (t, s, col) in enumerate(steps):
@@ -212,7 +212,7 @@ fig, ax = plt.subplots(figsize=(10, 3.4))
 tasks = [("Thành lập công ty, ký VietFiber + 2 HTX", 0, 1, G2), ("2 trạm, 4 máy tách xơ; gia công tại VietFiber", 0, 4, G2),
          ("20 bộ mẫu → 8 chạy thử → hợp đồng khung", 1, 3, G3), ("Đo giá thành xơ thô (H3); kiểm nghiệm xơ (H2, H4)", 1, 3, G3),
          ("MỐC GIẢI NGÂN ĐỢT 2", 2.8, .4, R), ("Chuyển giao + lắp đặt nhà máy 45 t/tháng", 3, 2, G),
-         ("Vận hành nhà máy 60% → 80% → 90%", 4, 16, G), ("Mở rộng 8 → 12 máy; trạm phía Bắc", 4, 8, Y), ("Xuất khẩu; đa xơ libe mùa thấp điểm", 8, 12, Y)]
+         ("Vận hành nhà máy 60% → 80% → 90%", 4, 16, G), ("Mở rộng 8 → 12 máy; trạm phía Bắc", 4, 8, Y), ("Xuất khẩu; thêm xơ tre, gai, lanh", 8, 12, Y)]
 for i, (n, s, d, c) in enumerate(tasks):
     ax.barh(i, d, left=s, color=c, height=.6); ax.text(-.2, i, n, ha="right", va="center", fontsize=8.6)
 ax.set_yticks([]); ax.invert_yaxis(); ax.set_xlim(0, 20)

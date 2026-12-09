@@ -5,6 +5,7 @@ cd "$(dirname "$0")"
 NAME="DuaTex Hub - Thuyet minh - IP Open Connect 2026"
 TMP=$(mktemp -d)
 python3 charts/make_charts.py >/dev/null
+python3 charts/make_infographics.py >/dev/null
 OUT="$TMP/pass1.docx" node build_docx.js >/dev/null
 soffice --headless --convert-to pdf --outdir "$TMP" "$TMP/pass1.docx" >/dev/null 2>&1
 python3 - "$TMP/pass1.pdf" .headings.json "$TMP/toc.json" <<'PY'
