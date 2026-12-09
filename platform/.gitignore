@@ -1,0 +1,9 @@
+node_modules/
+.next/
+data/*.db
+data/*.db-*
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.local
+demo/e2e-tmp/
