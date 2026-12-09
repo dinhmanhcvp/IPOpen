@@ -1,0 +1,101 @@
+# HANDOFF – DứaTex Hub (cập nhật 09/12/2026)
+
+Đọc theo thứ tự: `CLAUDE.md` (quy tắc) → `CONTEXT.md` (nguồn sự thật) → file này (trạng thái mới nhất).
+Nhánh làm việc: `claude/vietfiber-shipment-demo-3vumqn` (chưa gộp vào main, chưa mở PR).
+
+## 1. Trạng thái một dòng
+
+Thuyết minh đã hoàn thiện (38 trang, 19 hình, có phụ lục thuật ngữ). Nền tảng DứaTex OS chạy được đủ 5 cảnh demo và qua kiểm thử: 76 unit test, 38 e2e. **Còn thiếu thông tin đội, số liệu khảo sát và việc nộp hồ sơ (hạn 10/12).**
+
+## 2. Đã làm trong phiên này
+
+| Hạng mục | Kết quả | Commit |
+| --- | --- | --- |
+| Thuyết minh theo mẫu BTC | `docs/thuyet-minh.md` → DOCX + PDF (`docs/build.sh`) | b0ed052 |
+| Thư viện tính toán + golden test so với model Python | `platform/lib/calc/` | 62080c6 |
+| CSDL append-only + seed tất định | `platform/lib/db/` (seed 20301218) | 986cb97 |
+| 5 cảnh demo + e2e + ảnh chụp | `platform/app/`, `platform/demo/` | cf0afe8 |
+| Đơn giản hóa từ ngữ + 7 infographic | `docs/charts/make_infographics.py`, `docs/figures/i01–i07` | 5552d04 |
+| Trả lại thuật ngữ chuẩn "cúi ghép" | thuyết minh + hình | 20097c4 |
+
+### Thuyết minh – các thay đổi về từ ngữ
+- Giữ **"cúi ghép"** (thuật ngữ chuẩn ngành, khớp slide và nền tảng) và **"bông hóa"** (tên sáng chế). Cả hai được giải thích ở khung "Ba từ cần biết" (đầu Tóm tắt điều hành), Hình 2 và Phụ lục E.
+  - *Lưu ý:* đừng dùng lại cụm "cúi xơ"/"cúi xơ dứa". Đó là cụm tự đặt, không phải từ có thật; người dùng đã yêu cầu bỏ.
+- Đã thay từ tiếng Anh và viết tắt:
+  - dashboard → bảng điều hành; benchmark → so sánh ẩn danh
+  - LNST → lợi nhuận sau thuế; VLĐ → vốn lưu động
+  - biến phí/định phí → chi phí biến đổi/cố định
+  - xơ libe → xơ tre, gai, lanh
+  - MVP, MOQ, FOB/ODM, merchandiser → diễn đạt tiếng Việt
+- Phụ lục E là bảng thuật ngữ; Phụ lục F là phần cam kết (trang cuối).
+
+### Thứ tự hình (19 hình)
+1. h01 hành trình 1 kg
+2. **i01 từ lá đến sợi**
+3. h02 công nghệ
+4. h03 kinh tế đơn vị
+5. **i02 mô hình kinh doanh (canvas, thay bảng 2.4)**
+6. h04 thị trường
+7. h05 định vị
+8. **i03 phễu bán hàng**
+9. **i04 cổng giải ngân**
+10. **i05 giá trị các bên**
+11. **i06 DứaTex OS**
+12. **i07 cây chỉ số**
+13. h06 kết quả kinh doanh
+14. h07 dòng tiền
+15. h09 hòa vốn
+16. h08 độ nhạy
+17. h12 lộ trình
+18. h11 ma trận rủi ro
+19. h10 sử dụng vốn
+
+## 3. Cách chạy
+
+```bash
+# Tài liệu: vẽ lại hình từ model → DOCX → PDF (2 lượt để điền số trang mục lục)
+bash docs/build.sh
+
+# Nền tảng (Node ≥22.13)
+cd platform && npm install
+npm run setup     # tạo CSDL demo từ seed
+npm run dev       # http://localhost:3000 ; npm run dev:lan để mở trên điện thoại
+npm test          # 76 unit test
+npm run e2e       # 38 e2e (Playwright, Chromium có sẵn)
+npm run golden    # xuất lại số chuẩn từ model/financial_model.py
+```
+
+Kịch bản trình diễn: `platform/demo/KICH_BAN_DEMO.md`. Ảnh cho slide: `platform/demo/screenshots/`.
+- Lô mẫu chính: `TC-A-08-03-01`.
+- Lô bất thường: `KB-A-06-02`.
+- Cảnh báo lệch máy M4 ở giờ 1107.
+- Nút "↺ Đặt lại dữ liệu demo" đưa dữ liệu về trạng thái đầu.
+
+## 4. Việc còn lại (theo thứ tự ưu tiên)
+
+**Trước 22:00 ngày 10/12 (nộp sơ khảo, email vieniptd@gmail.com):**
+- [ ] Điền tên đội, thành viên, vai trò, liên hệ: bảng đầu thuyết minh, Phụ lục A, Phụ lục F (chữ ký), slide `cover` và `doi-ngu`.
+- [ ] Mục 3.7: điền hoặc xóa "[số phản hồi, tỷ lệ quan tâm – điền sau]".
+- [ ] Gọi VietFiber để xác nhận các giả định cần kiểm chứng:
+  - phí gia công 45.000 đ/kg
+  - giá xơ thô tự tách 170.000 đ/kg
+  - lượng lá/ha
+  - ý kiến về cổ phần ≤10% và lớp N (vẫn là "đề xuất, cần thống nhất với tác giả")
+- [ ] Xuất PDF slide; gửi kèm PDF thuyết minh và `data/DuaTex Hub - Bang tinh tai chinh.xlsx`.
+
+**Lệch số liệu cần quyết (chưa tự sửa, theo quy tắc "báo trước khi sửa"):**
+- [ ] Slide `deck/slides/do-nhay.html` và `CONTEXT.md` ghi ngưỡng giá **304.000**. Model tính ra **304.400**; thuyết minh đã dùng 304.400.
+- [ ] CO₂ theo lô trong nền tảng ≈ **1.850 kg/t**, vì có tính điện ở trạm. Hồ sơ VietFiber ghi **246 kg/t**. Thuyết minh vẫn dùng số của VietFiber, kèm ghi chú "sẽ thẩm định". Cần chọn cách trình bày thống nhất trước khi demo.
+- [ ] Slide vẫn dùng "cúi ghép", khớp thuyết minh. Có thể thêm một dòng giải thích trên slide `san-pham`.
+- [ ] Bản Claude Doc của thuyết minh chưa cập nhật theo bản mới. Nguồn đúng là `docs/thuyet-minh.md`.
+
+**11–17/12 (trước bán kết 18/12):**
+- [ ] Lấy 1–3 thư ý định mua (LOI) hoặc email quan tâm từ nhà máy sợi.
+- [ ] Tập pitch 10' + 5' phản biện (bán kết), 5' + 5' (chung kết); chuẩn bị Q&A.
+- [ ] Chạy thử demo trên máy trình chiếu, mở mạng LAN cho điện thoại quét QR; chụp lại ảnh nếu giao diện đổi.
+
+## 5. Quy tắc không được quên
+- Mọi số khớp `model/financial_model.py`. Đổi giả định thì làm theo thứ tự: sửa model → `python model/build_xlsx.py` → `bash docs/build.sh` → sửa slide.
+- Pháp lý viết đúng: "đơn sáng chế 1-2026-06654 đã công bố, đang thẩm định nội dung". Không viết "đã cấp bằng".
+- Không viết "xơ có DPP". DứaTex cung cấp **gói dữ liệu lô** cho DPP của nhãn hàng.
+- Dữ liệu nông dân trong demo là dữ liệu giả. Trang lô công khai chỉ hiện HTX và vùng.
