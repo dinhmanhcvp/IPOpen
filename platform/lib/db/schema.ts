@@ -5,6 +5,7 @@
 export const APPEND_ONLY_TABLES = [
   "leaf_receipt", "raw_lot", "grade_result", "bale", "process_step", "sliver_can", "qc_result",
   "sales_order", "lot_link", "machine_reading", "alert", "alert_ack", "audit_log", "payment",
+  "prospect_event", "sales_offer", "ai_interaction",
 ] as const;
 
 export const SCHEMA = `
@@ -63,6 +64,23 @@ CREATE TABLE alert_ack (id INTEGER PRIMARY KEY, alert_id INTEGER NOT NULL REFERE
 CREATE TABLE plant_kpi_weekly (plant_id INTEGER NOT NULL REFERENCES plant(id), week INTEGER NOT NULL, output_t REAL NOT NULL, loss REAL NOT NULL, downtime REAL NOT NULL, qc_pass REAL NOT NULL, PRIMARY KEY (plant_id, week));
 
 CREATE TABLE audit_log (id INTEGER PRIMARY KEY, ts TEXT NOT NULL, actor TEXT NOT NULL, action TEXT NOT NULL, entity TEXT NOT NULL, entity_code TEXT NOT NULL, payload TEXT);
+
+-- Phễu bán hàng (mô phỏng giai đoạn kiểm chứng H1, H2). Khách tiềm năng là GIẢ ĐỊNH, không phải khách thật.
+CREATE TABLE prospect (id INTEGER PRIMARY KEY, code TEXT UNIQUE NOT NULL, name TEXT NOT NULL, segment TEXT NOT NULL, region TEXT NOT NULL,
+  est_t_per_year REAL NOT NULL CHECK (est_t_per_year > 0), decision_maker TEXT NOT NULL);
+-- Mỗi bước trong hành trình mua là một sự kiện; giai đoạn hiện tại = sự kiện mới nhất.
+CREATE TABLE prospect_event (id INTEGER PRIMARY KEY, prospect_id INTEGER NOT NULL REFERENCES prospect(id), ts TEXT NOT NULL,
+  kind TEXT NOT NULL CHECK (kind IN ('sample_sent','feedback_positive','feedback_negative','trial_pass','trial_fail','small_order','offer_sent','contract_signed','lost','note')),
+  kg REAL, price_per_kg INTEGER, t_per_year REAL, note TEXT, actor TEXT NOT NULL);
+-- Chào hàng: AI soạn nháp, người duyệt. Sửa = thêm bản mới (supersedes).
+CREATE TABLE sales_offer (id INTEGER PRIMARY KEY, code TEXT NOT NULL, prospect_id INTEGER NOT NULL REFERENCES prospect(id), ts TEXT NOT NULL,
+  price_per_kg INTEGER NOT NULL, t_per_year REAL NOT NULL, lang TEXT NOT NULL CHECK (lang IN ('vi','en')), cans TEXT NOT NULL,
+  subject TEXT NOT NULL, body TEXT NOT NULL, datasheet TEXT NOT NULL, flags TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('draft','approved')), ai_mode TEXT NOT NULL, approved_by TEXT, override_reason TEXT,
+  supersedes INTEGER REFERENCES sales_offer(id));
+-- Nhật ký AI: mọi câu hỏi, công cụ đã gọi và câu trả lời (AI gợi ý – người duyệt).
+CREATE TABLE ai_interaction (id INTEGER PRIMARY KEY, ts TEXT NOT NULL, feature TEXT NOT NULL, mode TEXT NOT NULL, actor TEXT NOT NULL,
+  input TEXT NOT NULL, tools TEXT NOT NULL, output TEXT NOT NULL, ms INTEGER NOT NULL);
 
 CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 ` + APPEND_ONLY_TABLES.map((t) => `

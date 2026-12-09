@@ -10,12 +10,23 @@ Chuẩn bị: `npm run build && node scripts/dev-lan.mjs --prod`; mở trang ch�
 | 55–80 | **4 · Cây KPI** (`/dieu-hanh`) | Chỉ 84.860; bấm "Giá −10%" (NPV ≈ −0,2 tỷ) → "Xơ thô 200k" (NPV 12,4 tỷ) → "Kế hoạch" | "Số này tính từ dữ liệu vận hành, không phải bảng tính. Ngưỡng an toàn: giá 304.400, xơ thô 217.500. Trạm B đã vượt mốc 200.000 từ tuần 5 – hệ thống báo trước khi giải ngân đợt 2." |
 | 80–90 | **5 · Mạng lưới** (`/mang-luoi`) | Lướt bảng | "Cho VietFiber: benchmark ẩn danh giữa các nhà máy nhận chuyển giao. Đây là đề xuất, cần thống nhất với tác giả." |
 
+**Phần mở rộng – AI thúc đẩy bán hàng (45 giây, dùng khi được thêm thời gian hoặc khi phản biện hỏi "lấy khách ở đâu?"):**
+
+| Giây | Cảnh | Thao tác | Lời nói (gợi ý) |
+|---|---|---|---|
+| 0–25 | **6 · Bán hàng AI** (`/ban-hang`) | Chỉ ô "Chưa đạt – còn thiếu 1 HĐ và 40 t" → bấm việc ưu tiên "Xưởng dệt kim mẫu 03" → kéo giá xuống 300.000 (đỏ, bị chặn) → kéo lên 334.000 → "✦ AI soạn thư" → "Duyệt & ghi nhật ký" → "Khách đã ký" | "Hệ thống biết còn thiếu đúng 1 hợp đồng để giải ngân đợt 2. AI viết thư theo nỗi lo của người ra quyết định; số liệu do hệ thống điền từ lô đạt QC. Giá dưới 304.400 bị chặn. Giám đốc duyệt, mọi bước có nhật ký. Ký xong – cổng chuyển xanh." |
+| 25–45 | **7 · Trợ lý AI** (`/tro-ly`) | Bấm gợi ý "Trạm nào làm giá xơ thô tăng?" → gõ "Nếu giá bán 310.000 thì NPV ra sao?" | "Giám đốc hỏi bằng tiếng Việt. Trợ lý tra dữ liệu thật: trạm B 210.003 đ/kg, trượt mốc H3. Hỏi độ nhạy thì chạy lại mô hình 5 năm. Mỗi câu ghi nguồn và nhật ký." |
+
+Không có mạng hoặc chưa có khóa: AI chạy chế độ "mô phỏng theo luật" (nhãn vàng), kết quả như trên. Có khóa Claude: nhãn xanh "Claude (AI thật)". **Bấm "Đặt lại dữ liệu demo" trước mỗi lượt trình diễn** (cảnh 6 ghi hợp đồng thứ 3).
+
 ## Câu hỏi phản biện thường gặp → thao tác
 
 - *"Nếu giá bán chỉ 300.000?"* → kéo thanh giá về 300.000: nhánh đỏ, NPV âm; nói ngưỡng 304.400 và điều kiện ≥3 hợp đồng khung trước khi xây nhà máy (H1).
 - *"Xơ thô tự làm 170.000 có thật không?"* → "Giả định – cần kiểm chứng"; chỉ biểu đồ trạm × tuần: hệ thống đo từng lô, mốc giải ngân H3 ≤200.000.
 - *"Không tự làm xơ thô thì sao?"* → "Chỉ mua xơ thô": không hoàn vốn trong 5 năm.
 - *"Sản lượng chỉ đạt một nửa?"* → kéo sản lượng về 50%: NPV vẫn ≥ 0 tới 48%.
+- *"Lấy 3 hợp đồng khung bằng cách nào?"* → mở `/ban-hang`: phễu 20 → 8 → 3, việc ưu tiên hôm nay, thư chào giá đúng người.
+- *"AI có bịa số không?"* → mở `/tro-ly`, chỉ dòng "Đã tra: …" và "nhật ký #…": số đến từ công cụ dữ liệu; AI không ghi được vào CSDL; rào chắn chặn "đã cấp bằng", "xơ có DPP", kháng khuẩn.
 - *"Số CO₂?"* → nói thẳng: đo theo lô ≈1.850 kg/t với hệ số giả định, chưa trùng 246 kg/t của VietFiber; cần thẩm định độc lập trước khi công bố.
 
 Ảnh chụp cho slide: `demo/screenshots/` (tạo lại bằng `npm run e2e`).

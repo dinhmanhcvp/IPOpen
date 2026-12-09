@@ -17,18 +17,20 @@ export default function Home() {
     { n: 3, href: `/lot/${m.hero_can}`, t: "Khách quét QR thùng cúi", d: "Hồ sơ lô công khai: HTX, vùng, công đoạn, QC, CO₂ và nước theo lô. Gói dữ liệu lô cho DPP của nhãn hàng.", s: "20 giây" },
     { n: 4, href: "/dieu-hanh", t: "Cây KPI & độ nhạy", d: "Lãi gộp 84.860 đ/kg từ dữ liệu vận hành; kéo thanh trượt để trả lời phản biện bằng NPV/IRR tức thì.", s: "25 giây" },
     { n: 5, href: "/mang-luoi", t: "Mạng lưới VietFiber", d: "Benchmark ẩn danh giữa các nhà máy nhận chuyển giao (đề xuất, cần thống nhất với tác giả).", s: "10 giây" },
+    { n: 6, href: "/ban-hang", t: "Bán hàng AI", d: "Phễu 20 mẫu → 8 chạy thử → 3 hợp đồng khung. Luật xếp việc ưu tiên, AI soạn thư chào giá đúng người, giám đốc duyệt.", s: "25 giây" },
+    { n: 7, href: "/tro-ly", t: "Trợ lý AI", d: "Hỏi bằng tiếng Việt: \"Trạm nào làm giá xơ thô tăng?\" – trả lời bằng số tra từ dữ liệu, ghi nguồn, ghi nhật ký.", s: "20 giây" },
   ];
   return (
     <Shell>
       <div className="flex items-end justify-between gap-6 mb-6">
         <div>
-          <div className="label text-leaf">Hành trình một lô cúi ghép trong 90 giây</div>
+          <div className="label text-leaf">Hành trình một lô cúi ghép – từ lá dứa đến hợp đồng</div>
           <h1 className="text-4xl font-bold text-forest tracking-tight">DứaTex OS – bản demo</h1>
           <p className="text-[#4A524E] mt-2 max-w-3xl">Một nguồn dữ liệu theo LÔ: phiếu lá → lô xơ thô → kiện → thùng cúi → đơn hàng. Mỗi bước ghi khối lượng vào/ra/phế, điện năng, người ký; bản ghi chỉ thêm, không sửa.</p>
         </div>
         <ResetButton />
       </div>
-      <div className="grid grid-cols-5 gap-4">
+      <div className="grid grid-cols-4 xl:grid-cols-7 gap-4">
         {scenes.map((s) => (
           <Link key={s.n} href={s.href} data-testid={`scene-${s.n}`} className="card hover:border-leaf hover:shadow-md transition flex flex-col">
             <div className="flex items-center justify-between">

@@ -1,6 +1,6 @@
 # DứaTex OS – bản demo nền tảng số
 
-Nền tảng số theo **LÔ** cho cúi ghép xơ lá dứa: phiếu lá → lô xơ thô → kiện → thùng cúi → đơn hàng. Bản demo kể hành trình một lô trong 90 giây qua 5 cảnh (kịch bản: [`demo/KICH_BAN_DEMO.md`](demo/KICH_BAN_DEMO.md)).
+Nền tảng số theo **LÔ** cho cúi ghép xơ lá dứa: phiếu lá → lô xơ thô → kiện → thùng cúi → đơn hàng. Bản demo kể hành trình một lô qua 7 cảnh: 5 cảnh vận hành (90 giây) và 2 cảnh AI thúc đẩy bán hàng (kịch bản: [`demo/KICH_BAN_DEMO.md`](demo/KICH_BAN_DEMO.md)).
 
 > **Toàn bộ dữ liệu là mô phỏng**, sinh tất định từ giả định của `model/financial_model.py` (thông số năm 2030). Tên hộ, SĐT, tài khoản là dữ liệu giả. Mọi trang có dải "Dữ liệu mô phỏng".
 
@@ -22,16 +22,16 @@ Khi trình diễn nên dùng bản build: `npm run build && node scripts/dev-lan
 
 | Lệnh | Nội dung | Kết quả hiện tại |
 |---|---|---|
-| `npm test` | 76 kiểm thử đơn vị/tích hợp (Vitest) | đạt |
+| `npm test` | 102 kiểm thử đơn vị/tích hợp (Vitest), gồm 26 cho AI | đạt |
 | `npm run typecheck` | TypeScript strict | sạch |
-| `npm run build && npm run e2e` | 38 kiểm tra đầu-cuối Playwright qua 5 cảnh, chụp ảnh vào `demo/screenshots/` | đạt |
+| `npm run build && npm run e2e` | 60 kiểm tra đầu-cuối Playwright qua 7 cảnh (AI ở chế độ mô phỏng), chụp ảnh vào `demo/screenshots/` | đạt |
 | `npm run golden` | xuất lại `data/model_golden.json` từ mô hình Python | – |
 
 Kiểm thử bám số liệu:
 - **Đối chiếu mô hình tài chính:** `lib/calc/finance.ts` khớp `run()` Python ở 8 kịch bản (từng dòng năm, NPV ±0,5 triệu, IRR ±0,01 điểm, hoàn vốn ±0,001 năm). Ngưỡng NPV = 0: giá 304.400, xơ thô 217.500, sản lượng 48%.
 - **Cây KPI:** 84.860 đ/kg (2029–31), 41.200 (2027), 74.240 (2028); dữ liệu vận hành 8 tuần cũng ra 84.860 (±1 đ).
 - **Kịch bản cố ý:** trạm B vượt 200.000 đ/kg từ tuần 5 (đúng 4 cảnh báo); đúng 1 kiện đỏ ở "Xé – loại tạp"; chỉ máy chải 2 báo bất thường, trong tuần 7.
-- **Quy tắc:** bản ghi sản xuất append-only (trigger chặn UPDATE/DELETE ở 14 bảng; sửa = bản ghi mới `supersedes`); hồ sơ lô công khai không lộ tên hộ/SĐT/tài khoản/giá thành; không ghi "đã cấp bằng"; không nhận "xơ có DPP".
+- **Quy tắc:** bản ghi sản xuất append-only (trigger chặn UPDATE/DELETE ở 17 bảng, gồm phễu bán hàng, thư chào giá và nhật ký AI; sửa = bản ghi mới `supersedes`); hồ sơ lô công khai không lộ tên hộ/SĐT/tài khoản/giá thành; không ghi "đã cấp bằng"; không nhận "xơ có DPP".
 
 ## Kiến trúc
 
@@ -42,11 +42,32 @@ app/                 Next.js 16 (App Router) – giao diện tiếng Việt
   lot/[code]         Cảnh 3: hồ sơ lô công khai; api/lot/[code] = gói dữ liệu lô JSON
   dieu-hanh/         Cảnh 4: cây KPI, thanh trượt độ nhạy, H1–H5
   mang-luoi/         Cảnh 5: benchmark ẩn danh (đề xuất)
+  ban-hang/          Cảnh 6: phễu bán hàng, việc ưu tiên, AI soạn thư chào giá → giám đốc duyệt
+  tro-ly/            Cảnh 7: trợ lý điều hành hỏi bằng tiếng Việt (?q= để hỏi sẵn)
+  api/ai/, api/sales/  copilot, hỏi đáp hồ sơ lô, soạn/duyệt thư, ghi hợp đồng
+lib/ai/              config, tools (chỉ đọc), guard (rào chắn), claude (SDK), copilot, sales, offer, lotQa, facts, log
 lib/calc/            Hàm thuần, có kiểm thử: kpi, finance, massBalance, co2, grading, anomaly, vietqr, network
 lib/db/              node:sqlite: schema (append-only), seed tất định, queries, station
 scripts/             seed.ts, make-samples.ts, dev-lan.mjs, e2e.mjs
 tests/               Vitest
 ```
+
+## AI thúc đẩy kinh doanh
+
+Nguyên tắc: **số do mã và công cụ tính, AI chỉ viết lời; AI gợi ý – người duyệt; mọi lượt có nhật ký.**
+
+| Tính năng | Ở đâu | Giúp bán hàng thế nào |
+|---|---|---|
+| Việc ưu tiên (luật v0) | `/ban-hang` | Xếp khách theo sản lượng kỳ vọng × xác suất; quá 21 ngày chưa phản hồi thì lên đầu. Không khách nào bị quên. |
+| Thư chào giá theo người ra quyết định | `/ban-hang` | Kỹ thuật nghe về máy chải, mua hàng nghe về giá giữ cố định, bền vững nghe về dữ liệu lô. Bảng thông số do hệ thống điền từ thùng cúi đạt QC, không qua AI. |
+| Chặn bán lỗ | `/ban-hang` | Giá dưới 304.400 đ/kg (NPV = 0) bị chặn, trừ khi giám đốc ghi lý do. Bậc giảm giá 2%/4% là giả định – cần thống nhất trong đội. |
+| Theo dõi cổng giải ngân đợt 2 | `/ban-hang` | ≥3 hợp đồng khung, ≥250 t/năm, giá ≥304.400: thấy ngay còn thiếu bao nhiêu. |
+| Trợ lý điều hành | `/tro-ly`, nút "✦ Hỏi AI" ở mỗi cảnh báo | Hỏi tiếng Việt, AI tự gọi 11 công cụ chỉ đọc (KPI, trạm, kiện, máy, độ nhạy NPV, phễu, giá, sự thật trong kế hoạch). |
+| Hỏi đáp hồ sơ lô | `/lot/[mã]` | Khách quét QR hỏi CO₂, nguồn gốc, DPP bằng Việt/Anh; chỉ trả lời từ hồ sơ công khai. |
+
+**Chế độ:** có `ANTHROPIC_API_KEY` thì dùng Claude (`claude-opus-5-5`, tool runner của Anthropic SDK, có fallback phía máy chủ). Không có khóa thì chạy "mô phỏng theo luật" với cùng bộ công cụ, không cần mạng. Giao diện luôn ghi chế độ đang dùng. Lỗi khi gọi Claude → tự quay về mô phỏng và ghi lý do.
+
+**Rào chắn (`lib/ai/guard.ts`)** chặn các câu sau trước khi tới khách: "đã cấp bằng", "xơ có DPP", tuyên bố kháng khuẩn (H4 chưa kiểm chứng), SĐT, tài khoản. Chứng nhận chưa có chỉ cảnh báo. Câu phủ định ("không mang DPP") không bị chặn. Không công cụ nào đọc bảng nông dân.
 
 ## Phần nào là mô phỏng
 
@@ -58,5 +79,7 @@ tests/               Vitest
 | VietQR | Chuỗi EMVCo hợp lệ (CRC đúng), không chuyển tiền | Tích hợp ngân hàng |
 | CO₂ theo lô | kWh × 0,66 kg/kWh (giả định) + vận chuyển 0,1 kg/t·km (giả định) | Hệ số lưới chính thức, thẩm định độc lập |
 | Nhà máy B, C; khách hàng | Giả định | Lớp Mạng lưới: đề xuất, cần thống nhất với tác giả |
+| 20 khách tiềm năng, 2 hợp đồng mẫu | "… mẫu NN (giả định)", không tên người | CRM thật sau khi gửi mẫu |
+| AI khi không có khóa | Luật + mẫu câu, cùng công cụ dữ liệu | Claude qua API |
 
 **Lưu ý số liệu:** CO₂ đo theo lô ra ≈1.850 kg/t (điện nhà máy ≈1.060 + điện trạm ≈780), khác xa con số 246 kg/t của VietFiber. Trang hồ sơ lô hiển thị cả hai và ghi "cần thẩm định độc lập".

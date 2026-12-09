@@ -3,6 +3,7 @@ import { SimBanner, StatusChip } from "@/components/Shell";
 import { getDb } from "@/lib/db/client";
 import { publicLotProfile } from "@/lib/db/queries";
 import { vnd, pct } from "@/lib/calc/format";
+import { LotQa } from "@/components/LotQa";
 
 export const dynamic = "force-dynamic";
 const fmtDate = (s: string) => new Date(s).toLocaleDateString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" });
@@ -92,6 +93,7 @@ export default async function LotPage({ params }: { params: Promise<{ code: stri
           <p className="text-[15px] mt-1">{p.note}</p>
           <a className="btn btn-ghost mt-3" href={`/api/lot/${p.can.code}`} data-testid="json-link">Tải gói dữ liệu lô (JSON)</a>
         </section>
+        <LotQa code={p.can.code} />
         <p className="text-xs text-center text-[#5B6560]">Đóng thùng {fmtDate(p.can.packedAt)} · {vnd(p.can.kg, 1)} kg · {p.shipped ? `Đã giao theo ${p.shipped.order}` : "Chưa giao"}</p>
       </div>
     </div>

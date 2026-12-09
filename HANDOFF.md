@@ -5,7 +5,7 @@ Nhánh làm việc: `claude/vietfiber-shipment-demo-3vumqn` (chưa gộp vào ma
 
 ## 1. Trạng thái một dòng
 
-Thuyết minh đã hoàn thiện (38 trang, 19 hình, có phụ lục thuật ngữ). Nền tảng DứaTex OS chạy được đủ 5 cảnh demo và qua kiểm thử: 76 unit test, 38 e2e. **Còn thiếu thông tin đội, số liệu khảo sát và việc nộp hồ sơ (hạn 10/12).**
+Thuyết minh đã hoàn thiện (38 trang, 19 hình, có phụ lục thuật ngữ). Nền tảng DứaTex OS chạy được 7 cảnh demo (5 vận hành + 2 AI bán hàng/trợ lý) và qua kiểm thử: 102 unit test, 60 e2e. **Còn thiếu thông tin đội, số liệu khảo sát và việc nộp hồ sơ (hạn 10/12).**
 
 ## 2. Đã làm trong phiên này
 
@@ -17,6 +17,12 @@ Thuyết minh đã hoàn thiện (38 trang, 19 hình, có phụ lục thuật ng
 | 5 cảnh demo + e2e + ảnh chụp | `platform/app/`, `platform/demo/` | cf0afe8 |
 | Đơn giản hóa từ ngữ + 7 infographic | `docs/charts/make_infographics.py`, `docs/figures/i01–i07` | 5552d04 |
 | Trả lại thuật ngữ chuẩn "cúi ghép" | thuyết minh + hình | 20097c4 |
+| AI thúc đẩy kinh doanh: Bán hàng AI, Trợ lý AI, hỏi đáp hồ sơ lô | `platform/lib/ai/`, `/ban-hang`, `/tro-ly` | (commit AI) |
+
+### AI trong nền tảng (chi tiết: `platform/README.md` mục "AI thúc đẩy kinh doanh")
+- Không có khóa → "mô phỏng theo luật", chạy không cần mạng. Có `ANTHROPIC_API_KEY` trong `platform/.env.local` → Claude thật. **Đường gọi Claude thật chưa được chạy thử** vì môi trường này không có khóa; lỗi sẽ tự quay về mô phỏng.
+- Phễu bán hàng là giả định: 20 khách "… mẫu NN (giả định)". Đã có 2 hợp đồng (120 t ở 331.000 và 90 t ở 338.000); cảnh 6 ghi hợp đồng thứ 3 để cổng giải ngân đạt.
+- Bậc giảm giá 2% từ 100 t, 4% từ 200 t, và xác suất thắng theo giai đoạn đều là giả định – cần thống nhất trong đội.
 
 ### Thuyết minh – các thay đổi về từ ngữ
 - Giữ **"cúi ghép"** (thuật ngữ chuẩn ngành, khớp slide và nền tảng) và **"bông hóa"** (tên sáng chế). Cả hai được giải thích ở khung "Ba từ cần biết" (đầu Tóm tắt điều hành), Hình 2 và Phụ lục E.
@@ -60,8 +66,8 @@ bash docs/build.sh
 cd platform && npm install
 npm run setup     # tạo CSDL demo từ seed
 npm run dev       # http://localhost:3000 ; npm run dev:lan để mở trên điện thoại
-npm test          # 76 unit test
-npm run e2e       # 38 e2e (Playwright, Chromium có sẵn)
+npm test          # 102 unit test
+npm run build && npm run e2e   # 60 e2e (Playwright, Chromium có sẵn; AI ở chế độ mô phỏng)
 npm run golden    # xuất lại số chuẩn từ model/financial_model.py
 ```
 

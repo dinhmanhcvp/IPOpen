@@ -19,6 +19,7 @@ import {
 import { massBalance, type StageInput } from "../calc/massBalance";
 import { detectAnomalies } from "../calc/anomaly";
 import { RULES, RULES_VERSION, gradeFromMetrics, type Grade } from "../calc/grading";
+import { seedPipeline } from "./pipelineSeed";
 
 export const SEED = 20301218;
 export const WEEKS = 8;
@@ -357,6 +358,11 @@ export function generate(db: DB, seed = SEED): SeedSummary {
     meta.run("hero_bale", heroBale);
     meta.run("anomaly_bale", anomalyBale);
     meta.run("tariff", String(IMPLIED_TARIFF));
+    // ---------- phễu bán hàng (kịch bản viết tay, không dùng prng nên không đổi dữ liệu vận hành) ----------
+    seedPipeline(db, START);
+    meta.run("today", iso(at(WEEKS, 7)));
+    run("INSERT INTO ai_interaction (ts,feature,mode,actor,input,tools,output,ms) VALUES (?,?,?,?,?,?,?,?)")
+      .run(iso(at(1, 0)), "system", "seed", "hệ thống", "khởi tạo", "[]", "Nhật ký AI bắt đầu. Mọi câu trả lời của trợ lý được ghi tại đây.", 0);
     meta.run("note", "Dữ liệu mô phỏng theo thông số năm 2030 của mô hình tài chính; tên hộ, SĐT, tài khoản là dữ liệu giả.");
     insAudit.run(iso(at(1, 0)), "hệ thống", "seed", "database", "duatex", JSON.stringify({ seed, weeks: WEEKS }));
     db.exec("COMMIT");

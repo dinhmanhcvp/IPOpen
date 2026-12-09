@@ -6,6 +6,8 @@ const NAV = [
   { href: "/lot", label: "3 · Hồ sơ lô" },
   { href: "/dieu-hanh", label: "4 · Điều hành" },
   { href: "/mang-luoi", label: "5 · Mạng lưới" },
+  { href: "/ban-hang", label: "6 · Bán hàng AI" },
+  { href: "/tro-ly", label: "7 · Trợ lý AI" },
 ];
 
 export function SimBanner() {
