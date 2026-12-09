@@ -17,7 +17,7 @@ Thuyết minh đã hoàn thiện (38 trang, 19 hình, có phụ lục thuật ng
 | 5 cảnh demo + e2e + ảnh chụp | `platform/app/`, `platform/demo/` | cf0afe8 |
 | Đơn giản hóa từ ngữ + 7 infographic | `docs/charts/make_infographics.py`, `docs/figures/i01–i07` | 5552d04 |
 | Trả lại thuật ngữ chuẩn "cúi ghép" | thuyết minh + hình | 20097c4 |
-| AI thúc đẩy kinh doanh: Bán hàng AI, Trợ lý AI, hỏi đáp hồ sơ lô | `platform/lib/ai/`, `/ban-hang`, `/tro-ly` | (commit AI) |
+| AI thúc đẩy kinh doanh: Bán hàng AI, Trợ lý AI, hỏi đáp hồ sơ lô | `platform/lib/ai/`, `/ban-hang`, `/tro-ly` | 441c608 |
 
 ### AI trong nền tảng (chi tiết: `platform/README.md` mục "AI thúc đẩy kinh doanh")
 - Không có khóa → "mô phỏng theo luật", chạy không cần mạng. Có `ANTHROPIC_API_KEY` trong `platform/.env.local` → Claude thật. **Đường gọi Claude thật chưa được chạy thử** vì môi trường này không có khóa; lỗi sẽ tự quay về mô phỏng.
