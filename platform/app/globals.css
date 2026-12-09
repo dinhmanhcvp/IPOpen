@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #12352B;
+  --color-leaf: #2E6B57;
+  --color-sage: #DCE7DF;
+  --color-cream: #F6F3EA;
+  --color-gold: #E9B949;
+  --color-ink: #17201C;
+  --color-ok: #1F7A4D;
+  --color-warn: #B7791F;
+  --color-alert: #B42318;
+  --font-sans: "Be Vietnam Pro", "Segoe UI", Arial, system-ui, sans-serif;
+}
+
+html { background: var(--color-cream); color: var(--color-ink); }
+body { font-size: 17px; -webkit-font-smoothing: antialiased; }
+.num { font-variant-numeric: tabular-nums; }
+.card { background: white; border: 1px solid #E3DFD3; border-radius: 14px; padding: 18px 20px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600; }
+.chip-ok { background: #E3F2EA; color: var(--color-ok); }
+.chip-warn { background: #FBF0D9; color: #8A5A10; }
+.chip-alert { background: #FDE7E5; color: var(--color-alert); }
+.chip-muted { background: #EEECE5; color: #4A524E; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; padding: 10px 16px; font-weight: 600; background: var(--color-forest); color: white; }
+.btn:hover { background: var(--color-leaf); }
+.btn:disabled { opacity: .5; }
+.btn-ghost { background: white; color: var(--color-forest); border: 1px solid #CFCABB; }
+.btn-ghost:hover { background: var(--color-sage); }
+.label { font-size: 13px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: #5B6560; }
+input[type=range] { accent-color: var(--color-leaf); width: 100%; }
+table.data { width: 100%; border-collapse: collapse; }
+table.data th { text-align: left; font-size: 13px; color: #5B6560; font-weight: 600; padding: 8px 10px; border-bottom: 2px solid #E3DFD3; }
+table.data td { padding: 8px 10px; border-bottom: 1px solid #EEEAE0; }
+table.data td.r, table.data th.r { text-align: right; }

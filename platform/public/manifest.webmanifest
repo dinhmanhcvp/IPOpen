@@ -1,0 +1,10 @@
+{
+  "name": "DứaTex OS – Ứng dụng trạm",
+  "short_name": "DứaTex Trạm",
+  "start_url": "/tram",
+  "display": "standalone",
+  "background_color": "#F6F3EA",
+  "theme_color": "#12352B",
+  "lang": "vi",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

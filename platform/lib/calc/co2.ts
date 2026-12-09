@@ -40,6 +40,6 @@ export function lotFootprint(i: LotEnvInput, p: EnvParams = ENV_DEFAULTS): LotEn
     avoidedVsCottonKg: ENV_DEFAULTS.cottonKgCo2PerT * t,
     avoidedBurningKg: ENV_DEFAULTS.burningKgCo2PerT * t,
     cottonWaterM3: ENV_DEFAULTS.cottonWaterM3PerT * t,
-    method: `kWh lô × ${p.gridEfKgPerKwh} kg CO₂/kWh (hệ số lưới – giả định) + t·km × ${p.truckKgCo2PerTkm} kg CO₂/t·km (giả định)`,
+    method: `kWh lô × ${String(p.gridEfKgPerKwh).replace(".", ",")} kg CO₂/kWh (hệ số lưới – giả định) + t·km × ${String(p.truckKgCo2PerTkm).replace(".", ",")} kg CO₂/t·km (giả định)`,
   };
 }
