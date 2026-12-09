@@ -4,7 +4,7 @@
   "private": true,
   "description": "DứaTex OS – bản demo nền tảng số (IP Open Connect 2026)",
   "scripts": {
-    "setup": "node --no-warnings scripts/seed.mjs",
+    "setup": "tsx scripts/seed.ts",
     "dev": "next dev",
     "dev:lan": "node scripts/dev-lan.mjs",
     "build": "next build",
@@ -32,6 +32,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"
   }
