@@ -5,7 +5,7 @@
   can     thùng cúi với cúi ghép xếp vòng, thẻ hồ sơ lô có mã QR, búp sợi bên cạnh (3,6 s)
 
 Chạy (Blender 5.x dạng module bpy):
-  python hero.py -- <field|decort|can> <thư_mục_ra> [--still N] [--res 1280x720] [--samples 24]
+  python hero.py -- <field|decort|can> <thư_mục_ra> [--still N] [--from N] [--res 1280x720] [--samples 24]
 Mọi hình dựng bằng mã, tất định (seed cố định). Kích thước minh họa, không phải bản vẽ thiết bị VietFiber.
 """
 import math
@@ -20,6 +20,7 @@ ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 SHOT, OUT = ARGS[0], Path(ARGS[1])
 opt = lambda k, d: ARGS[ARGS.index(k) + 1] if k in ARGS else d
 STILL = int(opt("--still", -1))
+FROM = int(opt("--from", 1))  # tiếp tục render dở từ khung này
 RES = [int(v) for v in opt("--res", "1280x720").split("x")]
 SAMPLES = int(opt("--samples", 24))
 FRAMES = 108  # 3,6 s × 30 fps
@@ -368,7 +369,7 @@ def finish(frame_end=FRAMES):
     cy.caustics_reflective = cy.caustics_refractive = False
     sc.view_settings.view_transform = "AgX"
     sc.view_settings.look = "AgX - Medium High Contrast"
-    sc.frame_start, sc.frame_end = 1, frame_end
+    sc.frame_start, sc.frame_end = FROM, frame_end
     OUT.mkdir(parents=True, exist_ok=True)
     if STILL >= 0:
         sc.frame_set(STILL)

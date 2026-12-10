@@ -9,9 +9,15 @@ const K = 1356 / 1600; // màn hình laptop trong phim / viewport khi chụp
 const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
 const E = { in: "power3.out", io: "power2.inOut", expo: "expo.out" };
 
-function scene(id, a, b, fadeOut = true) {
-  tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "none" }, a);
+function scene(id, a, b, fadeOut = true, fadeIn = 0.6) {
+  tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: fadeIn, ease: "none" }, a);
   if (fadeOut) tl.to(id, { opacity: 0, duration: 0.6, ease: "none" }, b - 0.6);
+}
+// Chuyển chương: cảnh mới lộ ra theo đường gạt từ dưới lên, mép gạt là một vạch vàng mảnh.
+function wipe(id, at, dur = 0.9) {
+  tl.fromTo(id, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: dur, ease: "power3.inOut" }, at);
+  tl.fromTo("#wipe", { top: 1080, opacity: 1 }, { top: -2, duration: dur, ease: "power3.inOut" }, at);
+  tl.set("#wipe", { opacity: 0 }, at + dur);
 }
 function lines(sel, at, stagger = 0.12) {
   tl.fromTo(`${sel} .line > span`, { yPercent: 115 }, { yPercent: 0, duration: 1.0, ease: E.expo, stagger }, at);
@@ -83,8 +89,9 @@ async function build() {
   tl.to("#vignette", { opacity: 0.25, duration: 0.6, ease: "none" }, 33);
   tl.to("#vignette", { opacity: 1, duration: 0.6, ease: "none" }, 79.8);
 
-  // S5 · trạm HTX (33–41)
-  scene("#s5", 33, 41.4);
+  // S5 · trạm HTX (33–41) – vào chương sản phẩm bằng cú gạt từ dưới lên (trùng tiếng whoosh 33 s)
+  scene("#s5", 32.9, 41.4, true, 0.01);
+  wipe("#s5", 32.9);
   tl.fromTo("#s5phone", { y: 260, rotation: 6, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 1.3, ease: E.expo }, 33.2);
   tl.from("#s5 .kicker", { opacity: 0, x: -30, duration: 0.8 }, 33.5);
   lines("#s5 .h2", 33.7, 0.2);
@@ -152,7 +159,8 @@ async function build() {
   tl.from("#s10s", { opacity: 0, y: 20, duration: 0.8 }, 75.4);
 
   // S11 · con số (80–88.5)
-  scene("#s11", 80, 88.9);
+  scene("#s11", 79.9, 88.9, true, 0.01);
+  wipe("#s11", 79.9);
   tl.fromTo("#s11img", { scale: 1.15 }, { scale: 1.02, duration: 8.9, ease: "none" }, 80);
   tl.from("#s11 .kicker", { opacity: 0, x: -30, duration: 0.8 }, 80.4);
   lines("#s11 .h2", 80.6);
