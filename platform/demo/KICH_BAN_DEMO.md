@@ -32,6 +32,7 @@ Không có mạng hoặc chưa có khóa: AI chạy chế độ "mô phỏng the
 - *"Làm sao chứng minh khách kéo được sợi?"* → mở `/chay-thu`: H2 6/8 đạt; mở báo cáo TR-KTN-07 để thấy hệ thống tìm ra nguyên nhân (ẩm tăng sau QC, không phải lỗi máy); ghi kết quả cho KTN-09 → H2 lên 7/9. Nói rõ khách và kết quả là mô phỏng.
 - *"Vốn lưu động lấy đâu?"* → mở `/dong-tien`: năm 2028 phải ứng thêm ≈6,9 tỷ ở tuần 9, so hạn mức dự phòng 5 tỷ; kéo "Khách trả sau" xuống 15 ngày để thấy tiền được giải phóng. Kho số: thùng cúi đạt QC có đủ chứng từ để vay bảo đảm bằng hàng tồn kho. Điều khoản là giả định.
 - *"Bí quyết nằm trong đầu chuyên gia thì nhân bản thế nào?"* → mở `/cong-thuc`: bấm "Soạn đề xuất" ở gợi ý QC tạp → gửi → chuyên gia duyệt → v2 ban hành, v1 còn trong nhật ký. Nói rõ thông số là minh họa.
-- *"Số CO₂?"* → nói thẳng: đo theo lô ≈1.850 kg/t với hệ số giả định, chưa trùng 246 kg/t của VietFiber; cần thẩm định độc lập trước khi công bố.
+- *"Số CO₂?"* → mở `/xanh`: lô tự làm 1.866 kg/t với hệ số giả định, gấp 7,6 lần 246 của VietFiber–CCS. Riêng điện nhà máy đã 1.086 kg/t. Nói thẳng: muốn khớp 246 cần điện gần như toàn bộ sạch hoặc ranh giới tính khác – đang hỏi VietFiber/CCS, sẽ thẩm định độc lập trước khi công bố.
+- *"Làm sao biết nông dân không đốt lá?"* → `/xanh` phần T5: tấn lá đã thu theo HTX; dán CSV điểm cháy FIRMS → vùng nào có điểm trong mùa thu lá thì cử người kiểm tra thửa. Vệ tinh chỉ là tín hiệu, ảnh tại thửa là bằng chứng chính. Demo không có dữ liệu cháy thật.
 
 Ảnh chụp cho slide: `demo/screenshots/` (tạo lại bằng `npm run e2e`).

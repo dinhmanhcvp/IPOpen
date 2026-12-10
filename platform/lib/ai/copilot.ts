@@ -172,6 +172,17 @@ function mockAnswer(db: DB, question: string): Mock {
 
   // 6. Hồ sơ lô
   const canCode = question.toUpperCase().match(/TC-[A-Z0-9-]+/)?.[0];
+  // 6a. CO₂ theo lô / không đốt (T4–T5)
+  if (!canCode && has(q, "co2", "phat thai", "246", "khong dot", "dot la", "so xanh")) {
+    const g = use<{ self_made_kg_per_t: number; bought_kg_per_t: number; parts_self_kg_per_t: { factory: number; station: number; transport: number }; reference_kg_per_t: number; ratio: number; grid_ef: number; to_match: { ef_needed: number; kwh_per_kg_needed: number; kwh_per_kg_measured: number }; leaf_collected_t: number }>("co2_method", {});
+    return {
+      calls,
+      text: `**Lô tự làm xơ thô: ${vnd(g.self_made_kg_per_t)} kg CO₂/t cúi, gấp ${vnd(g.ratio, 1)} lần số ${g.reference_kg_per_t} của VietFiber–CCS – chưa khớp, cần thẩm định.**\n` +
+        `- Điện nhà máy ${vnd(g.parts_self_kg_per_t.factory)} · điện trạm ${vnd(g.parts_self_kg_per_t.station)} · vận chuyển ${vnd(g.parts_self_kg_per_t.transport)} kg/t (hệ số lưới ${vnd(g.grid_ef, 2)} – giả định).\n` +
+        `- Muốn chạm ${g.reference_kg_per_t} với ${vnd(g.to_match.kwh_per_kg_measured, 2)} kWh/kg đo được: hệ số điện ≤ ${vnd(g.to_match.ef_needed, 3)} kg/kWh, hoặc điện tiêu thụ ≤ ${vnd(g.to_match.kwh_per_kg_needed, 2)} kWh/kg.\n` +
+        `- Lô mua ngoài ${vnd(g.bought_kg_per_t)} kg/t nhưng chưa gồm phát thải ở nhà cung cấp.\n- Không đốt: ${vnd(g.leaf_collected_t)} t lá đã thu về trạm; vệ tinh chỉ là tín hiệu, ảnh tại thửa là bằng chứng chính.\n\nNguồn: phương pháp CO₂ v0 (trang Số xanh), dữ liệu lô mô phỏng.`,
+    };
+  }
   if (canCode || has(q, "ho so lo", "co2", "nuoc", "truy xuat", "dpp")) {
     if (has(q, "dpp") && !canCode) {
       const f = use<{ text: string; source: string }[]>("plan_facts", { topic: "dpp" });

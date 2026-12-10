@@ -3,6 +3,7 @@
  * Không công cụ nào truy vấn bảng farmer: tên hộ, SĐT, tài khoản không bao giờ đi vào mô hình.
  */
 import { z } from "zod";
+import { footprintSummary, leafCollected } from "../green";
 import type { DB } from "../db/client";
 import { actualKpi, alerts, baleDetail, machineSeries, machines, publicLotProfile, stationWeeklyCost, networkKpi } from "../db/queries";
 import { run as runFinance } from "../calc/finance";
@@ -143,6 +144,24 @@ export const TOOLS: ToolDef[] = [
         funding_ty: { pilot_wc: FUNDING.pilotWc / 1000, credit_line: FUNDING.creditLine / 1000 },
         inventory: { cans: inv.nCans, cans_with_evidence: inv.nFull, value_with_evidence_ty: r3(inv.fullValueTrieu / 1000), cover_days: r1(inv.coverDays) },
         note: "Điều khoản thanh toán là giả định – cần kiểm chứng; tiền lá vẫn trả ≤24 giờ. Đơn vị tỷ đồng.",
+      };
+    },
+  }),
+  def({
+    name: "co2_method",
+    label: "CO₂ theo lô và đối chiếu số 246",
+    description: "CO₂ theo lô (T4) tính từ kWh đo được × hệ số lưới + vận chuyển: trung bình lô tự làm và mua ngoài, phần do điện nhà máy/trạm/vận chuyển, so với số 246 kg CO₂/t của VietFiber–CCS và điều kiện để khớp; cùng tấn lá đã thu (không đốt). Tham số là giả định.",
+    schema: z.object({}),
+    run: (db) => {
+      const s = footprintSummary(db);
+      const leafT = leafCollected(db).reduce((a, c) => a + c.leafT, 0);
+      return {
+        self_made_kg_per_t: Math.round(s.self.kgCo2PerT), bought_kg_per_t: Math.round(s.buy?.kgCo2PerT ?? 0),
+        parts_self_kg_per_t: { factory: Math.round(s.self.perT.factory), station: Math.round(s.self.perT.station), transport: Math.round(s.self.perT.transport) },
+        reference_kg_per_t: s.ref, ratio: r1(s.gap.ratio), grid_ef: s.gridEf,
+        to_match: { ef_needed: r3(s.gap.efNeeded), kwh_per_kg_needed: r3(s.gap.kwhNeededPerKg), kwh_per_kg_measured: r3(s.gap.kwhPerKg) },
+        leaf_collected_t: Math.round(leafT),
+        note: "Hệ số lưới và xe tải là giả định; số 246 tính cùng CCS, ranh giới chưa rõ – cần thẩm định độc lập. Không đốt: ảnh tại thửa là bằng chứng chính, vệ tinh chỉ là tín hiệu.",
       };
     },
   }),

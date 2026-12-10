@@ -349,6 +349,31 @@ try {
   const badTrial = await fetch(BASE + "/api/trials", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ prospect: "KTN-01", result: "pass", blend: 20, ne: 30, partner: "bông", kg: 300, bale: "KB-A-08-03" }) });
   check(badTrial.status === 409, "API từ chối ghi lại khách đã có kết quả");
 
+  console.log("Cảnh 11 – số xanh theo lô (T4, T5)");
+  await page.goto(BASE + "/xanh");
+  await page.waitForLoadState("networkidle");
+  check((await page.getByTestId("co2-self").textContent()).includes("1.866"), "CO₂ lô tự làm 1.866 kg/t, tính từ kWh đo theo lô");
+  check((await page.getByTestId("co2-gap").textContent()).includes("7,6"), "ghi rõ gấp 7,6 lần số 246 – chưa khớp");
+  check((await page.getByTestId("co2-reconcile").textContent()).includes("0,086"), "chỉ ra điều kiện để khớp 246 (hệ số điện ≤ 0,086)");
+  await page.getByTestId("solar-slider").fill("100");
+  check((await page.getByTestId("footprint-result").textContent()).trim() === "3", "100% điện mặt trời → chỉ còn vận chuyển 3 kg/t");
+  const method = await fetch(BASE + "/api/green/method").then((r) => r.json());
+  check(method.schema === "duatex.co2-method/0.1" && method.boundary.excluded.length >= 3, "công bố phương pháp JSON kèm ranh giới");
+  await page.getByTestId("burn-firms").click();
+  await page.getByTestId("burn-error").waitFor();
+  check((await page.getByTestId("burn-error").textContent()).includes("FIRMS_MAP_KEY"), "chưa có khóa FIRMS → báo rõ, không bịa dữ liệu");
+  await page.getByTestId("burn-csv").fill("latitude,longitude,acq_date,confidence,frp\n20.15,105.90,2026-11-02,n,3.1\n20.16,105.91,2026-01-10,n,2.0");
+  await page.getByTestId("burn-run").click();
+  await page.getByTestId("burn-result").waitFor();
+  check((await page.getByTestId("burn-HTX-TD").textContent()).includes("Cần kiểm tra thửa"), "điểm cháy (thử) trong vùng Tam Điệp, mùa thu lá → cần kiểm tra thửa");
+  check((await page.getByTestId("burn-HTX-NT").textContent()).includes("Không thấy điểm cháy"), "Như Thanh không có điểm → vẫn cần ảnh tại thửa");
+  await page.getByTestId("solar-slider").fill("0"); // ảnh cho slide: trạng thái thật, không phải kịch bản điện mặt trời
+  await page.waitForTimeout(600);
+  await shot("11-so-xanh.png");
+  await page.goto(BASE + "/tro-ly?q=" + encodeURIComponent("Vì sao CO2 chưa khớp 246?"));
+  await page.getByTestId("answer").first().waitFor({ timeout: 20000 });
+  check((await page.getByTestId("answer").first().textContent()).includes("1.866"), "trợ lý giải thích chênh lệch CO₂ từ dữ liệu lô");
+
   check(errors.length === 0, `không lỗi console (${errors.length})`);
   if (errors.length) console.log(errors.slice(0, 5));
   await browser.close();

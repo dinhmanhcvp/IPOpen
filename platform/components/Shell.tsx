@@ -11,6 +11,7 @@ const NAV = [
   { href: "/chay-thu", label: "8 · Chạy thử" },
   { href: "/dong-tien", label: "9 · Dòng tiền" },
   { href: "/cong-thuc", label: "10 · Công thức" },
+  { href: "/xanh", label: "11 · Số xanh" },
 ];
 
 export function SimBanner() {
@@ -39,15 +40,15 @@ export function Shell({ active, children, wide = true }: { active?: string; chil
     <div className="min-h-screen flex flex-col grain">
       <SimBanner />
       <header className="bg-night text-fibre sticky top-0 z-40 border-b border-white/5">
-        <div className={`${wide ? "max-w-[1400px]" : "max-w-3xl"} mx-auto px-5 h-[60px] flex items-center gap-6`}>
+        <div className={`${wide ? "max-w-[1400px]" : "max-w-3xl"} mx-auto px-5 h-[60px] flex items-center gap-4`}>
           <Link href="/" className="shrink-0" aria-label="Về trang Hành trình">
             <Wordmark />
           </Link>
-          <nav className="flex gap-0.5 text-[14.5px] overflow-x-auto">
-            <Link href="/demo" className={`px-3 py-1.5 rounded-full whitespace-nowrap transition ${active === "/demo" ? "bg-fibre text-night" : "text-fibre/75 hover:text-fibre hover:bg-white/5"}`}>Bảng demo</Link>
+          <nav className="flex gap-0.5 text-[13.5px] overflow-x-auto">
+            <Link href="/demo" className={`px-2.5 py-1.5 rounded-full whitespace-nowrap transition ${active === "/demo" ? "bg-fibre text-night" : "text-fibre/75 hover:text-fibre hover:bg-white/5"}`}>Bảng demo</Link>
             {NAV.map((n, i) => (
               <Link key={n.href} href={n.href}
-                className={`px-3 py-1.5 rounded-full whitespace-nowrap transition ${active === n.href ? "bg-fibre text-night" : "text-fibre/75 hover:text-fibre hover:bg-white/5"}`}>
+                className={`px-2.5 py-1.5 rounded-full whitespace-nowrap transition ${active === n.href ? "bg-fibre text-night" : "text-fibre/75 hover:text-fibre hover:bg-white/5"}`}>
                 <span className="mono text-[11px] opacity-60 mr-1.5">{String(i + 1).padStart(2, "0")}</span>{n.label.replace(/^\d+ · /, "")}
               </Link>
             ))}
