@@ -25,16 +25,16 @@ Khi trình diễn nên dùng bản build: `npm run build && node scripts/dev-lan
 
 | Lệnh | Nội dung | Kết quả hiện tại |
 |---|---|---|
-| `npm test` | 102 kiểm thử đơn vị/tích hợp (Vitest), gồm 26 cho AI | đạt |
+| `npm test` | 116 kiểm thử đơn vị/tích hợp (Vitest), gồm 28 cho AI, 7 cho dòng tiền, 5 cho công thức máy | đạt |
 | `npm run typecheck` | TypeScript strict | sạch |
-| `npm run build && npm run e2e` | 82 kiểm tra đầu-cuối Playwright: hành trình 3D (từng chương ↔ hình 3D ↔ sổ lô, QR dựng từ hạt giải mã được, di động, giảm chuyển động) + 7 cảnh (AI ở chế độ mô phỏng); ảnh vào `demo/screenshots/` | đạt |
+| `npm run build && npm run e2e` | 96 kiểm tra đầu-cuối Playwright: hành trình 3D (từng chương ↔ hình 3D ↔ sổ lô, QR dựng từ hạt giải mã được, di động, giảm chuyển động) + 7 cảnh + dòng tiền + công thức máy (AI ở chế độ mô phỏng); ảnh vào `demo/screenshots/` | đạt |
 | `npm run golden` | xuất lại `data/model_golden.json` từ mô hình Python | – |
 
 Kiểm thử bám số liệu:
 - **Đối chiếu mô hình tài chính:** `lib/calc/finance.ts` khớp `run()` Python ở 8 kịch bản (từng dòng năm, NPV ±0,5 triệu, IRR ±0,01 điểm, hoàn vốn ±0,001 năm). Ngưỡng NPV = 0: giá 304.400, xơ thô 217.500, sản lượng 48%.
 - **Cây KPI:** 84.860 đ/kg (2029–31), 41.200 (2027), 74.240 (2028); dữ liệu vận hành 8 tuần cũng ra 84.860 (±1 đ).
 - **Kịch bản cố ý:** trạm B vượt 200.000 đ/kg từ tuần 5 (đúng 4 cảnh báo); đúng 1 kiện đỏ ở "Xé – loại tạp"; chỉ máy chải 2 báo bất thường, trong tuần 7.
-- **Quy tắc:** bản ghi sản xuất append-only (trigger chặn UPDATE/DELETE ở 17 bảng, gồm phễu bán hàng, thư chào giá và nhật ký AI; sửa = bản ghi mới `supersedes`); hồ sơ lô công khai không lộ tên hộ/SĐT/tài khoản/giá thành; không ghi "đã cấp bằng"; không nhận "xơ có DPP".
+- **Quy tắc:** bản ghi sản xuất append-only (trigger chặn UPDATE/DELETE ở 18 bảng, gồm phễu bán hàng, thư chào giá, công thức máy và nhật ký AI; sửa = bản ghi mới `supersedes`); hồ sơ lô công khai không lộ tên hộ/SĐT/tài khoản/giá thành; không ghi "đã cấp bằng"; không nhận "xơ có DPP".
 
 ## Hành trình 3D (trang chính)
 
@@ -59,6 +59,8 @@ app/                 Next.js 16 (App Router) – giao diện tiếng Việt
   mang-luoi/         Cảnh 5: benchmark ẩn danh (đề xuất)
   ban-hang/          Cảnh 6: phễu bán hàng, việc ưu tiên, AI soạn thư chào giá → giám đốc duyệt
   tro-ly/            Cảnh 7: trợ lý điều hành hỏi bằng tiếng Việt (?q= để hỏi sẵn)
+  dong-tien/         T6: kế hoạch tiền 13 tuần, vốn lưu động theo điều khoản, kho số; api/inventory = gói chứng từ tồn kho
+  cong-thuc/         M2: thư viện công thức máy có phiên bản, luật gợi ý xem lại, kỹ sư đề xuất → chuyên gia duyệt
   api/ai/, api/sales/  copilot, hỏi đáp hồ sơ lô, soạn/duyệt thư, ghi hợp đồng
 lib/ai/              config, tools (chỉ đọc), guard (rào chắn), claude (SDK), copilot, sales, offer, lotQa, facts, log
 lib/calc/            Hàm thuần, có kiểm thử: kpi, finance, massBalance, co2, grading, anomaly, vietqr, network
@@ -78,12 +80,19 @@ Nguyên tắc: **số do mã và công cụ tính, AI chỉ viết lời; AI g�
 | Thư chào giá theo người ra quyết định | `/ban-hang` | Kỹ thuật nghe về máy chải, mua hàng nghe về giá giữ cố định, bền vững nghe về dữ liệu lô. Bảng thông số do hệ thống điền từ thùng cúi đạt QC, không qua AI. |
 | Chặn bán lỗ | `/ban-hang` | Giá dưới 304.400 đ/kg (NPV = 0) bị chặn, trừ khi giám đốc ghi lý do. Bậc giảm giá 2%/4% là giả định – cần thống nhất trong đội. |
 | Theo dõi cổng giải ngân đợt 2 | `/ban-hang` | ≥3 hợp đồng khung, ≥250 t/năm, giá ≥304.400: thấy ngay còn thiếu bao nhiêu. |
-| Trợ lý điều hành | `/tro-ly`, nút "✦ Hỏi AI" ở mỗi cảnh báo | Hỏi tiếng Việt, AI tự gọi 11 công cụ chỉ đọc (KPI, trạm, kiện, máy, độ nhạy NPV, phễu, giá, sự thật trong kế hoạch). |
+| Trợ lý điều hành | `/tro-ly`, nút "✦ Hỏi AI" ở mỗi cảnh báo | Hỏi tiếng Việt, AI tự gọi 12 công cụ chỉ đọc (KPI, trạm, kiện, máy, độ nhạy NPV, vốn lưu động, phễu, giá, sự thật trong kế hoạch). |
 | Hỏi đáp hồ sơ lô | `/lot/[mã]` | Khách quét QR hỏi CO₂, nguồn gốc, DPP bằng Việt/Anh; chỉ trả lời từ hồ sơ công khai. |
 
 **Chế độ:** có `ANTHROPIC_API_KEY` thì dùng Claude (`claude-opus-5-5`, tool runner của Anthropic SDK, có fallback phía máy chủ). Không có khóa thì chạy "mô phỏng theo luật" với cùng bộ công cụ, không cần mạng. Giao diện luôn ghi chế độ đang dùng. Lỗi khi gọi Claude → tự quay về mô phỏng và ghi lý do.
 
 **Rào chắn (`lib/ai/guard.ts`)** chặn các câu sau trước khi tới khách: "đã cấp bằng", "xơ có DPP", tuyên bố kháng khuẩn (H4 chưa kiểm chứng), SĐT, tài khoản. Chứng nhận chưa có chỉ cảnh báo. Câu phủ định ("không mang DPP") không bị chặn. Không công cụ nào đọc bảng nông dân.
+
+## Dòng tiền & công thức máy (mở rộng sau 7 cảnh)
+
+| Trang | Làm gì | Bám số liệu |
+|---|---|---|
+| `/dong-tien` (T6) | Mô phỏng tiền mặt theo ngày trong 13 tuần khi tăng quy mô (2027 mở thí điểm; 2028, 2030 tăng từ năm trước). Thanh trượt ngày tồn kho, phải thu, phải trả. So đáy tiền mặt với VLĐ thí điểm 2,5 tỷ và hạn mức dự phòng 5 tỷ. Kho số: thùng cúi tồn có cân, QC, người ký, phả hệ; gói JSON cho ngân hàng chỉ gồm thùng đạt QC. | Biến phí, doanh thu, định phí lấy từ `run()`; VLĐ mô hình = 1,5 tháng biến phí. Điều khoản 30/30/30 ngày là giả định – cần kiểm chứng; ra 1,33–1,47 tháng. Giảm 0,25 tháng ở 2030 = 2,6 tỷ (khớp CONTEXT §7.7). |
+| `/cong-thuc` (M2) | 6 công thức v1 (3 công đoạn × cấp A/B, C). Luật v0 chỉ ra công thức cần xem lại từ dữ liệu thật: kiện lệch đỏ, QC tạp lặp lại, chạy thử hỏng vì xơ ngắn. Lỗi độ ẩm chuyển QC. Kỹ sư đề xuất trong biên → chuyên gia duyệt; người đề xuất không tự duyệt; từ chối phải có lý do. | **Thông số là giá trị minh họa**, chưa phải thông số của VietFiber. Chưa có học máy: dữ liệu chưa có cặp thông số – kết quả. |
 
 ## Phần nào là mô phỏng
 

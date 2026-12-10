@@ -29,6 +29,8 @@ Không có mạng hoặc chưa có khóa: AI chạy chế độ "mô phỏng the
 - *"Sản lượng chỉ đạt một nửa?"* → kéo sản lượng về 50%: NPV vẫn ≥ 0 tới 48%.
 - *"Lấy 3 hợp đồng khung bằng cách nào?"* → mở `/ban-hang`: phễu 20 → 8 → 3, việc ưu tiên hôm nay, thư chào giá đúng người.
 - *"AI có bịa số không?"* → mở `/tro-ly`, chỉ dòng "Đã tra: …" và "nhật ký #…": số đến từ công cụ dữ liệu; AI không ghi được vào CSDL; rào chắn chặn "đã cấp bằng", "xơ có DPP", kháng khuẩn.
+- *"Vốn lưu động lấy đâu?"* → mở `/dong-tien`: năm 2028 phải ứng thêm ≈6,9 tỷ ở tuần 9, so hạn mức dự phòng 5 tỷ; kéo "Khách trả sau" xuống 15 ngày để thấy tiền được giải phóng. Kho số: thùng cúi đạt QC có đủ chứng từ để vay bảo đảm bằng hàng tồn kho. Điều khoản là giả định.
+- *"Bí quyết nằm trong đầu chuyên gia thì nhân bản thế nào?"* → mở `/cong-thuc`: bấm "Soạn đề xuất" ở gợi ý QC tạp → gửi → chuyên gia duyệt → v2 ban hành, v1 còn trong nhật ký. Nói rõ thông số là minh họa.
 - *"Số CO₂?"* → nói thẳng: đo theo lô ≈1.850 kg/t với hệ số giả định, chưa trùng 246 kg/t của VietFiber; cần thẩm định độc lập trước khi công bố.
 
 Ảnh chụp cho slide: `demo/screenshots/` (tạo lại bằng `npm run e2e`).

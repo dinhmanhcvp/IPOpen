@@ -93,6 +93,18 @@ describe("trợ lý điều hành (mô phỏng) trả lời bằng số tra từ
     expect(a.answer).toMatch(/B/);
     expect(a.tools.map((t) => t.name)).toContain("station_costs");
   });
+  it("vốn lưu động 2028: tra kế hoạch tiền, nói rõ giả định", async () => {
+    const a = await ask("Năm 2028 cần ứng bao nhiêu vốn lưu động?");
+    expect(a.tools.map((t) => t.name)).toContain("cash_plan");
+    expect(a.answer).toContain("6,9 tỷ");
+    expect(a.answer).toContain("giả định");
+    expect(a.answer).toContain("tuần 9");
+  });
+  it("khách trả sau 15 ngày → cần ứng ít hơn", async () => {
+    const a = await ask("Nếu khách trả sau 15 ngày thì năm 2028 dòng tiền cần ứng bao nhiêu?");
+    expect(a.tools.map((t) => t.name)).toContain("cash_plan");
+    expect(a.answer).toMatch(/giải phóng/);
+  });
   it("kiện bất thường KB-A-06-02", async () => {
     const a = await ask("Kiện nào hao hụt bất thường?");
     expect(a.answer).toContain("KB-A-06-02");

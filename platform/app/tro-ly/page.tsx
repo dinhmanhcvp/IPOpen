@@ -15,6 +15,7 @@ const SUGGESTIONS = [
   "Máy nào cần bảo trì?",
   "Tuần này nên ưu tiên khách nào?",
   "Điều kiện giải ngân đợt 2 là gì?",
+  "Năm 2028 cần ứng bao nhiêu vốn lưu động?",
 ];
 
 export default async function CopilotPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {

@@ -5,7 +5,7 @@
 export const APPEND_ONLY_TABLES = [
   "leaf_receipt", "raw_lot", "grade_result", "bale", "process_step", "sliver_can", "qc_result",
   "sales_order", "lot_link", "machine_reading", "alert", "alert_ack", "audit_log", "payment",
-  "prospect_event", "sales_offer", "ai_interaction",
+  "prospect_event", "sales_offer", "ai_interaction", "recipe",
 ] as const;
 
 export const SCHEMA = `
@@ -81,6 +81,13 @@ CREATE TABLE sales_offer (id INTEGER PRIMARY KEY, code TEXT NOT NULL, prospect_i
 -- Nhật ký AI: mọi câu hỏi, công cụ đã gọi và câu trả lời (AI gợi ý – người duyệt).
 CREATE TABLE ai_interaction (id INTEGER PRIMARY KEY, ts TEXT NOT NULL, feature TEXT NOT NULL, mode TEXT NOT NULL, actor TEXT NOT NULL,
   input TEXT NOT NULL, tools TEXT NOT NULL, output TEXT NOT NULL, ms INTEGER NOT NULL);
+
+-- M2 Công thức máy: mỗi phiên bản là một dòng; duyệt/từ chối = dòng mới cùng code+version trỏ supersedes về đề xuất.
+-- Thông số trong demo là giá trị MINH HỌA, không phải thông số của VietFiber.
+CREATE TABLE recipe (id INTEGER PRIMARY KEY, code TEXT NOT NULL, version INTEGER NOT NULL CHECK (version >= 1), stage TEXT NOT NULL,
+  grade_group TEXT NOT NULL, fibre TEXT NOT NULL DEFAULT 'xơ lá dứa', params TEXT NOT NULL, rationale TEXT NOT NULL, evidence TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('proposed','approved','rejected')), author TEXT NOT NULL, reviewer TEXT, review_note TEXT, ts TEXT NOT NULL,
+  supersedes INTEGER REFERENCES recipe(id), UNIQUE (code, version, status));
 
 CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 ` + APPEND_ONLY_TABLES.map((t) => `

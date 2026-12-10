@@ -58,6 +58,25 @@ function mockAnswer(db: DB, question: string): Mock {
   };
   const anomaly = (db.prepare("SELECT value FROM meta WHERE key='anomaly_bale'").get() as { value: string }).value;
 
+  // 0. Vốn lưu động / dòng tiền / tồn kho (trước "nếu", vì câu hỏi thường là "nếu khách trả sau 45 ngày…")
+  if (has(q, "von luu dong", "dong tien", "tien mat", "tra sau", "ton kho", "cong no", "phai thu", "vld", "ung bao nhieu", "ung them")) {
+    const year = [2027, 2028, 2029, 2030, 2031].find((y) => q.includes(String(y))) ?? 2028;
+    const ar = numAfter(q, /tra sau|phai thu|cong no/);
+    const stock = numAfter(q, /ton kho/);
+    const input = { year, ar_days: ar && ar <= 120 ? ar : 30, stock_days: stock && stock <= 120 ? stock : 30, ap_days: 30 };
+    const c = use<{ start: string; need_ty: number; trough_week: number; first_cash_in_week: number; steady_wc: { months: number; ty: number; model_months: number; model_ty: number }; vs_default_terms_ty: number; funding_ty: { pilot_wc: number; credit_line: number }; inventory: { cans: number; cans_with_evidence: number; value_with_evidence_ty: number; cover_days: number } }>("cash_plan", input);
+    const fit = c.need_ty <= c.funding_ty.credit_line ? `nằm trong hạn mức tín dụng dự phòng ${vnd(c.funding_ty.credit_line)} tỷ` : `vượt hạn mức dự phòng ${vnd(c.funding_ty.credit_line)} tỷ khoảng ${vnd(c.need_ty - c.funding_ty.credit_line, 1)} tỷ – cần dòng tiền hoạt động hoặc vốn chủ bù`;
+    return {
+      calls,
+      text: `**Năm ${year} cần ứng thêm khoảng ${vnd(c.need_ty, 1)} tỷ tiền mặt, thấp nhất ở tuần ${c.trough_week}; ${fit}.**\n` +
+        `- Tình huống: ${c.start}; tồn kho ${input.stock_days} ngày, khách trả sau ${input.ar_days} ngày, trả nhà cung cấp ${input.ap_days} ngày (giả định – cần kiểm chứng). Tiền khách bắt đầu về từ tuần ${c.first_cash_in_week}.\n` +
+        `- VLĐ ổn định ${vnd(c.steady_wc.months, 2)} tháng biến phí (${vnd(c.steady_wc.ty, 1)} tỷ); mô hình dùng ${vnd(c.steady_wc.model_months, 1)} tháng (${vnd(c.steady_wc.model_ty, 1)} tỷ).` +
+        (c.vs_default_terms_ty ? ` So với điều khoản 30/30/30: ${c.vs_default_terms_ty > 0 ? "giải phóng" : "giam thêm"} ${vnd(Math.abs(c.vs_default_terms_ty), 1)} tỷ.` : "") + `\n` +
+        `- Kho số: ${c.inventory.cans_with_evidence}/${c.inventory.cans} thùng cúi đạt QC và đủ chứng từ, trị giá ${vnd(c.inventory.value_with_evidence_ty, 2)} tỷ theo giá vốn – dùng làm hồ sơ vay bảo đảm bằng hàng tồn kho (tỷ lệ cho vay do ngân hàng quyết).\n` +
+        `- Gợi ý (giám đốc tài chính duyệt): rút ngắn ngày phải thu bằng chiết khấu thanh toán sớm; mỗi 0,25 tháng VLĐ ở năm 2030 ≈ 2,6 tỷ.\n\nNguồn: mô hình tài chính (VLĐ = 1,5 tháng biến phí), kế hoạch tiền 13 tuần, kho số.`,
+    };
+  }
+
   // 1. Độ nhạy / kịch bản "nếu"
   if (has(q, "neu ", "do nhay", "kich ban", "npv", "irr", "hoan von")) {
     const price = numAfter(q, /gia( ban)?/) ?? 338_000;

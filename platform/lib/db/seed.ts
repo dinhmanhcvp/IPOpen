@@ -20,6 +20,7 @@ import { massBalance, type StageInput } from "../calc/massBalance";
 import { detectAnomalies } from "../calc/anomaly";
 import { RULES, RULES_VERSION, gradeFromMetrics, type Grade } from "../calc/grading";
 import { seedPipeline } from "./pipelineSeed";
+import { seedRecipes } from "./recipeSeed";
 
 export const SEED = 20301218;
 export const WEEKS = 8;
@@ -360,6 +361,7 @@ export function generate(db: DB, seed = SEED): SeedSummary {
     meta.run("tariff", String(IMPLIED_TARIFF));
     // ---------- phễu bán hàng (kịch bản viết tay, không dùng prng nên không đổi dữ liệu vận hành) ----------
     seedPipeline(db, START);
+    seedRecipes(db, START);
     meta.run("today", iso(at(WEEKS, 7)));
     run("INSERT INTO ai_interaction (ts,feature,mode,actor,input,tools,output,ms) VALUES (?,?,?,?,?,?,?,?)")
       .run(iso(at(1, 0)), "system", "seed", "hệ thống", "khởi tạo", "[]", "Nhật ký AI bắt đầu. Mọi câu trả lời của trợ lý được ghi tại đây.", 0);

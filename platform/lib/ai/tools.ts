@@ -10,6 +10,8 @@ import { kpiTree } from "../calc/kpi";
 import { THRESHOLDS, PRICE, RAW_SELF, RAW_BUY, LOSS, WASTE_REVENUE, PROCESSING } from "../calc/constants";
 import { detectAnomalies } from "../calc/anomaly";
 import { factsFor } from "./facts";
+import { cashPlan, cashReleased, DEFAULT_TERMS, FUNDING, MODEL_WC_MONTHS, prevBasis, workingCapital, yearBasis } from "../calc/cash";
+import { inventorySummary } from "../inventory";
 import { funnel, priorities, recommendPrice, checkPrice, stockCans, PRICE_POLICY } from "./sales";
 
 const r0 = (x: number) => Math.round(x);
@@ -115,6 +117,32 @@ export const TOOLS: ToolDef[] = [
         gross_margin_2030_per_kg: r0(gm.grossMargin), net_income_2030_ty: r1(r.years[3].ni / 1000),
         plan: { npv_ty: r1(base.npv / 1000), irr: r3(base.irr ?? 0), payback_years: r1(base.payback ?? 0), price: PRICE, raw_self: RAW_SELF, loss: LOSS },
         unit: "NPV @12% 5 năm, tỷ đồng; không tính giá trị cuối kỳ",
+      };
+    },
+  }),
+  def({
+    name: "cash_plan", label: "Vốn lưu động và tiền 13 tuần",
+    description: "Kế hoạch tiền 13 tuần khi tăng quy mô (2027 mở thí điểm; 2028, 2029, 2030, 2031 tăng từ năm trước): tiền phải ứng thêm ở đáy, tuần tiền khách bắt đầu về, VLĐ ổn định theo điều khoản thanh toán so với 1,5 tháng biến phí của mô hình, cùng tồn kho cúi có chứng từ. Điều khoản mặc định 30/30/30 ngày là giả định.",
+    schema: z.object({
+      year: z.number().int().min(2027).max(2031).default(2028).describe("Năm của mô hình"),
+      stock_days: z.number().min(0).max(120).default(DEFAULT_TERMS.stockDays).describe("Ngày tồn kho xơ thô + cúi"),
+      ar_days: z.number().min(0).max(120).default(DEFAULT_TERMS.arDays).describe("Ngày khách trả sau"),
+      ap_days: z.number().min(0).max(120).default(DEFAULT_TERMS.apDays).describe("Ngày trả nhà cung cấp xơ mua ngoài và dịch vụ"),
+    }),
+    run: (db, a) => {
+      const terms = { stockDays: a.stock_days, arDays: a.ar_days, apDays: a.ap_days };
+      const b = yearBasis(a.year), prev = prevBasis(a.year);
+      const plan = cashPlan(b, terms, prev);
+      const wc = workingCapital(b, terms), wc0 = workingCapital(b, DEFAULT_TERMS);
+      const inv = inventorySummary(db);
+      return {
+        year: a.year, terms, start: prev ? `tăng từ mức ${a.year - 1}` : "mở dây chuyền từ kho và công nợ bằng 0",
+        need_ty: r1(-plan.trough / 1000), trough_week: plan.troughWeek, first_cash_in_week: plan.firstInWeek,
+        steady_wc: { months: r3(wc.months), ty: r1(wc.trieu / 1000), model_months: MODEL_WC_MONTHS, model_ty: r1(b.modelWc / 1000) },
+        vs_default_terms_ty: r1(cashReleased(b, wc0.months - wc.months) / 1000),
+        funding_ty: { pilot_wc: FUNDING.pilotWc / 1000, credit_line: FUNDING.creditLine / 1000 },
+        inventory: { cans: inv.nCans, cans_with_evidence: inv.nFull, value_with_evidence_ty: r3(inv.fullValueTrieu / 1000), cover_days: r1(inv.coverDays) },
+        note: "Điều khoản thanh toán là giả định – cần kiểm chứng; tiền lá vẫn trả ≤24 giờ. Đơn vị tỷ đồng.",
       };
     },
   }),

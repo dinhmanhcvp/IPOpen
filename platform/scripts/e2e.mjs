@@ -284,6 +284,43 @@ try {
   await page.goto(BASE + "/nha-may/may");
   check((await page.locator("[data-testid^=ask-ai-]").count()) > 0, "cảnh báo có nút Hỏi AI");
 
+  console.log("Cảnh 8 – dòng tiền & kho số (T6)");
+  await page.goto(BASE + "/dong-tien");
+  await page.waitForLoadState("networkidle");
+  check((await page.getByTestId("cash-need").textContent()).includes("6,9"), "2028 cần ứng thêm 6,9 tỷ");
+  check((await page.getByTestId("cash-first-in").textContent()).includes("9"), "tiền khách về từ tuần 9");
+  check((await page.getByTestId("cash-verdict").textContent()).includes("Vượt hạn mức"), "so hạn mức dự phòng 5 tỷ");
+  await page.getByTestId("cash-year-2030").click();
+  await page.getByTestId("cash-arDays").fill("15");
+  await page.waitForFunction(() => document.querySelector("[data-testid=cash-freed]")?.textContent?.startsWith("+") && !document.querySelector("[data-testid=cash-freed]")?.textContent?.startsWith("+0,0"));
+  check((await page.getByTestId("cash-freed").textContent()).includes("5,2"), "2030: khách trả sau 15 ngày → giải phóng 5,2 tỷ");
+  check((await page.getByTestId("inventory-value").textContent()).includes("0,95"), "kho số: 0,95 tỷ tồn kho đủ chứng từ");
+  await shot("08-dong-tien.png");
+  const inv = await fetch(BASE + "/api/inventory").then((r) => r.json());
+  check(inv.schema === "duatex.inventory-evidence/0.1" && inv.items.length === inv.totals.cans && inv.items.every((x) => x.qc.pass), "gói chứng từ tồn kho chỉ gồm thùng đạt QC");
+  check(!/\(giả\)|0900\d{6}|DEMO\d/.test(JSON.stringify(inv)), "gói tồn kho không có dữ liệu cá nhân");
+  await page.goto(BASE + "/tro-ly?q=" + encodeURIComponent("Năm 2028 cần ứng bao nhiêu vốn lưu động?"));
+  await page.getByTestId("answer").first().waitFor({ timeout: 20000 });
+  check((await page.getByTestId("answer").first().textContent()).includes("6,9 tỷ"), "trợ lý trả lời vốn lưu động từ kế hoạch tiền");
+
+  console.log("Cảnh 9 – công thức máy (M2)");
+  await page.goto(BASE + "/cong-thuc");
+  await page.waitForLoadState("networkidle");
+  check((await page.getByTestId("recipe-banner").textContent()).includes("giá trị minh họa"), "ghi rõ thông số minh họa");
+  check((await page.getByTestId("suggest-R1-CT-XE-AB").textContent()).includes("KB-A-06-02") && (await page.getByTestId("suggest-btn-R1-CT-XE-AB").count()) === 0, "lệch đơn lẻ KB-A-06-02 → kiểm tra máy, không đổi công thức");
+  await page.getByTestId("suggest-btn-R2-CT-XE-AB").click();
+  check((await page.getByTestId("param-grid_mm").inputValue()) === "7", "gợi ý điểm khởi đầu: khe lưới 8 → 7 mm");
+  await page.getByTestId("propose-btn").click();
+  await page.getByTestId("pending-CT-XE-AB").waitFor();
+  check(true, "kỹ sư gửi đề xuất v2 chờ duyệt");
+  await shot("09a-cong-thuc-de-xuat.png");
+  await page.getByTestId("review-note-CT-XE-AB").fill("Chạy 1 ca đối chứng, so tạp và hao hụt");
+  await page.getByTestId("approve-CT-XE-AB").click();
+  await page.waitForFunction(() => document.querySelector("[data-testid=recipe-version-CT-XE-AB]")?.textContent?.includes("v2"));
+  check((await page.getByTestId("recipe-history").textContent()).includes("CT-XE-AB v1"), "chuyên gia duyệt → v2 ban hành, v1 vẫn trong nhật ký");
+  check(await page.getByTestId("resolved-R2-CT-XE-AB").isVisible(), "gợi ý đã xử lý → chuyển sang theo dõi");
+  await shot("09b-cong-thuc-ban-hanh.png");
+
   check(errors.length === 0, `không lỗi console (${errors.length})`);
   if (errors.length) console.log(errors.slice(0, 5));
   await browser.close();
