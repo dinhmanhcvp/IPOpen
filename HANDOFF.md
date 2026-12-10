@@ -9,6 +9,12 @@ Thuyết minh đã hoàn thiện (38 trang, 19 hình, có phụ lục thuật ng
 
 ## 2. Đã làm trong phiên này
 
+### Phiên 11/12: slide v3 – họa tiết chìm, bố cục đa dạng
+- Họa tiết chìm sinh bằng code (`python3 deck/textures.py` → `deck/assets/tex/`): mắt dứa (lưới thoi) ở góc slide, bó xơ chải trên slide tối, ngọn lá dứa nét mảnh ở slide kết, lưới chấm ở slide nền tảng số. Độ mờ dần vẽ sẵn trong SVG (không dùng `mask-image`, vì Chrome in thành ảnh và PDF nặng 20 MB).
+- Ba nền xen kẽ: giấy, xanh xám nhạt (`sage`), xanh rừng (`dark`); vạch vàng tiến độ ở mép trên (từ `--i` do `export.mjs` gán).
+- Bố cục mới: `van-de` tách đôi với ảnh lửa thật (trích video VietFiber); `san-pham` thẻ ảnh xơ có giá đặt trên ảnh; `thi-truong` vòng TAM/SAM/SOM (minh họa, không theo tỷ lệ); `mo-hinh` ba thẻ nổi; `nen-tang-so` nền tối; `tai-chinh` dải số liệu tối ở chân; `rui-ro` số thứ tự và nhãn mức; `doi-ngu` chữ lồng tên.
+- PDF 7,4 MB, 16 trang, không tràn lề.
+
 ### Phiên 10/12 tối: slide và phim theo chuẩn "enterprise"
 **Slide v2** (`deck/`): hệ thiết kế mới trong `deck/deck.css`.
 - Chữ: Be Vietnam Pro (tiêu đề 600, kéo chữ chặt) + IBM Plex Mono cho nhãn, nguồn, số trang.

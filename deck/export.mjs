@@ -18,6 +18,7 @@ html,body{margin:0;padding:0}
 ${css}
 section{width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;position:relative;page-break-after:always;break-after:page}
 section>aside{display:none}
+${deck.order.map((id, i) => `#${id}{--i:${i + 1}}`).join("")}
 .rise{animation:none!important;opacity:1!important;transform:none!important}
 </style></head><body>${slides}</body></html>`;
 const out = path.join(here, "dist");
@@ -39,7 +40,7 @@ for (let i = 0; i < ids.length; i++) {
     const fb = s.querySelector(".bot");
     if (!fb) return false;
     const foot = fb.getBoundingClientRect().top;
-    return [...s.querySelectorAll(":scope > *:not(aside):not(.bot):not(.photo)")].some((c) => c.getBoundingClientRect().bottom > foot - 8);
+    return [...s.querySelectorAll(":scope > *:not(aside):not(.bot):not(.photo):not(.deco)")].some((c) => c.getBoundingClientRect().bottom > foot - 8);
   });
   if (o) overflow.push(ids[i]);
 }
