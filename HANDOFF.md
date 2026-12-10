@@ -5,7 +5,7 @@ Nhánh làm việc: `claude/vietfiber-shipment-demo-3vumqn` (chưa gộp vào ma
 
 ## 1. Trạng thái một dòng
 
-Thuyết minh đã hoàn thiện (38 trang, 19 hình, có phụ lục thuật ngữ). Nền tảng DứaTex OS chạy được 7 cảnh demo (5 vận hành + 2 AI bán hàng/trợ lý) và qua kiểm thử: 116 unit test, 96 e2e. Trang chính là **hành trình 3D** (mô hình Blender → hạt WebGL, 10 chương theo một ki-lô-gam cúi); 7 cảnh demo chuyển sang `/demo`. **Còn thiếu thông tin đội, số liệu khảo sát và việc nộp hồ sơ (hạn 10/12).**
+Thuyết minh đã hoàn thiện (38 trang, 19 hình, có phụ lục thuật ngữ). Nền tảng DứaTex OS chạy được 7 cảnh demo (5 vận hành + 2 AI bán hàng/trợ lý) và qua kiểm thử: 122 unit test, 107 e2e. Trang chính là **hành trình 3D** (mô hình Blender → hạt WebGL, 10 chương theo một ki-lô-gam cúi); 7 cảnh demo chuyển sang `/demo`. **Còn thiếu thông tin đội, số liệu khảo sát và việc nộp hồ sơ (hạn 10/12).**
 
 ## 2. Đã làm trong phiên này
 
@@ -34,6 +34,7 @@ Thuyết minh đã hoàn thiện (38 trang, 19 hình, có phụ lục thuật ng
 ### Mở rộng nền tảng (10/12)
 - `/dong-tien` (T6): kế hoạch tiền 13 tuần + kho số. **Phát hiện cần đội xem:** khi tăng quy mô 2027 → 2028, theo điều khoản giả định 30/30/30 ngày, cần ứng thêm ≈6,9 tỷ (đáy ở tuần 9), lớn hơn hạn mức tín dụng dự phòng ~5 tỷ trong kế hoạch gọi vốn. Mô hình tài chính đã trừ ΔVLĐ trong dòng tiền năm nên NPV/IRR không đổi; đây là câu hỏi về **nguồn** tiền trong năm 2028, chưa sửa tài liệu.
 - Thí điểm 2027: cần ≈3,5 tỷ ở đáy, lớn hơn khoản VLĐ thí điểm 2,5 tỷ của đợt 1 (vẫn trong 2,5 + hạn mức 5 tỷ).
+- `/chay-thu` (T1): hồ sơ chạy thử, H2 đo được 6/8 (mô phỏng), báo cáo từng lần, gợi ý cấu hình + kiện mẫu cho khách kế tiếp. Bảng điều hành lấy H2 từ đây thay cho "Chưa đo". Cần số đo cơ lý sợi thật từ khách khi có.
 - `/cong-thuc` (M2): thông số công thức là giá trị minh họa; cần chuyên gia VietFiber cung cấp số thật trước khi đưa ảnh vào slide.
 
 ### Thuyết minh – các thay đổi về từ ngữ
@@ -78,7 +79,7 @@ bash docs/build.sh
 cd platform && npm install
 npm run setup     # tạo CSDL demo từ seed
 npm run dev       # http://localhost:3000 ; npm run dev:lan để mở trên điện thoại
-npm test          # 116 unit test
+npm test          # 122 unit test
 npm run build && npm run e2e   # 96 e2e (Playwright, Chromium có sẵn; AI ở chế độ mô phỏng)
 npm run golden    # xuất lại số chuẩn từ model/financial_model.py
 ```

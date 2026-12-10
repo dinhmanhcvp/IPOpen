@@ -8,8 +8,9 @@ const NAV = [
   { href: "/mang-luoi", label: "5 · Mạng lưới" },
   { href: "/ban-hang", label: "6 · Bán hàng AI" },
   { href: "/tro-ly", label: "7 · Trợ lý AI" },
-  { href: "/dong-tien", label: "8 · Dòng tiền" },
-  { href: "/cong-thuc", label: "9 · Công thức" },
+  { href: "/chay-thu", label: "8 · Chạy thử" },
+  { href: "/dong-tien", label: "9 · Dòng tiền" },
+  { href: "/cong-thuc", label: "10 · Công thức" },
 ];
 
 export function SimBanner() {
@@ -47,7 +48,7 @@ export function Shell({ active, children, wide = true }: { active?: string; chil
             {NAV.map((n, i) => (
               <Link key={n.href} href={n.href}
                 className={`px-3 py-1.5 rounded-full whitespace-nowrap transition ${active === n.href ? "bg-fibre text-night" : "text-fibre/75 hover:text-fibre hover:bg-white/5"}`}>
-                <span className="mono text-[11px] opacity-60 mr-1.5">{String(i + 1).padStart(2, "0")}</span>{n.label.replace(/^\d · /, "")}
+                <span className="mono text-[11px] opacity-60 mr-1.5">{String(i + 1).padStart(2, "0")}</span>{n.label.replace(/^\d+ · /, "")}
               </Link>
             ))}
           </nav>

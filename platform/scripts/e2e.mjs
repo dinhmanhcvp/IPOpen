@@ -321,6 +321,34 @@ try {
   check(await page.getByTestId("resolved-R2-CT-XE-AB").isVisible(), "gợi ý đã xử lý → chuyển sang theo dõi");
   await shot("09b-cong-thuc-ban-hanh.png");
 
+  console.log("Cảnh 10 – phòng chạy thử (T1)");
+  await page.goto(BASE + "/chay-thu");
+  await page.waitForLoadState("networkidle");
+  check((await page.getByTestId("h2-status").textContent()).trim() === "6/8", "H2 đo được: 6/8 lần chạy thử đạt");
+  check((await page.getByTestId("trial-suggestion").textContent()).includes("TR-KTN-0"), "gợi ý cấu hình dẫn chiếu lần chạy thử đã đạt");
+  check((await page.getByTestId("trial-bale").inputValue()).startsWith("KB-"), "gợi ý sẵn kiện tồn đạt QC");
+  await shot("10a-chay-thu.png");
+  await page.getByTestId("trial-result").selectOption("fail");
+  await page.getByTestId("trial-submit").click();
+  await page.getByTestId("trial-error").waitFor();
+  check((await page.getByTestId("trial-error").textContent()).includes("nguyên nhân"), "không đạt mà thiếu nguyên nhân → bị chặn");
+  await page.getByTestId("trial-result").selectOption("pass");
+  await page.getByTestId("trial-submit").click();
+  await page.waitForFunction(() => document.querySelector("[data-testid=h2-status]")?.textContent?.trim() === "7/9");
+  check((await page.getByTestId("trial-msg").textContent()).includes("TR-KTN-09"), "ghi đạt TR-KTN-09 → H2 lên 7/9");
+  check((await page.getByTestId("trial-prospect").inputValue()) === "KTN-10", "chuyển sang khách kế tiếp KTN-10");
+  await page.goto(BASE + "/ban-hang");
+  check((await page.content()).includes("KTN-09"), "phễu bán hàng có KTN-09");
+  await page.goto(BASE + "/chay-thu/TR-KTN-07");
+  check((await page.getByTestId("moisture-gap").textContent()).includes("sau khi QC"), "báo cáo KTN-07: ẩm tăng sau QC, không phải lỗi máy");
+  check(!/\(giả\)|0900\d{6}/.test(await page.getByTestId("trial-trace").textContent()), "báo cáo chỉ hiện HTX/vùng, không tên hộ");
+  await page.waitForTimeout(900); // chờ hiệu ứng hiện trang
+  await shot("10b-bao-cao-chay-thu.png");
+  await page.goto(BASE + "/dieu-hanh");
+  check((await page.content()).includes("7/9 lần đạt"), "bảng điều hành: H2 lấy từ phòng chạy thử");
+  const badTrial = await fetch(BASE + "/api/trials", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ prospect: "KTN-01", result: "pass", blend: 20, ne: 30, partner: "bông", kg: 300, bale: "KB-A-08-03" }) });
+  check(badTrial.status === 409, "API từ chối ghi lại khách đã có kết quả");
+
   check(errors.length === 0, `không lỗi console (${errors.length})`);
   if (errors.length) console.log(errors.slice(0, 5));
   await browser.close();

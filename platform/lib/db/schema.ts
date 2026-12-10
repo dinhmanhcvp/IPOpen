@@ -5,7 +5,7 @@
 export const APPEND_ONLY_TABLES = [
   "leaf_receipt", "raw_lot", "grade_result", "bale", "process_step", "sliver_can", "qc_result",
   "sales_order", "lot_link", "machine_reading", "alert", "alert_ack", "audit_log", "payment",
-  "prospect_event", "sales_offer", "ai_interaction", "recipe",
+  "prospect_event", "sales_offer", "ai_interaction", "recipe", "trial",
 ] as const;
 
 export const SCHEMA = `
@@ -88,6 +88,12 @@ CREATE TABLE recipe (id INTEGER PRIMARY KEY, code TEXT NOT NULL, version INTEGER
   grade_group TEXT NOT NULL, fibre TEXT NOT NULL DEFAULT 'xơ lá dứa', params TEXT NOT NULL, rationale TEXT NOT NULL, evidence TEXT NOT NULL,
   status TEXT NOT NULL CHECK (status IN ('proposed','approved','rejected')), author TEXT NOT NULL, reviewer TEXT, review_note TEXT, ts TEXT NOT NULL,
   supersedes INTEGER REFERENCES recipe(id), UNIQUE (code, version, status));
+
+-- T1 Phòng chạy thử số: mỗi lần khách kéo sợi thử là một dòng, lô mẫu truy tới kiện (bales = JSON mã kiện). Mô phỏng.
+CREATE TABLE trial (id INTEGER PRIMARY KEY, code TEXT UNIQUE NOT NULL, prospect_id INTEGER NOT NULL REFERENCES prospect(id), ts TEXT NOT NULL,
+  blend_pct REAL NOT NULL CHECK (blend_pct > 0 AND blend_pct <= 100), ne REAL NOT NULL CHECK (ne > 0), partner_fibre TEXT NOT NULL, kg REAL NOT NULL CHECK (kg > 0),
+  bales TEXT NOT NULL, recipe TEXT NOT NULL, result TEXT NOT NULL CHECK (result IN ('pass','fail')), reason TEXT, actor TEXT NOT NULL,
+  supersedes INTEGER REFERENCES trial(id));
 
 CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 ` + APPEND_ONLY_TABLES.map((t) => `

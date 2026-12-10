@@ -25,16 +25,16 @@ Khi trình diễn nên dùng bản build: `npm run build && node scripts/dev-lan
 
 | Lệnh | Nội dung | Kết quả hiện tại |
 |---|---|---|
-| `npm test` | 116 kiểm thử đơn vị/tích hợp (Vitest), gồm 28 cho AI, 7 cho dòng tiền, 5 cho công thức máy | đạt |
+| `npm test` | 122 kiểm thử đơn vị/tích hợp (Vitest), gồm 28 cho AI, 7 cho dòng tiền, 5 cho công thức máy, 6 cho phòng chạy thử | đạt |
 | `npm run typecheck` | TypeScript strict | sạch |
-| `npm run build && npm run e2e` | 96 kiểm tra đầu-cuối Playwright: hành trình 3D (từng chương ↔ hình 3D ↔ sổ lô, QR dựng từ hạt giải mã được, di động, giảm chuyển động) + 7 cảnh + dòng tiền + công thức máy (AI ở chế độ mô phỏng); ảnh vào `demo/screenshots/` | đạt |
+| `npm run build && npm run e2e` | 107 kiểm tra đầu-cuối Playwright: hành trình 3D (từng chương ↔ hình 3D ↔ sổ lô, QR dựng từ hạt giải mã được, di động, giảm chuyển động) + 7 cảnh + dòng tiền + công thức máy + phòng chạy thử (AI ở chế độ mô phỏng); ảnh vào `demo/screenshots/` | đạt |
 | `npm run golden` | xuất lại `data/model_golden.json` từ mô hình Python | – |
 
 Kiểm thử bám số liệu:
 - **Đối chiếu mô hình tài chính:** `lib/calc/finance.ts` khớp `run()` Python ở 8 kịch bản (từng dòng năm, NPV ±0,5 triệu, IRR ±0,01 điểm, hoàn vốn ±0,001 năm). Ngưỡng NPV = 0: giá 304.400, xơ thô 217.500, sản lượng 48%.
 - **Cây KPI:** 84.860 đ/kg (2029–31), 41.200 (2027), 74.240 (2028); dữ liệu vận hành 8 tuần cũng ra 84.860 (±1 đ).
 - **Kịch bản cố ý:** trạm B vượt 200.000 đ/kg từ tuần 5 (đúng 4 cảnh báo); đúng 1 kiện đỏ ở "Xé – loại tạp"; chỉ máy chải 2 báo bất thường, trong tuần 7.
-- **Quy tắc:** bản ghi sản xuất append-only (trigger chặn UPDATE/DELETE ở 18 bảng, gồm phễu bán hàng, thư chào giá, công thức máy và nhật ký AI; sửa = bản ghi mới `supersedes`); hồ sơ lô công khai không lộ tên hộ/SĐT/tài khoản/giá thành; không ghi "đã cấp bằng"; không nhận "xơ có DPP".
+- **Quy tắc:** bản ghi sản xuất append-only (trigger chặn UPDATE/DELETE ở 19 bảng, gồm phễu bán hàng, thư chào giá, công thức máy, hồ sơ chạy thử và nhật ký AI; sửa = bản ghi mới `supersedes`); hồ sơ lô công khai không lộ tên hộ/SĐT/tài khoản/giá thành; không ghi "đã cấp bằng"; không nhận "xơ có DPP".
 
 ## Hành trình 3D (trang chính)
 
@@ -87,10 +87,11 @@ Nguyên tắc: **số do mã và công cụ tính, AI chỉ viết lời; AI g�
 
 **Rào chắn (`lib/ai/guard.ts`)** chặn các câu sau trước khi tới khách: "đã cấp bằng", "xơ có DPP", tuyên bố kháng khuẩn (H4 chưa kiểm chứng), SĐT, tài khoản. Chứng nhận chưa có chỉ cảnh báo. Câu phủ định ("không mang DPP") không bị chặn. Không công cụ nào đọc bảng nông dân.
 
-## Dòng tiền & công thức máy (mở rộng sau 7 cảnh)
+## Chạy thử, dòng tiền & công thức máy (mở rộng sau 7 cảnh)
 
 | Trang | Làm gì | Bám số liệu |
 |---|---|---|
+| `/chay-thu` (T1) | Mỗi lần khách chạy thử là một hồ sơ: tỷ lệ pha, chi số, kiện mẫu truy tới xơ thô và HTX, QC nhà máy, kết quả, nguyên nhân. H2 (≥ 6/8 đạt) đo được: 6/8. Gợi ý theo luật cho khách kế tiếp: cấu hình đã đạt cùng phân khúc, việc phải kiểm rút từ lần hỏng, 3 kiện tồn đạt QC ẩm thấp nhất. Ghi kết quả → phễu bán hàng, H2 trên bảng điều hành và nhật ký cập nhật. Báo cáo từng lần (`/chay-thu/<mã>`): ví dụ KTN-07 QC nhà máy đo ẩm 8,0%, khách đo 13% → ẩm tăng sau QC. | Khách, cấu hình pha/chi số, kết quả là **mô phỏng**; kiện mẫu là kiện thật trong dữ liệu demo. Không ghi chỉ tiêu cơ lý sợi vì chưa có số đo thật. |
 | `/dong-tien` (T6) | Mô phỏng tiền mặt theo ngày trong 13 tuần khi tăng quy mô (2027 mở thí điểm; 2028, 2030 tăng từ năm trước). Thanh trượt ngày tồn kho, phải thu, phải trả. So đáy tiền mặt với VLĐ thí điểm 2,5 tỷ và hạn mức dự phòng 5 tỷ. Kho số: thùng cúi tồn có cân, QC, người ký, phả hệ; gói JSON cho ngân hàng chỉ gồm thùng đạt QC. | Biến phí, doanh thu, định phí lấy từ `run()`; VLĐ mô hình = 1,5 tháng biến phí. Điều khoản 30/30/30 ngày là giả định – cần kiểm chứng; ra 1,33–1,47 tháng. Giảm 0,25 tháng ở 2030 = 2,6 tỷ (khớp CONTEXT §7.7). |
 | `/cong-thuc` (M2) | 6 công thức v1 (3 công đoạn × cấp A/B, C). Luật v0 chỉ ra công thức cần xem lại từ dữ liệu thật: kiện lệch đỏ, QC tạp lặp lại, chạy thử hỏng vì xơ ngắn. Lỗi độ ẩm chuyển QC. Kỹ sư đề xuất trong biên → chuyên gia duyệt; người đề xuất không tự duyệt; từ chối phải có lý do. | **Thông số là giá trị minh họa**, chưa phải thông số của VietFiber. Chưa có học máy: dữ liệu chưa có cặp thông số – kết quả. |
 

@@ -6,6 +6,7 @@ import { getDb } from "@/lib/db/client";
 import { actualKpi, alerts, stationWeeklyCost } from "@/lib/db/queries";
 import { THRESHOLDS, LEAF_KG_PER_KG_RAW } from "@/lib/calc/constants";
 import { vnd, pct } from "@/lib/calc/format";
+import { h2Status } from "@/lib/trials";
 
 export const dynamic = "force-dynamic";
 export default function Dashboard() {
@@ -22,9 +23,10 @@ export default function Dashboard() {
   const leafKg = (db.prepare("SELECT SUM(l.leaf_kg) kg FROM leaf_receipt l JOIN lot_link ll ON ll.parent_code=l.code JOIN raw_lot r ON r.code=ll.child_code WHERE r.week<=8").get() as { kg: number }).kg;
   const last4 = st.filter((r) => r.week >= 5);
   const raw4 = last4.reduce((s, r) => s + r.costPerKg * r.kg, 0) / last4.reduce((s, r) => s + r.kg, 0);
+  const h2 = h2Status(db);
   const H: { id: string; t: string; v: string; lvl: "ok" | "warn" | "alert" | "muted" }[] = [
     { id: "H1", t: "Giá bán ≥ 304.400 đ/kg", v: `Thực tế ${vnd(k.params.price)} đ/kg (đơn hàng mô phỏng)`, lvl: k.params.price >= THRESHOLDS.priceFloor ? "ok" : "alert" },
-    { id: "H2", t: "≥ 6/8 lần chạy thử đạt", v: "Chưa đo – dữ liệu từ phòng chạy thử T1", lvl: "muted" },
+    { id: "H2", t: "≥ 6/8 lần chạy thử đạt", v: `${h2.pass}/${h2.done} lần đạt (${pct(h2.rate, 0)}) – phòng chạy thử, mô phỏng`, lvl: h2.met ? "ok" : h2.stillPossible ? "warn" : "alert" },
     { id: "H3", t: "Xơ thô tự làm ≤ 200.000 đ/kg", v: `BQ 4 tuần cuối ${vnd(raw4)} đ/kg; trạm B vượt mốc`, lvl: raw4 <= 200_000 ? "warn" : "alert" },
     { id: "H4", t: "Kháng khuẩn trên vải pha", v: "Chưa đo – phòng thí nghiệm công nhận", lvl: "muted" },
     { id: "H5", t: "Lá ≥ 80% kế hoạch", v: `${pct(leafKg / leafPlanKg, 0)} kế hoạch lá`, lvl: leafKg / leafPlanKg >= 0.8 ? "ok" : "alert" },
