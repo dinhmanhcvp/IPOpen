@@ -98,7 +98,7 @@ Kịch bản trình diễn: `platform/demo/KICH_BAN_DEMO.md`. Ảnh cho slide: `
 - [ ] Xuất PDF slide; gửi kèm PDF thuyết minh và `data/DuaTex Hub - Bang tinh tai chinh.xlsx`.
 
 **Lệch số liệu cần quyết (chưa tự sửa, theo quy tắc "báo trước khi sửa"):**
-- [ ] Slide `deck/slides/do-nhay.html` và `CONTEXT.md` ghi ngưỡng giá **304.000**. Model tính ra **304.400**; thuyết minh đã dùng 304.400.
+- [x] Ngưỡng giá thống nhất **304.400** (model) ở slide `do-nhay`, `CONTEXT.md`, prompt nền tảng (đã sửa 10/12 theo quyết định của người dùng).
 - [ ] CO₂ theo lô trong nền tảng ≈ **1.850 kg/t**, vì có tính điện ở trạm. Hồ sơ VietFiber ghi **246 kg/t**. Thuyết minh vẫn dùng số của VietFiber, kèm ghi chú "sẽ thẩm định". Cần chọn cách trình bày thống nhất trước khi demo.
 - [ ] Slide vẫn dùng "cúi ghép", khớp thuyết minh. Có thể thêm một dòng giải thích trên slide `san-pham`.
 - [ ] Bản Claude Doc của thuyết minh chưa cập nhật theo bản mới. Nguồn đúng là `docs/thuyet-minh.md`.

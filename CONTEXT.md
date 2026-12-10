@@ -228,7 +228,7 @@ Chuỗi phả hệ: **lô lá → lô xơ thô → kiện bông hóa → thùng 
 
 | Nhánh | Nguồn | Cảnh báo |
 | --- | --- | --- |
-| Giá bán thực | T2 | <304.000 |
+| Giá bán thực | T2 | <304.400 đ/kg (NPV = 0) |
 | Giá xơ thô tự làm/trạm | S1–S3 | >200.000 (mốc) / >217.500 (an toàn) |
 | Tỷ lệ tự làm | S1 | thấp hơn KH 10 điểm % |
 | Hao hụt theo công đoạn | M1, S4 | >18% |

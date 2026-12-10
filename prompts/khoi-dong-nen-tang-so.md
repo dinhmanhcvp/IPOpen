@@ -29,7 +29,7 @@ Kể trọn câu chuyện một lô hàng trong khoảng 90 giây trên màn chi
 | M3 | Giám sát máy (mô phỏng) | Chuỗi dòng điện giả cho vài máy; phát hiện bất thường đơn giản (z-score hoặc ngưỡng); hiện cảnh báo và kWh/kg so định mức điện 5.021 đ/kg. |
 | T3 | Hồ sơ lô (trang công khai qua QR) | `/lot/[code]`: chuỗi phả hệ lá → xơ thô → kiện → thùng cúi, phiếu QC, nút xuất JSON. Chỉ hiển thị HTX và vùng, không hiển thị tên hộ. |
 | T4 | CO₂ và nước theo lô | Tính từ kWh của lô × hệ số phát thải lưới điện (để thành tham số, ghi nguồn khi chốt) + km vận chuyển. So với mức trung bình 246 kg CO₂/tấn. |
-| Dashboard | Cây KPI | `lãi gộp/kg = giá bán + phế phẩm − giá xơ thô BQ × (1 + hao hụt) − chế biến`. Với tham số năm 2030 phải ra đúng **84.860 đ/kg**. Có thanh trượt giả định (giá bán, giá xơ thô tự làm, tỷ lệ tự làm, hao hụt) để chạy độ nhạy trực tiếp khi bị phản biện. Cảnh báo khi giá bán <304.000, xơ thô tự làm >200.000 (mốc) hoặc >217.500 (an toàn), hao hụt >18%. Bảng trạng thái H1–H5. |
+| Dashboard | Cây KPI | `lãi gộp/kg = giá bán + phế phẩm − giá xơ thô BQ × (1 + hao hụt) − chế biến`. Với tham số năm 2030 phải ra đúng **84.860 đ/kg**. Có thanh trượt giả định (giá bán, giá xơ thô tự làm, tỷ lệ tự làm, hao hụt) để chạy độ nhạy trực tiếp khi bị phản biện. Cảnh báo khi giá bán <304.400, xơ thô tự làm >200.000 (mốc) hoặc >217.500 (an toàn), hao hụt >18%. Bảng trạng thái H1–H5. |
 | N1 | Bảng điều khiển mạng lưới (mô phỏng) | 3 nhà máy giả: sản lượng, hao hụt, dừng máy; benchmark ẩn danh; ghi rõ "đề xuất, cần thống nhất với tác giả". |
 
 **Làm thêm nếu còn thời gian (theo thứ tự):**
@@ -41,7 +41,7 @@ Kể trọn câu chuyện một lô hàng trong khoảng 90 giây trên màn chi
 - Đề xuất stack mặc định để làm nhanh: Next.js (App Router) + TypeScript + Tailwind, Prisma + SQLite (đổi sang PostgreSQL được), Recharts, thư viện tạo QR, Vitest. Bạn được đề xuất stack khác nếu lý do rõ ràng, nhưng phải chạy local bằng 1–2 lệnh.
 - Mô hình dữ liệu xoay quanh **LÔ** với chuỗi phả hệ `leaf_receipt → raw_lot → bale → sliver_can → order`. Các bảng tối thiểu: `cooperative, farmer, plot, station, leaf_receipt, raw_lot, grade_result, process_step, bale, sliver_can, qc_result, machine, machine_reading, order, customer, plant` (dùng cho N1). Sản lượng và hồ sơ lô là append-only.
 - **Seed dữ liệu từ giả định của mô hình tài chính:** 2 trạm, 4 máy tách xơ, khoảng 8 tuần vận hành, khoảng 60 lô. Giá xơ thô tự làm dao động quanh 170.000; một trạm cố ý vượt 200.000 để demo cảnh báo. Có một công đoạn hao hụt bất thường và một máy có tín hiệu bất thường.
-- Unit test cho mọi hàm tính toán: cân bằng khối lượng, cây KPI, CO₂/lô, phân cấp v0. Test cây KPI phải tái tạo đúng 84.860 đ/kg và các ngưỡng 304.000 / 217.500.
+- Unit test cho mọi hàm tính toán: cân bằng khối lượng, cây KPI, CO₂/lô, phân cấp v0. Test cây KPI phải tái tạo đúng 84.860 đ/kg và các ngưỡng 304.400 / 217.500.
 - Giao diện tiếng Việt, rõ ràng trên máy chiếu: chữ lớn, tương phản cao, bảng màu của deck (#12352B, #F6F3EA, #E9B949), font Be Vietnam Pro.
 - Không có secret trong repo; tạo `.env.example`. Mọi dữ liệu cá nhân đều là dữ liệu giả.
 - Mỗi màn hình mô phỏng có nhãn nhỏ "Dữ liệu mô phỏng".
