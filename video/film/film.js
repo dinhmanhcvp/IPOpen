@@ -66,14 +66,18 @@ async function build() {
   tl.from("#s3legal", { opacity: 0, y: 40, duration: 0.9 }, 18.4);
   tl.fromTo("#s3legal", { boxShadow: "0 0 0 0 rgba(233,185,73,0)" }, { boxShadow: "0 0 0 3px rgba(233,185,73,.9)", duration: 0.5, yoyo: true, repeat: 1 }, 19.4);
 
-  // S4 · 3D + logo (23–33)
-  scene("#s4", 23, 33.4);
-  tl.fromTo("#stage3d", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "none" }, 22.8);
-  tl.to("#stage3d", { opacity: 0, duration: 0.6, ease: "none" }, 32.8);
-  lines("#s4a", 23.6, 0.18);
-  tl.to("#s4a", { opacity: 0, y: -30, duration: 0.6, ease: "power2.in" }, 27.6);
-  tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.22, duration: 0.08, yoyo: true, repeat: 1, ease: "none" }, 28.2);
-  tl.fromTo("#s4b", { opacity: 0, y: 40, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.1, ease: E.expo }, 28.2);
+  // S4 · 3D dựng bằng Blender (23–33.6): ruộng dứa → máy tách xơ → thùng cúi có thẻ hồ sơ lô
+  scene("#s4", 22.9, 33.6);
+  for (const [id, a] of HERO) {
+    tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, a);
+    tl.to(id, { opacity: 0, duration: 0.3, ease: "none" }, a + 3.6);
+  }
+  lines("#s4a", 23.5, 0.18);
+  tl.to("#s4a", { opacity: 0, y: -30, duration: 0.5, ease: "power2.in" }, 26.0);
+  tl.fromTo("#s4chip", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, 27.0);
+  tl.to("#s4chip", { opacity: 0, duration: 0.4 }, 29.7);
+  tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.18, duration: 0.08, yoyo: true, repeat: 1, ease: "none" }, 30.9);
+  tl.fromTo("#s4b", { opacity: 0, y: 40, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.1, ease: E.expo }, 30.9);
 
   // S5 · trạm HTX (33–41)
   scene("#s5", 33, 41.4);
@@ -167,22 +171,14 @@ async function build() {
   tl.set({}, {}, DURATION);
 }
 
-// --- Sân khấu 3D: chạy tuần tự theo khung hình (trạng thái phụ thuộc đường đi) ---
-let stage = null, stageT = null;
-const S4A = 22.6, S4B = 33.4;
-function stageP(t) {
-  const u = t - 25.0; // hạt tụ thành cây (2,4 s) rồi mới biến hình
-  if (u <= 0) return 0;
-  return Math.min(6, (u / 7.4) * 6); // cây → ruộng → lá → máy tách → bó xơ → xơ bông → thùng cúi
-}
-function stepStage(t) {
-  if (!stage || t < S4A || t > S4B) return;
-  if (stageT === null || t < stageT || t - stageT > 1.5 / FPS) {
-    // tua ngẫu nhiên (xem thử): chạy lại từ đầu cảnh
-    for (let x = S4A; x < t - 1e-6; x += 1 / FPS) stage.step(stageP(x), x);
+// --- Cảnh 3D: chuỗi ảnh Cycles 108 khung/cảnh (dist/hero/<cảnh>_0001.jpg …) ---
+const HERO = [["#h_field", 22.9], ["#h_decort", 26.5], ["#h_can", 30.0]];
+async function stepHero(t) {
+  for (const [id, a] of HERO) {
+    if (t < a - 0.05 || t > a + 3.95) continue;
+    const f = Math.min(108, Math.max(1, Math.floor((t - a) * FPS) + 1));
+    await setImg($(id), `dist/hero/${id.slice(3)}_${pad(f)}.jpg`);
   }
-  stage.step(stageP(t), t);
-  stageT = t;
 }
 
 const fire = $("#fire");
@@ -196,7 +192,7 @@ async function setImg(img, src) {
 window.seek = async (t) => {
   tl.seek(t, false);
   if (t < 7.6) await setImg(fire, `dist/fire/${pad(Math.min(window.FIRE_FRAMES || 1, Math.floor(t * FPS) + 1))}.jpg`);
-  stepStage(t);
+  await stepHero(t);
   $("#grain").style.backgroundImage = `url(assets/grain${Math.floor(t * FPS) % 4}.png)`;
   return true;
 };
@@ -209,7 +205,6 @@ window.ready = (async () => {
     document.fonts.load("500 20px 'IBM Plex Mono'", "A"),
   ]);
   await build();
-  stage = await window.makeStage($("#stage3d"), "/platform/public/models/journey.glb");
   await Promise.all($$("img").map((i) => (i.complete ? i.decode().catch(() => {}) : new Promise((r) => (i.onload = () => r())))));
   for (const g of [0, 1, 2, 3]) { const i = new Image(); i.src = `assets/grain${g}.png`; await i.decode(); }
   return { duration: DURATION, fps: FPS, fonts: document.fonts.check("500 90px 'Fraunces Variable'", "ữ") && document.fonts.check("500 30px 'Be Vietnam Pro'", "ữ") };

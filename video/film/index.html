@@ -16,7 +16,7 @@
   body { font-family:'Be Vietnam Pro',sans-serif; color:var(--cream); -webkit-font-smoothing:antialiased; }
   .serif { font-family:'Fraunces Variable',serif; font-optical-sizing:auto; letter-spacing:-.02em; }
   .mono { font-family:'IBM Plex Mono',monospace; letter-spacing:.14em; text-transform:uppercase; }
-  #stage3d { position:absolute; inset:0; width:1920px; height:1080px; opacity:0; }
+  .hero { position:absolute; inset:0; width:1920px; height:1080px; object-fit:cover; opacity:0; }
   .scene { position:absolute; inset:0; opacity:0; overflow:hidden; }
   .full { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
   .shade { position:absolute; inset:0; }
@@ -66,7 +66,6 @@
 </style>
 </head>
 <body>
-<canvas id="stage3d"></canvas>
 
 <!-- S1 · Đốt lá -->
 <section class="scene" id="s1">
@@ -123,7 +122,13 @@
 </section>
 
 <!-- S4 · 3D + logo -->
-<section class="scene" id="s4">
+<section class="scene" id="s4" style="background:var(--ink)">
+  <img class="hero" id="h_field" alt="">
+  <img class="hero" id="h_decort" alt="">
+  <img class="hero" id="h_can" alt="">
+  <div class="shade" id="s4shade" style="background:linear-gradient(90deg,rgba(10,20,16,.78) 0%,rgba(10,20,16,.35) 45%,rgba(10,20,16,0) 70%)"></div>
+  <div class="chip" id="s4chip" style="position:absolute;left:120px;top:880px;opacity:0"><span class="dot"></span>Phần 1 của sáng chế · tách xơ thô tại trạm HTX</div>
+  <div class="src" style="left:auto;right:80px">Mô hình 3D minh họa, không phải bản vẽ thiết bị VietFiber</div>
   <div class="h2 serif" id="s4a" style="left:120px;top:420px;width:900px">
     <span class="line"><span>Chúng tôi biến sáng chế</span></span>
     <span class="line"><span>thành một chuỗi cung ứng</span></span>
@@ -271,7 +276,6 @@
 <div id="progress"></div>
 
 <script src="/platform/node_modules/gsap/dist/gsap.min.js"></script>
-<script src="dist/stage.js"></script>
 <script src="film.js"></script>
 </body>
 </html>
