@@ -5,7 +5,7 @@ Nhánh làm việc: `claude/vietfiber-shipment-demo-3vumqn` (chưa gộp vào ma
 
 ## 1. Trạng thái một dòng
 
-Thuyết minh đã hoàn thiện (38 trang, 19 hình, có phụ lục thuật ngữ). Nền tảng DứaTex OS chạy được 7 cảnh demo (5 vận hành + 2 AI bán hàng/trợ lý) và qua kiểm thử: 102 unit test, 81 e2e. Trang chính là **hành trình 3D** (mô hình Blender → hạt WebGL, 10 chương theo một ki-lô-gam cúi); 7 cảnh demo chuyển sang `/demo`. **Còn thiếu thông tin đội, số liệu khảo sát và việc nộp hồ sơ (hạn 10/12).**
+Thuyết minh đã hoàn thiện (38 trang, 19 hình, có phụ lục thuật ngữ). Nền tảng DứaTex OS chạy được 7 cảnh demo (5 vận hành + 2 AI bán hàng/trợ lý) và qua kiểm thử: 102 unit test, 82 e2e. Trang chính là **hành trình 3D** (mô hình Blender → hạt WebGL, 10 chương theo một ki-lô-gam cúi); 7 cảnh demo chuyển sang `/demo`. **Còn thiếu thông tin đội, số liệu khảo sát và việc nộp hồ sơ (hạn 10/12).**
 
 ## 2. Đã làm trong phiên này
 
@@ -28,7 +28,7 @@ Thuyết minh đã hoàn thiện (38 trang, 19 hình, có phụ lục thuật ng
 ### Giao diện mới (chi tiết: `platform/README.md` mục "Hành trình 3D")
 - Mô hình 3D dựng bằng Blender (`pip install bpy`), script thủ tục `platform/art/build_journey_assets.py` → `public/models/journey.glb` + poster. Không dùng mô hình tải từ ngoài.
 - Sáu máy bông hóa là sơ đồ nét minh họa theo tên máy trong hồ sơ sáng chế, không phải bản vẽ kỹ thuật.
-- Mã QR ở chương "Hồ sơ lô" dựng từ hạt, mã hóa đúng URL hồ sơ lô mẫu. Trang chỉ ghi "trỏ tới hồ sơ thật", không hứa quét được bằng điện thoại (hạt chuyển động, chưa kiểm chứng quét). Khi demo quét QR, dùng `/lot`.
+- Mã QR ở chương "Hồ sơ lô" dựng từ hạt, mã hóa đúng URL hồ sơ lô mẫu. Ảnh chụp màn hình giải mã được bằng jsQR (kiểm tra trong e2e) và OpenCV; **chưa thử bằng camera điện thoại**, nên trang chỉ ghi "trỏ tới hồ sơ thật". Khi demo quét QR, dùng `/lot`.
 - Chữ: Fraunces (tiêu đề), Be Vietnam Pro (thân), IBM Plex Mono (số, nhãn); đều có bộ ký tự tiếng Việt, đóng gói qua npm (không gọi Google Fonts lúc chạy).
 
 ### Thuyết minh – các thay đổi về từ ngữ
@@ -74,7 +74,7 @@ cd platform && npm install
 npm run setup     # tạo CSDL demo từ seed
 npm run dev       # http://localhost:3000 ; npm run dev:lan để mở trên điện thoại
 npm test          # 102 unit test
-npm run build && npm run e2e   # 81 e2e (Playwright, Chromium có sẵn; AI ở chế độ mô phỏng)
+npm run build && npm run e2e   # 82 e2e (Playwright, Chromium có sẵn; AI ở chế độ mô phỏng)
 npm run golden    # xuất lại số chuẩn từ model/financial_model.py
 ```
 

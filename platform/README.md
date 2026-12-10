@@ -27,7 +27,7 @@ Khi trình diễn nên dùng bản build: `npm run build && node scripts/dev-lan
 |---|---|---|
 | `npm test` | 102 kiểm thử đơn vị/tích hợp (Vitest), gồm 26 cho AI | đạt |
 | `npm run typecheck` | TypeScript strict | sạch |
-| `npm run build && npm run e2e` | 81 kiểm tra đầu-cuối Playwright: hành trình 3D (từng chương ↔ hình 3D ↔ sổ lô, di động, giảm chuyển động) + 7 cảnh (AI ở chế độ mô phỏng); ảnh vào `demo/screenshots/` | đạt |
+| `npm run build && npm run e2e` | 82 kiểm tra đầu-cuối Playwright: hành trình 3D (từng chương ↔ hình 3D ↔ sổ lô, QR dựng từ hạt giải mã được, di động, giảm chuyển động) + 7 cảnh (AI ở chế độ mô phỏng); ảnh vào `demo/screenshots/` | đạt |
 | `npm run golden` | xuất lại `data/model_golden.json` từ mô hình Python | – |
 
 Kiểm thử bám số liệu:

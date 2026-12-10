@@ -264,8 +264,11 @@ export class Stage {
     const pos = new Float32Array(n * 3), colr = new Float32Array(n * 3), c = new THREE.Color();
     const cell = 2.05 / G;
     for (let i = 0; i < n; i++) {
+      // rải đều theo lưới con 6×6 trong mỗi ô sáng (ít lỗ hổng hơn rải ngẫu nhiên → dễ quét hơn)
       const [x, y] = light[i % light.length];
-      pos.set([(x + 0.06 + rnd() * 0.88 - G / 2) * cell, (G / 2 - y - 0.06 - rnd() * 0.88) * cell, (rnd() - 0.5) * 0.02], i * 3);
+      const sub = Math.floor(i / light.length) % 36, sx = (sub % 6 + 0.5) / 6, sy = (Math.floor(sub / 6) + 0.5) / 6;
+      const jx = sx + (rnd() - 0.5) * 0.1, jy = sy + (rnd() - 0.5) * 0.1;
+      pos.set([(x + jx - G / 2) * cell, (G / 2 - y - jy) * cell, (rnd() - 0.5) * 0.02], i * 3);
       c.copy(PAL.fibre[i % 3]); c.toArray(colr, i * 3);
     }
     return { pos, col: colr };

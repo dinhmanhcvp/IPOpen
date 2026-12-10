@@ -159,7 +159,8 @@ export function Journey({ d, hub }: Props) {
       });
       if (track && inner) {
         prepare(inner);
-        ScrollTrigger.create({ trigger: track, start: "top 60%", end: "bottom 40%", onToggle: (st) => setInTrack(st.isActive) });
+        // ẩn sổ lô suốt đoạn cuộn ngang (khung bọc gồm cả khoảng ghim); tính sau trigger ghim
+        ScrollTrigger.create({ trigger: el.querySelector("[data-track-wrap]") ?? track, start: "top 65%", end: "bottom 35%", refreshPriority: -1, onToggle: (st) => setInTrack(st.isActive) });
         if (!mobile && !reduced) {
           const dist = () => inner.scrollWidth - innerWidth + 80;
           const horizontal = gsap.to(inner, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: track, pin: true, scrub: 0.8, end: () => `+=${dist()}`, invalidateOnRefresh: true } });
@@ -223,6 +224,7 @@ export function Journey({ d, hub }: Props) {
   return (
     <div ref={root} className="journey grain relative" data-testid="journey" data-stage={stageState} data-active-chapter={active}>
       {/* Sân khấu */}
+      <a href="#nen-tang" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[80] focus:rounded-full focus:bg-gold focus:text-night focus:px-4 focus:py-2">Bỏ qua hành trình, tới 7 cảnh demo</a>
       <canvas ref={canvas} className="j-stage" aria-hidden data-testid="stage" style={{ opacity: stageState === "ready" ? 1 : 0, transition: "opacity 1.2s" }} />
       {stageState === "fallback" && (
         <div className="fixed inset-0 z-0 bg-cover bg-[70%_50%] opacity-80" style={{ backgroundImage: "url(/journey/poster.jpg)" }} data-testid="stage-fallback" aria-hidden />
@@ -257,7 +259,7 @@ export function Journey({ d, hub }: Props) {
       {/* Thanh tiến độ – một sợi xơ */}
       <nav className={`hidden lg:flex fixed left-6 top-1/2 -translate-y-1/2 z-40 flex-col gap-0 transition-opacity duration-500 ${onPaper ? "opacity-0 pointer-events-none" : ""}`} aria-label="Các chương" data-testid="rail">
         {CH.map((c, i) => (
-          <button key={c.id} onClick={() => go(c.id)} className="group flex items-center gap-3 py-[7px]" aria-label={c.label} aria-current={active === i}>
+          <button key={c.id} onClick={() => go(c.id)} className="group flex items-center gap-3 py-[7px]" aria-label={c.label} aria-current={active === i ? "step" : undefined}>
             <span className={`block h-px transition-all duration-500 ${active === i ? "w-10 bg-gold" : i <= reached ? "w-5 bg-fibre/70" : "w-3 bg-fibre/25"}`} />
             <span className={`mono text-[10.5px] tracking-[.14em] uppercase transition-opacity duration-300 opacity-0 group-hover:opacity-80 group-focus-visible:opacity-80 ${active === i ? "text-gold" : ""}`}>{c.label}</span>
           </button>
@@ -357,7 +359,7 @@ export function Journey({ d, hub }: Props) {
         </div>
       </div>
 
-      <div className="relative z-10">
+      <div className="relative z-10" data-track-wrap>
         <i data-k={4} className="absolute top-[5%]" />
         <i data-k={5} className="absolute top-[78%]" />
         <section data-track className="relative min-h-screen flex items-center overflow-hidden" aria-label="Sáu máy của dây chuyền bông hóa">

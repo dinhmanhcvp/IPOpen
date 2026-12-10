@@ -57,6 +57,24 @@ try {
     const st = await goChapter(id);
     check(st.ch === String(ci) && (stageMode !== "ready" || st.s?.target === target), `chương ${ci} ${id} → hình ${st.s?.target ?? "–"}`);
     if (["tram", "tach-xo", "cui-ghep", "ho-so-lo", "soi"].includes(id)) await page.screenshot({ path: path.join(SHOTS, `00-${String(ci).padStart(2, "0")}-${id}.png`) });
+    if (id === "ho-so-lo" && stageMode === "ready") {
+      // QR dựng từ hạt phải giải mã được: chụp nửa phải, làm mờ nhẹ như ống kính máy ảnh, đọc bằng jsQR trong trình duyệt
+      await page.waitForTimeout(1500);
+      const vp = page.viewportSize();
+      const png = (await page.screenshot({ clip: { x: vp.width / 2, y: 0, width: vp.width / 2, height: vp.height }, scale: "css" })).toString("base64");
+      await page.addScriptTag({ path: require.resolve("jsqr/dist/jsQR.js") });
+      const decoded = await page.evaluate(async (b64) => {
+        const img = new Image(); img.src = "data:image/png;base64," + b64; await img.decode();
+        for (const blur of [0, 1.5, 2.5, 3.5]) {
+          const c = document.createElement("canvas"); c.width = img.width / 2; c.height = img.height / 2;
+          const x = c.getContext("2d"); x.filter = `blur(${blur}px)`; x.drawImage(img, 0, 0, c.width, c.height);
+          const r = window.jsQR(x.getImageData(0, 0, c.width, c.height).data, c.width, c.height, { inversionAttempts: "attemptBoth" });
+          if (r) return r.data;
+        }
+        return null;
+      }, png);
+      check(decoded === `${BASE}/lot/TC-A-08-03-01`, `QR dựng từ hạt giải mã được → ${decoded ?? "không đọc được"}`);
+    }
     ci++;
   }
   check((await page.getByTestId("ledger-row").count()) >= 3 && (await page.getByTestId("ledger").getAttribute("data-rows")) === "7", "sổ lô ghi đủ 7 bản ghi khi tới sợi");
