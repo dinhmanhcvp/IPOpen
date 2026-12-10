@@ -277,6 +277,21 @@ def world(rgb, strength):
     bg.inputs["Strength"].default_value = strength
 
 
+def sky_world(horizon, zenith, strength):
+    """Bầu trời chuyển màu (chân trời ấm → đỉnh xanh nhạt): rẻ, tất định, không cần mô hình khí quyển."""
+    w = bpy.data.worlds.new("sky")
+    sc.world = w
+    nt = w.node_tree
+    N, Lk = nt.nodes, nt.links
+    tc = N.new("ShaderNodeTexCoord")
+    sep = N.new("ShaderNodeSeparateXYZ")
+    Lk.new(tc.outputs["Generated"], sep.inputs["Vector"])
+    r = ramp(nt, sep.outputs["Z"], [(0.0, horizon), (0.12, horizon), (0.45, zenith), (1.0, zenith)])
+    bg = N["Background"]
+    Lk.new(r.outputs["Color"], bg.inputs["Color"])
+    bg.inputs["Strength"].default_value = strength
+
+
 def light(kind, loc, rot, energy, rgb=(1, 1, 1), size=1.0, angle=None):
     ld = bpy.data.lights.new(kind, kind)
     ld.energy = energy
@@ -371,8 +386,8 @@ def ease(f0, f1, f):
 
 # ================================================================ CẢNH 1: ruộng dứa
 if SHOT == "field":
-    world((0.66, 0.74, 0.86), 0.8)
-    light("SUN", (0, 0, 10), (math.radians(68), 0, math.radians(-35)), 4.2, (1.0, 0.86, 0.68), angle=math.radians(3))
+    sky_world((1.0, 0.80, 0.58), (0.36, 0.52, 0.72), 0.9)
+    light("SUN", (0, 0, 10), (math.radians(72), 0, math.radians(-35)), 4.6, (1.0, 0.80, 0.58), angle=math.radians(3))
     # đất đỏ bazan
     m, nt, N, Lk, b = nodes_mat("soil")
     noi = N.new("ShaderNodeTexNoise")
@@ -526,7 +541,8 @@ elif SHOT == "can":
     light("AREA", (2.2, 1.6, 2.4), (math.radians(-55), 0, math.radians(140)), 550, (0.75, 0.88, 1.0), size=2.0)
     light("AREA", (0.0, -3.0, 2.6), (math.radians(40), 0, 0), 160, (1, 1, 1), size=3)
 
-    GOLD = simple("can_plastic", (0.62, 0.30, 0.02), 0.3, coat=0.5)
+    GOLD = simple("can_body", (0.78, 0.76, 0.70), 0.32, coat=0.5)  # thân kem, viền vàng thương hiệu
+    BAND = simple("can_band", (0.80, 0.50, 0.08), 0.3, metal=0.6, coat=0.4)
     STEEL = simple("steel", (0.62, 0.64, 0.66), 0.25, metal=1.0)
     RUBBER = simple("rubber", (0.03, 0.03, 0.03), 0.6)
     m, nt, N, Lk, b = nodes_mat("sliver")
@@ -558,7 +574,7 @@ elif SHOT == "can":
     for z in (0.3, 0.6):
         bpy.ops.mesh.primitive_torus_add(major_radius=R + 0.002, minor_radius=0.006, location=(0, 0, z), major_segments=96)
         t = bpy.context.active_object
-        t.data.materials.append(GOLD)
+        t.data.materials.append(BAND)
         bpy.ops.object.shade_smooth()
     cyl("bottom", R, 0.02, (0, 0, 0.065), GOLD)
     for k in range(4):

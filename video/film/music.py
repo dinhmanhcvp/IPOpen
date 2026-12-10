@@ -1,6 +1,6 @@
 """Nhạc nền tổng hợp cho phim DứaTex OS (96 s, 96 BPM) – không dùng mẫu âm thanh ngoài, không vướng bản quyền.
 Chạy: python3 video/film/music.py → video/film/dist/music.wav
-Mốc thời gian khớp film.js: 7 / 13 / 23 / 28,2 (logo) / 33 / 41 / 49 / 57 / 65 / 72,5 / 80 / 88,5 / 96.
+Mốc thời gian khớp film.js: 7 / 13 / 23 / 30,9 (logo) / 33 / 41 / 49 / 57 / 65 / 72,5 / 80 / 88,5 / 96.
 """
 import wave
 from pathlib import Path
@@ -17,7 +17,7 @@ R = np.zeros(N)
 
 BPM = 96
 BEAT = 60 / BPM
-GROOVE = 28.2  # cú nhấn logo, lưới nhịp bắt đầu từ đây
+GROOVE = 30.9  # cú nhấn logo (film.js: #s4b), lưới nhịp bắt đầu từ đây
 
 
 def note(m):
@@ -158,21 +158,21 @@ air = lp_fast(rng.normal(size=n), 900) * env(n, 3.0, 2.0) * 0.6
 add((drone * 0.13 + air * 0.10), 0, 0, 1.0)
 pad([57, 60, 64], 7.0, 6.4, 0.12)
 
-# 13–28: hợp âm mở ra (sáng chế, chuyển sang DứaTex OS)
+# 13–30,9: hợp âm mở ra (sáng chế, chuyển sang DứaTex OS)
 PROG = [[57, 60, 64], [53, 57, 60], [48, 55, 60, 64], [55, 59, 62]]  # Am F C G
 for k, ch in enumerate(PROG):
     pad(ch, 13.0 + k * 2.5, 2.9, 0.2)
-for k, ch in enumerate(PROG[:2]):
+for k, ch in enumerate(PROG[:3]):
     pad(ch, 23.0 + k * 2.6, 2.8, 0.2)
 for b in range(int((28.0 - 15.0) / (BEAT / 2))):
     tb = 15.0 + b * BEAT / 2
     if tb < 22.4:
         pluck([69, 72, 76, 79][b % 4], tb, 0.1, 0.3 if b % 2 else -0.3)
-riser(22.4, 5.8, 0.22)
+riser(GROOVE - 5.8, 5.8, 0.22)
 sub_boom(GROOVE, 1.0)
 whoosh(GROOVE, 0.2, 1.4)
 
-# 28,2–80: nhịp chính
+# 30,9–80: nhịp chính
 bars = int((80.0 - GROOVE) / (4 * BEAT))
 arp = {0: [69, 72, 76, 72], 1: [65, 69, 72, 69], 2: [67, 72, 76, 72], 3: [67, 71, 74, 71]}
 for bar in range(bars):

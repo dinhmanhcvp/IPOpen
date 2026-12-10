@@ -38,25 +38,29 @@ const SCENES = [
   { slide: "doi-ngu", sec: 6, cap: "DứaTex Hub · IP Open Connect 2026. Số liệu từ mô hình tài chính nộp kèm; số chưa kiểm chứng được ghi rõ trong thuyết minh." },
 ];
 
-const fontDir = path.join(root, "platform/node_modules/@fontsource/be-vietnam-pro");
-const fontCss = [500, 700].map((w) => `<link rel="stylesheet" href="file://${fontDir}/${w}.css">`).join("");
+const fsrc = path.join(root, "platform/node_modules/@fontsource");
+const fontCss = [400, 500, 600].map((w) => `<link rel="stylesheet" href="file://${fsrc}/be-vietnam-pro/${w}.css">`).join("")
+  + `<link rel="stylesheet" href="file://${fsrc}/ibm-plex-mono/500.css">`;
 
-// Khung 1920×1080: nền xanh, nội dung (slide hoặc màn hình) thu 82% ở trên, dải phụ đề riêng bên dưới – không che nội dung.
+// Khung 1920×1080 cùng hệ thiết kế với slide: nền rừng sẫm, slide thu 82% có viền mảnh, phụ đề riêng bên dưới – không che nội dung.
 const W = 1574, H = 885, X = (1920 - W) / 2, Y = 28;
 async function captions(browser) {
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   for (const [i, s] of SCENES.entries()) {
     const f = path.join(TMP, `cap${i}.html`);
     fs.writeFileSync(f, `<!DOCTYPE html><html><head><meta charset="utf-8">${fontCss}<style>
-      html,body{margin:0;width:1920px;height:1080px;background:#12352B;overflow:hidden}
-      .frame{position:absolute;left:${X - 4}px;top:${Y - 4}px;width:${W + 8}px;height:${H + 8}px;border-radius:6px;background:#E9B949}
-      .cap{position:absolute;left:${X}px;width:${W}px;top:${Y + H + 14}px;bottom:10px;display:flex;align-items:center;justify-content:center;
-        color:#F6F3EA;font:500 31px/1.35 'Be Vietnam Pro',sans-serif;text-align:center}
-      .brand{position:absolute;right:${X}px;bottom:6px;color:#E9B949;font:700 15px 'Be Vietnam Pro',sans-serif;letter-spacing:.12em}
-    </style></head><body><div class="frame"></div><div class="cap">${s.cap}</div><div class="brand">DỨATEX HUB · IP OPEN CONNECT 2026</div></body></html>`);
+      html,body{margin:0;width:1920px;height:1080px;background:#0A1F19;overflow:hidden}
+      .frame{position:absolute;left:${X - 1}px;top:${Y - 1}px;width:${W + 2}px;height:${H + 2}px;background:rgba(243,241,234,.14);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+      .cap{position:absolute;left:${X + 260}px;width:${W - 520}px;top:${Y + H + 12}px;bottom:12px;display:flex;align-items:center;justify-content:center;
+        color:#F3F1EA;font:500 29px/1.38 'Be Vietnam Pro',sans-serif;text-align:center;letter-spacing:-.005em}
+      .brand,.idx{position:absolute;bottom:${1080 - Y - H - 12 - 84}px;font:500 14px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#7F978B;display:flex;align-items:center;gap:10px}
+      .brand{left:${X}px} .idx{right:${X}px}
+      .brand i{width:8px;height:8px;border-radius:50%;background:#E3AE45;display:block}
+    </style></head><body><div class="frame"></div><div class="cap">${s.cap}</div>
+      <div class="brand"><i></i>DứaTex Hub</div><div class="idx">${String(i + 1).padStart(2, "0")} / ${String(SCENES.length).padStart(2, "0")}</div></body></html>`);
     await page.goto("file://" + f);
     await page.evaluate(() => document.fonts.ready);
-    const fam = await page.evaluate(() => document.fonts.check("31px 'Be Vietnam Pro'", "ữ"));
+    const fam = await page.evaluate(() => document.fonts.check("500 29px 'Be Vietnam Pro'", "ữ"));
     if (!fam) throw new Error("Không nạp được phông Be Vietnam Pro cho phụ đề");
     await page.screenshot({ path: path.join(TMP, `cap${i}.png`) });
   }

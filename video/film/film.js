@@ -79,6 +79,10 @@ async function build() {
   tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.18, duration: 0.08, yoyo: true, repeat: 1, ease: "none" }, 30.9);
   tl.fromTo("#s4b", { opacity: 0, y: 40, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.1, ease: E.expo }, 30.9);
 
+  // cảnh sản phẩm nền sáng: giảm tối góc và hạt
+  tl.to("#vignette", { opacity: 0.25, duration: 0.6, ease: "none" }, 33);
+  tl.to("#vignette", { opacity: 1, duration: 0.6, ease: "none" }, 79.8);
+
   // S5 · trạm HTX (33–41)
   scene("#s5", 33, 41.4);
   tl.fromTo("#s5phone", { y: 260, rotation: 6, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 1.3, ease: E.expo }, 33.2);
@@ -159,7 +163,7 @@ async function build() {
     const o = { v: 0 }, at = 81.6 + i * 0.35;
     tl.to(o, { v, duration: 1.8, ease: "power3.out", onUpdate: () => { $(id).textContent = vi(o.v, d); } }, at);
     tl.from($(id).closest(".kpi"), { opacity: 0, y: 40, duration: 0.8 }, at);
-    tl.to($(id).closest(".kpi").querySelector(".bar"), { width: 120, duration: 1.2, ease: E.io }, at + 0.3);
+    tl.to($(id).closest(".kpi").querySelector(".bar"), { width: 160, duration: 1.2, ease: E.io }, at + 0.3);
   });
   tl.from("#s11s", { opacity: 0, y: 24, duration: 0.8 }, 84.4);
 

@@ -1,13 +1,45 @@
 # HANDOFF – DứaTex Hub (cập nhật 10/12/2026)
 
 Đọc theo thứ tự: `CLAUDE.md` (quy tắc) → `CONTEXT.md` (nguồn sự thật) → file này (trạng thái mới nhất).
-Nhánh làm việc: `claude/vietfiber-shipment-demo-3vumqn` (chưa gộp vào main, chưa mở PR).
+Nhánh làm việc: `claude/ecstatic-newton-ywk1iw` (tiếp nối toàn bộ `claude/vietfiber-shipment-demo-3vumqn`; chưa gộp vào main, chưa mở PR).
 
 ## 1. Trạng thái một dòng
 
 Thuyết minh đã hoàn thiện (38 trang, 19 hình, có phụ lục thuật ngữ). Nền tảng DứaTex OS chạy được 7 cảnh demo (5 vận hành + 2 AI bán hàng/trợ lý) và qua kiểm thử: 129 unit test, 116 e2e. Trang chính là **hành trình 3D** (mô hình Blender → hạt WebGL, 10 chương theo một ki-lô-gam cúi); 7 cảnh demo chuyển sang `/demo`. **Còn thiếu thông tin đội, số liệu khảo sát và việc nộp hồ sơ (hạn 10/12).**
 
 ## 2. Đã làm trong phiên này
+
+### Phiên 10/12 tối: slide và phim theo chuẩn "enterprise"
+**Slide v2** (`deck/`): hệ thiết kế mới trong `deck/deck.css`.
+- Chữ: Be Vietnam Pro (tiêu đề 600, kéo chữ chặt) + IBM Plex Mono cho nhãn, nguồn, số trang.
+- Màu: giấy #FBFAF6, rừng #10322A, một màu nhấn vàng dứa. Biểu đồ dùng xanh ngọc #00836F / cam đất #D9652A, đã chạy bộ kiểm tra mù màu và tương phản.
+- Mỗi slide có khung cố định: nhãn chương (01 Bối cảnh · 02 Giải pháp · 03 Tài chính), tiêu đề là một câu kết luận, chân trang có nguồn và số trang.
+- Bỏ thẻ bo góc và mũi tên; thay bằng cột kẻ mảnh, mốc thời gian, số lớn.
+- 9 biểu đồ SVG **sinh từ `model/financial_model.py`** bằng `python3 deck/charts.py` (chèn giữa `<!--chart:x-->…<!--/chart:x-->`), gồm:
+  - cơ cấu chi phí 81% và lãi gộp ×4;
+  - thời hạn bảo hộ so với kế hoạch;
+  - chi phí chế biến theo công nghệ;
+  - số khách; sản lượng theo năm;
+  - dòng tiền lũy kế + điểm hoàn vốn;
+  - NPV theo kịch bản;
+  - cơ cấu 30 tỷ theo 2 đợt.
+  Script tự kiểm `assert` biến phí/kg đối chứng khớp model.
+- Ảnh: tư liệu VietFiber (bìa dạng đơn sắc, 5 ảnh nhỏ ở slide giải pháp); màn hình bảng điều hành thật ở slide nền tảng số (`deck/assets/`).
+- `node deck/export.mjs`: kiểm phông chữ tiếng Việt, kiểm tràn so với vạch chân trang → `deck/dist/` và `deck/DuaTex Hub - Slide.pdf`.
+- Nội dung giữ nguyên số liệu. Có ba thay đổi nhỏ về câu chữ:
+  - slide `mo-hinh` ghi rõ phí gia công 45.000 là giả định;
+  - slide `giai-phap` viết "gói dữ liệu lô cho DPP của nhãn hàng";
+  - slide `san-pham` bỏ số 246 kg CO₂/t (đang chờ quyết định, xem mục 4).
+
+**Phim sản phẩm v2** (`video/film/`): cùng hệ thiết kế với slide.
+- Chữ không chân thay Fraunces. Nhãn chương mono 01–08.
+- Danh sách kẻ mảnh thay "viên thuốc". Thẻ chú thích trắng thay hộp kính.
+- Cảnh sản phẩm (trạm → tường màn hình) chuyển sang nền sáng, kiểu phim SaaS. Ảnh thực địa được chỉnh màu đồng bộ.
+- Nhạc: dời lưới nhịp và cú nhấn từ 28,2 s sang 30,9 s cho trùng lúc logo DứaTex OS hiện.
+- 3D Blender: ruộng có trời giờ vàng (thay nền xám); thùng cúi màu kem viền vàng (thay màu cam).
+- Cảnh hồ sơ lô không còn ghi "1.847 kg/t". Lý do: số CO₂ đang chờ đội quyết định.
+
+**Video giới thiệu 2 phút**: khung phụ đề theo hệ mới (nền rừng sẫm, viền mảnh, số cảnh), dựng lại từ slide v2.
 
 | Hạng mục | Kết quả | Commit |
 | --- | --- | --- |
@@ -130,7 +162,7 @@ Kịch bản trình diễn: `platform/demo/KICH_BAN_DEMO.md`. Ảnh cho slide: `
 
 **Lệch số liệu cần quyết (chưa tự sửa, theo quy tắc "báo trước khi sửa"):**
 - [x] Ngưỡng giá thống nhất **304.400** (model) ở slide `do-nhay`, `CONTEXT.md`, prompt nền tảng (đã sửa 10/12 theo quyết định của người dùng).
-- [ ] CO₂ theo lô trong nền tảng ≈ **1.850 kg/t**, vì có tính điện ở trạm. Hồ sơ VietFiber ghi **246 kg/t**. Thuyết minh vẫn dùng số của VietFiber, kèm ghi chú "sẽ thẩm định". Cần chọn cách trình bày thống nhất trước khi demo.
+- [ ] CO₂ theo lô trong nền tảng ≈ **1.850 kg/t**, vì có tính điện ở trạm. Hồ sơ VietFiber ghi **246 kg/t**. Thuyết minh vẫn dùng số của VietFiber, kèm ghi chú "sẽ thẩm định". Cần chọn cách trình bày thống nhất trước khi demo. (10/12: slide và phim tạm không nêu số nào; nền tảng demo vẫn hiện 1.847.)
 - [ ] Slide vẫn dùng "cúi ghép", khớp thuyết minh. Có thể thêm một dòng giải thích trên slide `san-pham`.
 - [ ] Bản Claude Doc của thuyết minh chưa cập nhật theo bản mới. Nguồn đúng là `docs/thuyet-minh.md`.
 
