@@ -54,7 +54,8 @@ const PHONE = [
   { id: "lot", url: "/lot/TC-A-08-03-01" },
 ];
 
-const server = spawn("npx", ["next", "start", "-p", String(PORT)], { cwd: path.join(root, "platform"), stdio: "ignore", env: { ...process.env, DUATEX_AI_MODE: "mock" } });
+// gọi thẳng node + bin của next (npx trên Windows cần shell và không tắt được tiến trình con)
+const server = spawn(process.execPath, [path.join(root, "platform/node_modules/next/dist/bin/next"), "start", "-p", String(PORT)], { cwd: path.join(root, "platform"), stdio: "ignore", env: { ...process.env, DUATEX_AI_MODE: "mock" } });
 const meta = {};
 try {
   for (let k = 0; k < 60; k++) { try { if ((await fetch(BASE)).ok) break; } catch {} await new Promise((r) => setTimeout(r, 500)); }

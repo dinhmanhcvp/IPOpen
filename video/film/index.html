@@ -28,7 +28,17 @@
   .h2 { position:absolute; font-size:68px; line-height:1.08; }
   .sub { position:absolute; font-size:30px; line-height:1.45; color:var(--on2); font-weight:400; }
   .src { position:absolute; left:120px; bottom:48px; font-size:15px; color:rgba(243,241,234,.55); letter-spacing:.01em; }
-  .line { display:block; overflow:hidden; padding-bottom:.1em; margin-bottom:-.04em; }
+  .line { display:block; padding-bottom:.1em; margin-bottom:-.04em; }
+  .w { display:inline-block; transform-origin:50% 70%; }
+  .done { position:absolute; width:0; height:0; z-index:6; }
+  .done .ring { position:absolute; left:-70px; top:-70px; width:140px; height:140px; border-radius:50%; background:#fff;
+                box-shadow:0 0 0 10px rgba(227,174,69,.18), 0 30px 60px -20px rgba(16,50,42,.45); }
+  .done .ring svg { position:absolute; inset:0; }
+  .done .tick { fill:none; stroke:var(--pos); stroke-width:7; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:60; }
+  .done b { position:absolute; left:-200px; width:400px; top:88px; text-align:center; font:600 38px/1 'Be Vietnam Pro'; color:var(--ink); letter-spacing:-.02em; }
+  .done .confetti { position:absolute; left:0; top:0; }
+  .done .confetti i { position:absolute; left:0; top:0; border-radius:2px; }
+  .star4 { position:absolute; left:0; top:0; width:60px; height:60px; z-index:7; filter:drop-shadow(0 0 14px rgba(227,174,69,.8)); }
   .line > span { display:inline-block; }
   /* danh sách gạch mảnh thay cho "viên thuốc" */
   .chip { display:flex; align-items:center; gap:18px; width:640px; padding:16px 0; border-top:1px solid rgba(243,241,234,.18);
@@ -159,6 +169,7 @@
       <svg width="92" height="92" viewBox="0 0 48 48"><path d="M24 44V20" stroke="#E3AE45" stroke-width="3" stroke-linecap="round"/><path d="M24 22C24 12 30 6 40 4c0 10-6 17-16 18z" fill="#9CC26B"/><path d="M24 28C24 19 18 13 8 11c0 10 6 16 16 17z" fill="#3C6E4E"/><path d="M24 20c0-7 3-12 0-17-3 5 0 10 0 17z" fill="#E3AE45"/></svg>
       <div class="serif" style="font-size:148px;line-height:1">DứaTex <span style="color:var(--gold)">OS</span></div>
     </div>
+    <svg class="star4" id="s4star" viewBox="0 0 48 48" style="left:16px;top:-40px;opacity:0"><path d="M24 0C26 16 32 22 48 24 32 26 26 32 24 48 22 32 16 26 0 24 16 22 22 16 24 0z" fill="#E3AE45"/></svg>
     <div class="sub" style="position:relative;margin-top:44px;font-size:34px;width:780px;padding-top:24px;border-top:1px solid rgba(243,241,234,.25)">Mỗi ki-lô-gam xơ có <b style="color:var(--on);font-weight:600">hồ sơ lô</b> — từ thửa dứa đến nhà máy sợi.</div>
   </div>
 </section>
@@ -237,6 +248,8 @@
       <div class="ripple" id="s9rip" style="left:432px;top:830px"></div>
     </div></div><div class="base"></div>
   </div>
+  <div class="done" id="s9done" style="left:1560px;top:250px;opacity:0"><div class="confetti"></div>
+    <div class="ring"><svg viewBox="0 0 140 140"><path class="tick" d="M46 72l17 17 33-36"/></svg></div><b>Đã duyệt</b></div>
   <div class="glass" id="s9cap" style="left:1000px;top:630px;width:800px">
     <div class="kicker mono" style="position:relative">07 — Bán hàng AI</div>
     <div class="serif" style="font-size:42px;line-height:1.14;margin-top:16px">AI soạn thư chào giá theo lô thật. Giám đốc duyệt — mọi bước có nhật ký.</div>
@@ -261,7 +274,7 @@
   <div class="h2 serif" id="s10t" style="left:120px;top:790px;width:1700px">
     <span class="line"><span>11 màn hình. <span style="color:var(--goldd)">Một nguồn dữ liệu: lô.</span></span></span>
   </div>
-  <div class="sub" id="s10s" style="left:120px;top:886px;font-size:26px">Bản ghi chỉ thêm, không sửa · AI gợi ý, người duyệt · mọi quyết định có nhật ký</div>
+  <div class="sub" id="s10s" style="left:120px;top:886px;font-size:30px;font-weight:500"><span class="p3">Bản ghi chỉ thêm.</span> <span class="p3">AI gợi ý, người duyệt.</span> <span class="p3">Mọi quyết định có nhật ký.</span></div>
 </section>
 
 <!-- S11 · Con số -->
@@ -282,16 +295,20 @@
 <section class="scene" id="s12" style="background:var(--forest)">
   <div id="s12c" style="position:absolute;left:0;right:0;top:300px;text-align:center">
     <svg width="88" height="88" viewBox="0 0 48 48"><path d="M24 44V20" stroke="#E3AE45" stroke-width="3" stroke-linecap="round"/><path d="M24 22C24 12 30 6 40 4c0 10-6 17-16 18z" fill="#9CC26B"/><path d="M24 28C24 19 18 13 8 11c0 10 6 16 16 17z" fill="#3C6E4E"/><path d="M24 20c0-7 3-12 0-17-3 5 0 10 0 17z" fill="#E3AE45"/></svg>
-    <div class="serif" style="font-size:132px;line-height:1.05;margin-top:14px">DứaTex <span style="color:var(--gold)">Hub</span></div>
-    <div style="font-size:34px;margin-top:24px;color:var(--on2)">Xơ dứa có hồ sơ cho dệt may Việt Nam.</div>
+    <div class="serif" id="s12word" style="font-size:132px;line-height:1.05;margin-top:14px">DứaTex <span style="color:var(--gold)">Hub</span></div>
+    <div id="s12tag" style="font-size:34px;margin-top:24px;color:var(--on2)">Xơ dứa có hồ sơ cho dệt may Việt Nam.</div>
     <div class="mono" style="font-size:16px;margin-top:52px;color:var(--gold)">IP Open Connect 2026</div>
   </div>
+  <svg style="position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none"><defs><linearGradient id="trg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#E3AE45" stop-opacity="0"/><stop offset="1" stop-color="#E3AE45"/></linearGradient></defs>
+    <path id="s12trail" d="M330 930Q620 60 960 344" fill="none" stroke="url(#trg)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1400" stroke-dashoffset="1400"/></svg>
+  <svg class="star4" id="s12star" viewBox="0 0 48 48" style="opacity:0"><path d="M24 0C26 16 32 22 48 24 32 26 26 32 24 48 22 32 16 26 0 24 16 22 22 16 24 0z" fill="#E3AE45"/></svg>
   <div id="s12f" style="position:absolute;left:0;right:0;bottom:70px;text-align:center;font-size:18px;line-height:1.75;color:rgba(243,241,234,.55)">
     Khai thác đơn sáng chế 1-2026-06654 của VietFiber (đã công bố, đang thẩm định nội dung).<br>
     Dữ liệu trong bản demo DứaTex OS là mô phỏng · Ảnh, video thực địa: tư liệu VietFiber do Ban Tổ chức cung cấp.
   </div>
 </section>
 
+<svg width="0" height="0" style="position:absolute"><filter id="mbA" x="-20%" width="140%"><feGaussianBlur id="mbAb" stdDeviation="0 0"/></filter><filter id="mbB" x="-20%" width="140%"><feGaussianBlur id="mbBb" stdDeviation="0 0"/></filter></svg>
 <div id="wipe" style="position:absolute;left:0;right:0;top:1080px;height:2px;background:var(--gold);z-index:47;opacity:0"></div>
 <div id="flash"></div>
 <div id="vignette"></div>

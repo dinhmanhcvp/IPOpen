@@ -10,3 +10,4 @@ __pycache__/
 *.db
 *.sqlite
 video/film/shots/
+video/ref_langease/

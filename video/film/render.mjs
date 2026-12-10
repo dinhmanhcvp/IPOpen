@@ -42,6 +42,7 @@ try {
   await page.goto(URL_);
   const info = await page.evaluate(() => window.ready);
   if (!info.fonts) throw new Error("Phông chữ chưa nạp đủ (Fraunces / Be Vietnam Pro)");
+  fs.writeFileSync(path.join(DIST, "sfx.json"), JSON.stringify(await page.evaluate(() => window.SFX), null, 0));
 
   if (at.length) {
     fs.mkdirSync(path.join(DIST, "preview"), { recursive: true });

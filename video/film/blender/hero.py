@@ -35,6 +35,7 @@ rnd = random.Random(20301218)
 # ---------------------------------------------------------------- vật liệu
 def nodes_mat(name):
     m = bpy.data.materials.new(name)
+    m.use_nodes = True  # Blender 4.x chưa tự bật
     nt = m.node_tree
     return m, nt, nt.nodes, nt.links, nt.nodes["Principled BSDF"]
 
@@ -272,6 +273,7 @@ def pineapple(name, with_fruit=True, seed=1):
 # ---------------------------------------------------------------- dựng cảnh
 def world(rgb, strength):
     w = bpy.data.worlds.new("w")
+    w.use_nodes = True
     sc.world = w
     bg = w.node_tree.nodes["Background"]
     bg.inputs["Color"].default_value = (*rgb, 1)
@@ -281,6 +283,7 @@ def world(rgb, strength):
 def sky_world(horizon, zenith, strength):
     """Bầu trời chuyển màu (chân trời ấm → đỉnh xanh nhạt): rẻ, tất định, không cần mô hình khí quyển."""
     w = bpy.data.worlds.new("sky")
+    w.use_nodes = True
     sc.world = w
     nt = w.node_tree
     N, Lk = nt.nodes, nt.links
@@ -362,6 +365,13 @@ def finish(frame_end=FRAMES):
     r.use_persistent_data = True
     cy = sc.cycles
     cy.device = "CPU"
+    if "--gpu" in ARGS:  # nhanh hơn nhiều nếu có card NVIDIA; ảnh khác CPU chút ít do nhiễu
+        pr = bpy.context.preferences.addons["cycles"].preferences
+        pr.compute_device_type = "OPTIX"
+        pr.get_devices()
+        for d in pr.devices:
+            d.use = d.type == "OPTIX"
+        cy.device = "GPU"
     cy.samples = SAMPLES
     cy.adaptive_threshold = 0.03
     cy.use_denoising = True
