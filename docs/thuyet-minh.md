@@ -851,7 +851,7 @@ Trạm bổ sung (1 tỷ năm 2028, 1 tỷ năm 2029) và vốn lưu động tă
 | --- | --- | --- | --- |
 | 1. Bản thuyết minh (bắt buộc) | Bản thuyết minh này | DuaTex Hub - Thuyet minh - IP Open Connect 2026.pdf (.docx) | Viết theo thứ tự Mục III.1 và III.2 của thể lệ; chuyển sang mẫu BTC nếu nhận được mẫu |
 | 2. Slide thuyết trình (bắt buộc) | 16 slide | DuaTex Hub - Slide.pdf | Trình bày vòng bán kết (10 phút); 5 slide cho chung kết (5 phút) |
-| 3a. Video giới thiệu phương án (khuyến khích) | Video ~3 phút | DuaTex Hub - Video gioi thieu.mp4 | Vấn đề, sáng chế và tình trạng pháp lý, mô hình, tài chính, demo DứaTex OS; phụ đề tiếng Việt |
+| 3a. Video giới thiệu phương án (khuyến khích) | Video ~2 phút, phụ đề tiếng Việt, chưa có lời thoại | DuaTex Hub - Video gioi thieu.mp4 | Vấn đề, sáng chế và tình trạng pháp lý, mô hình, tài chính, demo DứaTex OS; phụ đề tiếng Việt |
 | 3b. Hình ảnh minh họa (khuyến khích) | 19 hình trong thuyết minh; ảnh màn hình DứaTex OS | Kèm trong thuyết minh; thư mục ảnh demo | Ảnh demo là dữ liệu mô phỏng, ghi rõ trên từng màn hình |
 | 3c. Bảng tính tài chính (khuyến khích) | Bảng tính có công thức | DuaTex Hub - Bang tinh tai chinh.xlsx | Giả định, kết quả kinh doanh, dòng tiền, NPV/IRR, độ nhạy, đối chứng "chỉ mua xơ thô" |
 | 3d. Tài liệu khảo sát thị trường (khuyến khích) | Kết quả khảo sát mục 3.7 | Bổ sung khi có số liệu | Chưa nộp: đội không đưa số liệu khảo sát chưa có thật |

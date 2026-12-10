@@ -38,6 +38,11 @@ Thuyết minh đã hoàn thiện (38 trang, 19 hình, có phụ lục thuật ng
 - `/xanh` (T4, T5): CO₂ theo lô + công bố phương pháp + xác minh không đốt. **Phát hiện cần đội xem:** điện nhà máy theo mô hình (5.021 đ/kg ≈ 1,67 kWh/kg) nhân hệ số lưới giả định 0,66 đã ≈1.086 kg CO₂/t, gấp 4,4 lần số 246 của VietFiber–CCS; lô tự làm (thêm điện trạm) 1.866 kg/t. Cần hỏi VietFiber/CCS ranh giới và đơn vị của số 246 trước khi dùng với khách. FIRMS chưa có khóa – dán CSV thủ công.
 - `/cong-thuc` (M2): thông số công thức là giá trị minh họa; cần chuyên gia VietFiber cung cấp số thật trước khi đưa ảnh vào slide.
 
+### Video giới thiệu (khuyến khích trong hồ sơ)
+- `node video/make_video.mjs` → `video/dist/DuaTex Hub - Video gioi thieu.mp4` (~2 phút, 1920×1080, phụ đề tiếng Việt, **chưa có lời thoại**). Cần chạy `node deck/export.mjs` và `cd platform && npm run build` trước.
+- Gồm 9 slide + 4 đoạn quay màn hình DứaTex OS (hành trình, trạm, hồ sơ lô, điều hành). Kịch bản phụ đề nằm trong mảng `SCENES` của script – sửa ở đó, số liệu phải khớp mô hình.
+- Nên thu giọng đọc theo phụ đề rồi ghép đè (ffmpeg `-i video.mp4 -i voice.m4a -map 0:v -map 1:a -c:v copy -shortest`).
+
 ### Thuyết minh – mục 1 viết lại theo hướng tài sản trí tuệ (10/12)
 - Mục 1 giờ nói về **quyền**: ngày ưu tiên 05/08/2026, quyền tạm thời (Điều 131), hạn PCT 05/08/2027, thẩm định nội dung 12 tháng theo Luật 131/2025/QH15 (đơn nộp sau 01/04/2026), hai kịch bản văn bằng: sáng chế (đến 2046) hoặc chuyển sang giải pháp hữu ích (đến 2036) – cả hai phủ kế hoạch 5 năm. Slide `sang-che` và `rui-ro` sửa theo.
 - **Cần tác giả xác nhận:** (1) bản mô tả + yêu cầu bảo hộ đầy đủ; (2) nội dung đã công khai ở P4G (04/2025) và giải thưởng 2024 – hơn 12 tháng trước ngày nộp đơn, có thể ảnh hưởng tính mới; (3) có xin thẩm định nhanh / nộp PCT không.
