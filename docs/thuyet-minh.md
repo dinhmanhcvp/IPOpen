@@ -32,6 +32,7 @@ Bản thuyết minh tập trung vào phương án khai thác, kinh doanh và đ�
 
 | Chỉ tiêu | Giá trị | Ghi chú |
 | --- | --- | --- |
+| Tài sản trí tuệ khai thác | Đơn sáng chế 1-2026-06654 đã công bố, đang thẩm định nội dung; ngày ưu tiên 05/08/2026 | Nếu cấp bằng sáng chế: bảo hộ đến 2046; nếu chuyển sang giải pháp hữu ích: đến 2036 – cả hai phủ kế hoạch 5 năm (mục 1) |
 | Sản phẩm chủ lực | Cúi ghép xơ dứa bông hóa (dải xơ sẵn sàng kéo sợi), 338.000 đ/kg | Giá mục tiêu của tác giả (13.000 USD/tấn) [2] |
 | Khách hàng | Nhà máy kéo sợi, doanh nghiệp dệt kim làm hàng mặc sát người (tất, đồ lót, khăn) | 9 khách định kỳ ở năm ổn định |
 | Sản lượng | 96 t (2027, thuê gia công) → 324 t (2028) → 486 t/năm (2030) | Nhà máy 45 t/tháng [2] |
@@ -55,25 +56,66 @@ Bản thuyết minh tập trung vào phương án khai thác, kinh doanh và đ�
 
 # II. NỘI DUNG THUYẾT MINH VÒNG 1 – KẾ HOẠCH KHỞI NGHIỆP
 
-## 1. Tình trạng pháp lý, tính mới và tính sáng tạo của sáng chế
+## 1. Sáng chế là tài sản trí tuệ: tình trạng pháp lý, quyền và cách dự án khai thác
 
-**Kết luận:** sáng chế thay toàn bộ quá trình xử lý ướt (nước, hóa chất, enzyme) bằng một dây chuyền cơ học khô. Chi phí chế biến thấp hơn 6–8 lần, vốn nhà máy thấp hơn 20 lần so với công nghệ nước + hóa chất. Đơn đã công bố và đang thẩm định nội dung, chưa được cấp bằng.
+**Kết luận:** đối tượng dự án khai thác là **đơn sáng chế 1-2026-06654 đã công bố, đang thẩm định nội dung** – chưa cấp bằng. Đơn đã tạo ra ba quyền dùng được ngay: ngày ưu tiên 05/08/2026, quyền tạm thời từ ngày công bố, và quyền xin bảo hộ ở nước ngoài đến 05/08/2027. Nếu được cấp, bằng độc quyền sáng chế có hiệu lực đến 05/08/2046. Nếu trình độ sáng tạo bị phản bác, đơn có thể chuyển sang giải pháp hữu ích, hiệu lực đến 05/08/2036. Kế hoạch tài chính 5 năm (2027–2031) nằm trọn trong thời hạn ngắn hơn này.
 
 ### 1.1. Tình trạng pháp lý
 
 | Thông tin thư mục (Công báo SHCN số 467 tập A [1]) | Nội dung |
 | --- | --- |
-| (21) Số đơn · (22) ngày nộp | 1-2026-06654 · 05/08/2026 |
+| (21) Số đơn · (22) ngày nộp | 1-2026-06654 · 05/08/2026 – đây cũng là **ngày ưu tiên** |
 | (11) Số công bố · (43) ngày công bố | 129333 A · 15/09/2026 (có yêu cầu công bố sớm) |
-| Yêu cầu thẩm định nội dung | Đã nộp ngày 05/08/2026 |
+| Yêu cầu thẩm định nội dung | Đã nộp ngày 05/08/2026, trước ngày công bố |
 | (51) Phân loại IPC | B27J 7/00; F17D 1/00 |
 | (54) Tên | Hệ thống thiết bị sản xuất lá dứa thành xơ bông hóa |
 | (75) Tác giả và chủ đơn | Trần Thị Mỹ Hải (VN) |
 | Tình trạng tại 10/12/2026 | Đơn đã công bố, đang thẩm định nội dung. **Chưa cấp bằng độc quyền.** |
 
-Hệ quả cho phương án: hợp đồng với VietFiber gồm cả quyền sử dụng đối tượng của đơn, bí quyết kỹ thuật, đào tạo và hỗ trợ kỹ thuật (mục 4.4). Quyền khai thác của dự án vì vậy không phụ thuộc hoàn toàn vào thời điểm cấp bằng. Mọi tài liệu bán hàng ghi "đơn sáng chế đã công bố" cho đến khi có bằng.
+Mọi tài liệu của dự án ghi "đơn sáng chế đã công bố, đang thẩm định nội dung" cho đến khi có quyết định cấp bằng.
 
-### 1.2. Phạm vi yêu cầu bảo hộ và cách dự án khai thác
+### 1.2. Lộ trình xác lập quyền và các mốc pháp lý
+
+**Đơn nộp sau ngày Luật số 131/2025/QH15 có hiệu lực (01/04/2026), nên áp dụng thời hạn xử lý mới.** Theo tài liệu giới thiệu của Bộ Khoa học và Công nghệ, thời hạn thẩm định nội dung đơn sáng chế rút từ 18 xuống 12 tháng, và có thủ tục thẩm định nhanh trong 3 tháng khi đáp ứng điều kiện do Chính phủ quy định [30], [31].
+
+| Mốc | Thời điểm | Ý nghĩa cho dự án |
+| --- | --- | --- |
+| Nộp đơn – ngày ưu tiên | 05/08/2026 | Đơn của người khác cho giải pháp trùng, nộp sau ngày này, không được cấp bằng |
+| Công bố đơn | 15/09/2026 | Bắt đầu quyền tạm thời (mục 1.3); đối tượng được công khai, ai cũng tra cứu được |
+| Hạn xin bảo hộ ở nước ngoài với quyền ưu tiên (Công ước Paris, 12 tháng) | 05/08/2027 | Sau mốc này, nộp ở nước khác không còn hưởng ngày ưu tiên 05/08/2026 |
+| Kết quả thẩm định nội dung (dự kiến) | Khoảng Q3/2027 – 12 tháng kể từ ngày công bố [30] | Nhà đầu tư biết kết quả trước khi giải ngân đợt 2 (Q4/2027) |
+| Bằng độc quyền sáng chế, nếu được cấp | Hiệu lực đến 05/08/2046 (20 năm từ ngày nộp đơn) | Phải nộp phí duy trì hiệu lực hằng năm |
+| Bằng độc quyền giải pháp hữu ích, nếu chuyển đổi | Hiệu lực đến 05/08/2036 (10 năm từ ngày nộp đơn) | Vẫn bao trùm toàn bộ kế hoạch 5 năm và 4 năm sau đó |
+
+*Nguồn: Công báo [1]; Luật Sở hữu trí tuệ, Điều 93 về thời hạn văn bằng [26]; Luật số 131/2025/QH15 và tài liệu giới thiệu của Bộ KH&CN [30], [31]. Cách tính mốc thẩm định theo luật mới cần đại diện sở hữu công nghiệp xác nhận.*
+
+**Đề xuất, cần thống nhất với tác giả:** (1) xin thẩm định nhanh nếu đơn đủ điều kiện, để có kết quả trước khi ký hợp đồng chuyển giao trọn gói; (2) quyết định trước 05/08/2027 có nộp đơn quốc tế (PCT) hay không, ưu tiên thị trường có nhà máy sợi và vùng dứa (ví dụ Thái Lan, Philippines, Indonesia). Chi phí nằm ngoài kế hoạch tài chính hiện tại và do chủ đơn quyết định.
+
+### 1.3. Đơn đã công bố tạo ra quyền gì ngay bây giờ
+
+| Quyền | Căn cứ | Giá trị cho dự án và nhà đầu tư |
+| --- | --- | --- |
+| Ưu tiên trước mọi đơn nộp sau | Nguyên tắc nộp đơn đầu tiên; ngày ưu tiên 05/08/2026 [26] | Đối thủ không thể đăng ký trước cùng giải pháp này tại Việt Nam |
+| Quyền tạm thời | Điều 131 Luật SHTT [26]: người đã biết đơn được công bố mà vẫn sử dụng sáng chế, khi bằng được cấp phải trả khoản tiền đền bù tương đương giá chuyển giao quyền sử dụng, trong phạm vi và thời gian đã sử dụng | Bên sao chép máy tách xơ hoặc dây chuyền từ hôm nay đã chịu rủi ro đền bù hồi tố. Bên nhận chuyển giao hợp pháp như DứaTex không chịu rủi ro này |
+| Tài sản có thể định giá | Luật số 131/2025/QH15 thừa nhận quyền sở hữu trí tuệ là tài sản có thể định giá, góp vốn, thế chấp [30], [31] | Cơ sở để định giá phần đóng góp của tác giả bằng quyền sở hữu trí tuệ (đề xuất cổ phần ≤10% cho VietFiber – **đề xuất, cần thống nhất với tác giả**) |
+| Quyền chuyển giao | Luật Chuyển giao công nghệ [27]; Điều 148 Luật SHTT [26] | Hợp đồng chuyển giao công nghệ có hiệu lực giữa hai bên từ ngày ký. Khi có bằng, hợp đồng sử dụng sáng chế phải đăng ký tại Cục SHTT để có giá trị với bên thứ ba |
+
+### 1.4. Hai kịch bản văn bằng: sáng chế hoặc giải pháp hữu ích
+
+**Dự án không phụ thuộc vào việc đơn được cấp bằng sáng chế hay bằng giải pháp hữu ích.** Hai hình thức có cùng phạm vi kỹ thuật; khác nhau ở điều kiện bảo hộ và thời hạn.
+
+| | Bằng độc quyền sáng chế | Bằng độc quyền giải pháp hữu ích |
+| --- | --- | --- |
+| Điều kiện bảo hộ (Điều 58 [26]) | Tính mới, trình độ sáng tạo, khả năng áp dụng công nghiệp | Tính mới, khả năng áp dụng công nghiệp, không phải hiểu biết thông thường – **không cần trình độ sáng tạo** |
+| Thời hạn (Điều 93 [26]) | 20 năm từ ngày nộp đơn – đến 05/08/2046 | 10 năm từ ngày nộp đơn – đến 05/08/2036 |
+| Khi nào xảy ra | Thẩm định viên chấp nhận rằng tổ hợp máy và trình tự công đoạn không hiển nhiên với người trong ngành | Thẩm định viên cho rằng các máy thành phần (cắt, đánh, làm sạch, phân tách) là đã biết và tổ hợp là hiển nhiên. Chủ đơn chuyển đổi đơn sang giải pháp hữu ích trước khi Cục SHTT ra quyết định cấp hoặc từ chối [26], [32] |
+| Ảnh hưởng tới kế hoạch | Không – kế hoạch 5 năm và vòng đời nhà máy nằm trong thời hạn | Không – kế hoạch 5 năm nằm trong thời hạn; sau 2036 lợi thế dựa vào bí quyết, dữ liệu và nhãn hiệu (mục 4.4) |
+
+**Kịch bản xấu nhất – đơn bị từ chối cả hai hình thức.** Dự án vẫn có quyền sử dụng công nghệ và bí quyết theo hợp đồng chuyển giao với VietFiber; mất độc quyền pháp lý, nên đối thủ có thể làm theo bản mô tả đã công bố. Vì vậy dự án xây thêm bốn lớp tài sản trí tuệ của riêng mình (mục 4.4) và đặt rủi ro này vào bảng rủi ro (mục 7.2).
+
+### 1.5. Phạm vi yêu cầu bảo hộ và cách dự án khai thác
+
+**Phạm vi bảo hộ là cái dự án được độc quyền; mỗi thành phần trong đơn đều có vị trí trong mô hình kinh doanh.**
 
 | Thành phần trong bản tóm tắt đơn [1] | Chức năng | Dự án dùng ở đâu |
 | --- | --- | --- |
@@ -85,11 +127,15 @@ Hệ quả cho phương án: hợp đồng với VietFiber gồm cả quyền s�
 
 *Nguồn: quy trình theo bản tóm tắt đơn [1] và hồ sơ VietFiber [2]; định mức lá và hao hụt từ mô hình tài chính. Tỷ lệ pha 20% là ví dụ minh họa.*
 
-### 1.3. So sánh với công nghệ hiện có
+**Hệ quả với hai phần của đơn.** Nếu thẩm định chỉ chấp nhận một phần yêu cầu bảo hộ, dự án vẫn khai thác cả hai phần theo hợp đồng chuyển giao. Phần 1 (máy tách xơ tại trạm) là nơi dự án tạo lợi nhuận – mục 2.3 – nên là phần cần bảo vệ trước tiên: hợp đồng ghi rõ độc quyền sử dụng Phần 1 trong vùng nguyên liệu đã ký với HTX.
 
-Hồ sơ của tác giả so sánh ba hướng bông hóa trên thế giới: nước + hóa chất, dùng nước (hoặc enzyme), và cơ học khô [2]. Dây chuyền của VietFiber là hướng thứ ba.
+**Việc cần làm trước khi ký hợp đồng (Q1/2027):** xin tác giả bản mô tả và yêu cầu bảo hộ đầy đủ (hồ sơ BTC chỉ có bản tóm tắt); tra cứu các đơn, bằng cùng nhóm IPC để biết dự án được tự do khai thác đến đâu.
 
-| Tiêu chí (1 tấn xơ) | Nước + hóa chất | Dùng nước | **Cơ học khô (sáng chế)** |
+### 1.6. Tính mới, trình độ sáng tạo và căn cứ kỹ thuật
+
+**Tính mới và trình độ sáng tạo do Cục SHTT kết luận; dưới đây là căn cứ kỹ thuật mà hồ sơ tác giả đưa ra.** Hồ sơ so sánh ba hướng bông hóa trên thế giới: nước + hóa chất, dùng nước (hoặc enzyme), và cơ học khô [2]. Dây chuyền của VietFiber là hướng thứ ba. Điểm khác biệt có giá trị pháp lý là tổ hợp thiết bị và trình tự công đoạn cho ra xơ bông hóa mà **không dùng nước, hóa chất hay lò hơi** – đó là điều đơn yêu cầu bảo hộ, không phải các con số chi phí.
+
+| Tiêu chí (1 tấn xơ) | Nước + hóa chất | Dùng nước | **Cơ học khô (đối tượng của đơn)** |
 | --- | --- | --- | --- |
 | Chi phí chế biến (đ/kg) | 64.973 | 45.431 | **7.714** (điện 6.000 + nhân công 1.714) |
 | Nước sạch (m³/tấn) | 400 | 400 | **0** |
@@ -105,26 +151,26 @@ Hồ sơ của tác giả so sánh ba hướng bông hóa trên thế giới: n�
 
 *Nguồn: VietFiber [2], [5]. "n/a": tài liệu tác giả không nêu.*
 
-### 1.4. Lợi thế cạnh tranh khi thương mại hóa
+**Rủi ro về tính mới cần tác giả xác nhận.** Theo Luật SHTT sửa đổi năm 2022, sáng chế do chính người có quyền đăng ký bộc lộ không bị coi là mất tính mới nếu đơn được nộp trong vòng 12 tháng sau lần bộc lộ đó [26], [33]. VietFiber đã trình diễn công nghệ tại Hội nghị P4G (04/2025) [28] và nhận Giải Nhất Phụ nữ khởi nghiệp sáng tạo 2024 [2] – đều trước ngày nộp đơn hơn 12 tháng. Nếu nội dung đã trình diễn trùng với yêu cầu bảo hộ, phần đó có thể bị coi là mất tính mới. Dự án cần tác giả xác nhận những gì đã công khai (sản phẩm xơ hay cấu tạo máy) trước khi định giá quyền sử dụng sáng chế trong hợp đồng.
 
-| Lợi thế | Bằng chứng | Giá trị với khách hàng |
+### 1.7. Từ tài sản trí tuệ đến lợi thế kinh doanh
+
+| Lợi thế | Gắn với quyền nào | Giá trị với khách hàng |
 | --- | --- | --- |
-| Chi phí chế biến thấp nhất trong ba công nghệ | 7.714 so với 45.431–64.973 đ/kg [2] | Biên đủ rộng để định giá theo giá trị |
-| Đầu ra là cúi ghép (đã chải sẵn) | Nhà máy sợi bỏ qua khâu xé bông và khâu chải [2] | Bớt hai công đoạn khó nhất với xơ dứa; không phải dừng máy vệ sinh để tránh lẫn xơ dứa vào hàng bông |
-| Không nước, không hóa chất, không xả thải | Dây chuyền khép kín, hút bụi trung tâm [2] | Thủ tục môi trường đơn giản; đặt xưởng gần vùng nguyên liệu |
-| Vận hành gọn | 3–4 công nhân/ca; 104,6 kW; ~1.000 m² [2], [3] | Vốn và nhân sự vừa sức doanh nghiệp khởi nghiệp |
-| Đa nguyên liệu | Cùng dây chuyền chạy được xơ tre, gai xanh, gai dầu, lanh [2] | Chạy máy quanh năm, giảm rủi ro mùa vụ |
-| Uy tín đã kiểm chứng | Nhà máy thực nghiệm Tây Ninh; trình diễn tại Hội nghị P4G 2025 [28]; Giải Nhất toàn quốc Phụ nữ khởi nghiệp sáng tạo 2024; đoàn Bộ KH&CN kiểm tra quy trình [2] | Giảm rủi ro công nghệ cho khách và nhà đầu tư |
+| Chi phí chế biến thấp nhất trong ba công nghệ: 7.714 so với 45.431–64.973 đ/kg [2] | Phần 2 của đơn – dây chuyền bông hóa khô | Biên đủ rộng để định giá theo giá trị |
+| Đầu ra là cúi ghép (đã chải sẵn) [2] | Quy trình trong đơn, đến bước tạo cúi | Nhà máy sợi bỏ qua khâu xé bông và khâu chải; không phải dừng máy vệ sinh để tránh lẫn xơ dứa vào hàng bông |
+| Tách xơ ngay tại vùng trồng | Phần 1 của đơn – mô-đun tách lá tươi | Xơ thô tự làm, chi phí thấp và có nguồn gốc theo lô |
+| Không nước, không hóa chất, không xả thải [2] | Toàn bộ đối tượng của đơn | Thủ tục môi trường đơn giản; đặt xưởng gần vùng nguyên liệu |
+| Vận hành gọn: 3–4 công nhân/ca; 104,6 kW; ~1.000 m² [2], [3] | Bí quyết vận hành chuyển giao kèm đơn | Vốn và nhân sự vừa sức doanh nghiệp khởi nghiệp |
+| Uy tín đã kiểm chứng: nhà máy thực nghiệm Tây Ninh; P4G 2025 [28]; Giải Nhất toàn quốc Phụ nữ khởi nghiệp sáng tạo 2024; đoàn Bộ KH&CN kiểm tra quy trình [2] | – | Giảm rủi ro công nghệ cho khách và nhà đầu tư |
 
-### 1.5. Tính sáng tạo của phương án khai thác
-
-Phương án tham chiếu của tác giả mua xơ thô 260.000 đ/kg về bông hóa [3]. Đội chỉ ra rằng lợi thế chi phí của sáng chế chỉ thành lợi nhuận khi làm chủ được xơ thô, khoản chiếm 81% chi phí biến đổi (260.000 / 320.760 đ/kg). Do đó dự án:
+**Tính sáng tạo của phương án khai thác.** Phương án tham chiếu của tác giả mua xơ thô 260.000 đ/kg về bông hóa [3]. Đội chỉ ra rằng lợi thế chi phí của sáng chế chỉ thành lợi nhuận khi làm chủ được xơ thô, khoản chiếm 81% chi phí biến đổi (260.000 / 320.760 đ/kg). Do đó dự án:
 
 - đưa **Phần 1** của sáng chế thành mạng trạm tách xơ vận hành cùng hợp tác xã, đúng hướng "trạm sơ chế xơ thô vệ tinh" tác giả đã nêu [2];
 - gắn **mã lô** cho từng mẻ xơ từ thửa dứa đến thùng cúi giao khách, biến dữ liệu sản xuất thành chứng từ bán hàng;
 - tạo thêm bốn lớp tài sản trí tuệ của riêng mình trên nền quyền sử dụng sáng chế (mục 4.4).
 
-### 1.6. Đặc tính xơ dứa và kế hoạch kiểm nghiệm
+### 1.8. Đặc tính xơ dứa và kế hoạch kiểm nghiệm
 
 **Xơ lá dứa giàu cellulose, bền và được nhiều nghiên cứu ghi nhận có tính kháng khuẩn. Dự án chỉ đưa một đặc tính vào chào hàng sau khi đã kiểm nghiệm trên chính xơ bông hóa khô của VietFiber.**
 
@@ -363,14 +409,16 @@ Trước vòng bán kết (18/12/2026), đội khảo sát nhanh một số nhà
 
 ### 4.4. Chiến lược sở hữu trí tuệ
 
-**Dự án nhận quyền sử dụng một sáng chế, rồi xây thêm bốn lớp tài sản trí tuệ của riêng mình.** Đối thủ mua cùng gói chuyển giao vẫn không có được các lớp này.
+**Dự án nhận quyền sử dụng một sáng chế, rồi xây thêm bốn lớp tài sản trí tuệ của riêng mình.** Đối thủ mua cùng gói chuyển giao vẫn không có được các lớp này. Khi độc quyền của đơn hết hạn (2036 hoặc 2046, mục 1.4), các lớp này vẫn còn.
 
 | Lớp tài sản | Đối tượng | Cách xác lập | Thời điểm |
 | --- | --- | --- | --- |
-| 1. Quyền sử dụng sáng chế (nhận từ VietFiber) | Đơn 1-2026-06654, Phần 1 và Phần 2, kèm bí quyết | Hợp đồng chuyển giao công nghệ theo Luật Chuyển giao công nghệ 07/2017/QH14 [27]; khi có bằng, ký hợp đồng sử dụng sáng chế và đăng ký tại Cục SHTT để có giá trị với bên thứ ba (Luật SHTT, Điều 148 [26]) | Q1/2027 (máy tách xơ, gia công); Q4/2027 (trọn gói) |
+| 1. Quyền sử dụng sáng chế (nhận từ VietFiber) | Đơn 1-2026-06654, Phần 1 và Phần 2, kèm bí quyết | Hợp đồng chuyển giao công nghệ theo Luật Chuyển giao công nghệ 07/2017/QH14 [27], hiệu lực từ ngày ký; khi có bằng (sáng chế hoặc giải pháp hữu ích), ký hợp đồng sử dụng và đăng ký tại Cục SHTT để có giá trị với bên thứ ba (Luật SHTT, Điều 148 [26]). Hợp đồng ghi: độc quyền sử dụng trong vùng nguyên liệu; điều khoản khi đơn chuyển sang giải pháp hữu ích hoặc bị từ chối; ai nộp phí duy trì hiệu lực | Q1/2027 (máy tách xơ, gia công); Q4/2027 (trọn gói) |
 | 2. Nhãn hiệu | "DứaTex" và logo cho xơ dệt thô (nhóm 22), sợi (nhóm 23), dịch vụ phần mềm truy xuất (nhóm 42) | Nộp đơn tại Cục SHTT; mở rộng qua hệ thống Madrid khi xuất khẩu | Q1/2027; quốc tế 2029 |
 | 3. Quyền tác giả | Phần mềm DứaTex OS (ứng dụng trạm, mô hình phân cấp xơ, cổng hồ sơ lô) | Đăng ký quyền tác giả chương trình máy tính | 2027 |
-| 4. Giải pháp hữu ích và bí mật kinh doanh | Cải tiến tại trạm; bộ ảnh xơ thô đã gán nhãn; dữ liệu vùng nguyên liệu; công thức pha theo khách | Cải tiến đủ điều kiện thì nộp đơn giải pháp hữu ích; còn lại bảo vệ bằng thỏa thuận bảo mật, phân quyền | Liên tục từ 2027 |
+| 4. Giải pháp hữu ích và bí mật kinh doanh | Cải tiến kỹ thuật tại trạm (đồ gá cấp lá, bàn cân gắn mã lô, khuôn ép kiện xơ thô); bộ ảnh xơ thô đã gán nhãn; dữ liệu vùng nguyên liệu; công thức máy và công thức pha theo khách | Cải tiến có tính mới và áp dụng được thì nộp đơn **giải pháp hữu ích** – không cần trình độ sáng tạo, bảo hộ 10 năm [26]; còn lại bảo vệ bằng thỏa thuận bảo mật, phân quyền | Đơn giải pháp hữu ích đầu tiên dự kiến 2028, sau một năm vận hành trạm |
+
+**Vì sao giải pháp hữu ích hợp với dự án.** Cải tiến tại trạm thường nhỏ và dễ thấy khi đã có máy – khó chứng minh trình độ sáng tạo để xin bằng sáng chế, nhưng đủ tính mới để xin bằng giải pháp hữu ích. Mỗi bằng giải pháp hữu ích là một tài sản riêng của DứaTex, thuộc lớp cải tiến mà VietFiber không có, và có thể dùng làm phần góp vốn hoặc tài sản bảo đảm theo Luật số 131/2025/QH15 [30]. Các cải tiến trên chính thiết bị của sáng chế vẫn chia sẻ với VietFiber theo nguyên tắc dưới đây.
 
 **Nguyên tắc với tác giả:** cải tiến đi hai chiều (DứaTex chia sẻ cải tiến trên thiết bị của sáng chế cho VietFiber; VietFiber chia sẻ bản nâng cấp thiết bị); độc quyền chỉ trong vùng nguyên liệu đã ký với HTX để VietFiber vẫn chuyển giao cho dự án khác; ghi đúng tình trạng pháp lý trên mọi tài liệu.
 
@@ -682,7 +730,7 @@ Nhà đầu tư nhận báo cáo hàng tháng từ cùng dữ liệu gốc. Các
 | R2 | Giá thành xơ thô tự làm cao hơn dự kiến | TB | Cao | Đo 6 tháng trước khi mở rộng; ngưỡng an toàn 217.500 đ/kg | Giảm tỷ lệ tự làm; hợp đồng mua dài hạn |
 | R3 | Nguồn lá gián đoạn theo mùa; nông dân phun thuốc trước khi bán lá | Cao | TB | Hợp đồng HTX quy định lịch thu lá; nhắn lịch qua Zalo (S2); nhiều vùng trồng; tồn kho xơ khô | Mua thêm xơ thô nhập khẩu; chạy xơ tre, gai, lanh |
 | R4 | Chất lượng xơ không đồng đều | TB | TB | QC do VietFiber chuyển giao; phân cấp tại trạm (S4); truy xuất lô | Phân hạng sản phẩm, bán xơ loại 2 |
-| R5 | Đơn sáng chế không được cấp bằng hoặc bị thu hẹp phạm vi | Thấp | TB | Hợp đồng gồm cả bí quyết, đào tạo, hỗ trợ kỹ thuật; độc quyền theo vùng | Lợi thế chi phí và mạng HTX vẫn giữ nguyên |
+| R5 | Đơn bị thu hẹp phạm vi, chỉ được bảo hộ dạng giải pháp hữu ích, hoặc bị từ chối (kể cả do bộc lộ trước ngày nộp đơn, mục 1.6) | Thấp | TB | Xác nhận với tác giả nội dung đã công khai; đọc yêu cầu bảo hộ đầy đủ trước khi ký; hợp đồng gồm cả bí quyết, đào tạo, hỗ trợ kỹ thuật; độc quyền theo vùng; điều khoản giá theo kết quả thẩm định | Chuyển đơn sang giải pháp hữu ích (vẫn 10 năm, phủ kế hoạch 5 năm); lợi thế chi phí, mạng HTX và bốn lớp tài sản riêng (mục 4.4) vẫn giữ nguyên |
 | R6 | Thiết bị đã qua sử dụng hỏng hóc | TB | TB | Bảo hành, phụ tùng trong hợp đồng; khấu hao 10 năm; giám sát máy (M3) | VietFiber hỗ trợ kỹ thuật theo hợp đồng |
 | R7 | Cạnh tranh từ đơn vị đi trước và xơ nhập khẩu | TB | TB | Chi phí chế biến thấp; cúi ghép dùng ngay; dữ liệu lô; quan hệ khách hàng kỹ thuật | Biên cho phép giảm giá đến 9,9% vẫn hòa vốn NPV |
 | R8 | Đội sinh viên thiếu kinh nghiệm vận hành | TB | TB | Tuyển giám đốc sản xuất ngành sợi; VietFiber và giảng viên cố vấn; nhà đầu tư trong HĐQT | – |
@@ -795,13 +843,19 @@ Trạm bổ sung (1 tỷ năm 2028, 1 tỷ năm 2029) và vốn lưu động tă
 
 **Nguồn lực bổ sung:** cố vấn kỹ thuật VietFiber theo hợp đồng chuyển giao; giảng viên ĐH Bách khoa Hà Nội; tuyển giám đốc sản xuất có kinh nghiệm ngành sợi trước khi vận hành nhà máy.
 
-## Phụ lục B. Hồ sơ nộp kèm
+## Phụ lục B. Hồ sơ dự thi
 
-| Tài liệu | Tệp | Nội dung |
-| --- | --- | --- |
-| Bảng tính tài chính có công thức | DuaTex Hub - Bang tinh tai chinh.xlsx | Giả định, kết quả kinh doanh, dòng tiền, NPV/IRR, độ nhạy, đối chứng "chỉ mua xơ thô" |
-| Slide thuyết trình | 16 slide | Trình bày vòng bán kết (10 phút) và chung kết (5 phút) |
-| Bản demo DứaTex OS | Ảnh chụp màn hình (bổ sung trước 18/12) | Hành trình một lô hàng qua 5 cảnh |
+**Hồ sơ gồm hai tài liệu bắt buộc và năm tài liệu khuyến khích theo thể lệ.** Tên tệp dưới đây là tệp nộp kèm email.
+
+| Hạng mục theo thể lệ | Tài liệu | Tệp | Nội dung |
+| --- | --- | --- | --- |
+| 1. Bản thuyết minh (bắt buộc) | Bản thuyết minh này | DuaTex Hub - Thuyet minh - IP Open Connect 2026.pdf (.docx) | Viết theo thứ tự Mục III.1 và III.2 của thể lệ; chuyển sang mẫu BTC nếu nhận được mẫu |
+| 2. Slide thuyết trình (bắt buộc) | 16 slide | DuaTex Hub - Slide.pdf | Trình bày vòng bán kết (10 phút); 5 slide cho chung kết (5 phút) |
+| 3a. Video giới thiệu phương án (khuyến khích) | Video ~3 phút | DuaTex Hub - Video gioi thieu.mp4 | Vấn đề, sáng chế và tình trạng pháp lý, mô hình, tài chính, demo DứaTex OS; phụ đề tiếng Việt |
+| 3b. Hình ảnh minh họa (khuyến khích) | 19 hình trong thuyết minh; ảnh màn hình DứaTex OS | Kèm trong thuyết minh; thư mục ảnh demo | Ảnh demo là dữ liệu mô phỏng, ghi rõ trên từng màn hình |
+| 3c. Bảng tính tài chính (khuyến khích) | Bảng tính có công thức | DuaTex Hub - Bang tinh tai chinh.xlsx | Giả định, kết quả kinh doanh, dòng tiền, NPV/IRR, độ nhạy, đối chứng "chỉ mua xơ thô" |
+| 3d. Tài liệu khảo sát thị trường (khuyến khích) | Kết quả khảo sát mục 3.7 | Bổ sung khi có số liệu | Chưa nộp: đội không đưa số liệu khảo sát chưa có thật |
+| 3e. Tài liệu liên quan (khuyến khích) | Bản demo DứaTex OS chạy được | Mã nguồn và kịch bản demo | Trình diễn tại bán kết; mọi dữ liệu là mô phỏng |
 
 ## Phụ lục C. Danh mục giả định cần kiểm chứng
 
@@ -815,6 +869,9 @@ Trạm bổ sung (1 tỷ năm 2028, 1 tỷ năm 2029) và vốn lưu động tă
 | Hoạt tính kháng khuẩn trên vải pha | Chưa dùng trong chào hàng | Phòng thí nghiệm công nhận (H4) | Q2/2027 |
 | Hệ số CO₂ 246 kg/t và 4.500 kg/t | Số VietFiber–CCS | Thẩm định độc lập; tính lại từ kWh thực của từng lô (T4) | 2028 |
 | Cổ phần ≤10% cho VietFiber; lớp N thuê bao | Đề xuất | Thống nhất với tác giả | Trước khi ký |
+| Phạm vi yêu cầu bảo hộ của đơn | Chỉ có bản tóm tắt [1] | Xin tác giả bản mô tả và yêu cầu bảo hộ đầy đủ; tra cứu đơn, bằng cùng nhóm IPC | Q1/2027 |
+| Nội dung đã công khai trước ngày nộp đơn (P4G 04/2025, giải thưởng 2024) | Chưa rõ có trùng yêu cầu bảo hộ không | Tác giả xác nhận; đại diện sở hữu công nghiệp đánh giá | Trước khi ký |
+| Mốc thẩm định nội dung theo Luật số 131/2025/QH15 | ~12 tháng từ ngày công bố; thẩm định nhanh 3 tháng nếu đủ điều kiện | Đại diện sở hữu công nghiệp xác nhận cách tính và điều kiện | Q1/2027 |
 
 ## Phụ lục D. Tài liệu tham khảo
 
@@ -848,10 +905,14 @@ Trạm bổ sung (1 tỷ năm 2028, 1 tỷ năm 2029) và vốn lưu động tă
 [23] VCCI. Hướng tới vận hành chính thức sàn giao dịch carbon từ năm 2029. https://vcci.com.vn/en/news/huong-toi-van-hanh-chinh-thuc-san-giao-dich-carbon-tu-nam-2029
 [24] Bộ Nông nghiệp và Môi trường. Chính thức vận hành sàn giao dịch carbon Việt Nam. https://mae.gov.vn/bien-doi-khi-hau/chinh-thuc-van-hanh-san-giao-dich-carbon-viet-nam-da-san-sang-22173.htm
 [25] Quốc hội. Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 (hiệu lực từ 01/01/2026). https://thuvienphapluat.vn/van-ban/Cong-nghe-thong-tin/Luat-Bao-ve-du-lieu-ca-nhan-2025-91-2025-QH15-625628.aspx
-[26] Quốc hội. Luật Sở hữu trí tuệ số 50/2005/QH11, sửa đổi, bổ sung bởi Luật số 07/2022/QH15 – văn bản hợp nhất. https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/10/160-vbhn-vpqh.signed.pdf
+[26] Quốc hội. Luật Sở hữu trí tuệ số 50/2005/QH11, sửa đổi, bổ sung năm 2009, 2019, 2022 (Luật số 07/2022/QH15) và 2025 (Luật số 131/2025/QH15) – văn bản hợp nhất 160/VBHN-VPQH. https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/10/160-vbhn-vpqh.signed.pdf
 [27] Quốc hội. Luật Chuyển giao công nghệ số 07/2017/QH14.
 [28] P4G. 2025 P4G Vietnam Summit. https://p4gpartnerships.org/2025-p4g-vietnam-summit
 [29] U.S. Customs and Border Protection. Uyghur Forced Labor Prevention Act (Public Law 117-78). https://www.cbp.gov/trade/forced-labor/UFLPA
+[30] Quốc hội. Luật số 131/2025/QH15 sửa đổi, bổ sung một số điều của Luật Sở hữu trí tuệ (hiệu lực 01/04/2026). https://vbpl.vn/en/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-so-huu-tri-tue-so-131-2025-qh15--187492
+[31] Bộ Khoa học và Công nghệ. Tài liệu giới thiệu Luật sửa đổi, bổ sung một số điều của Luật Sở hữu trí tuệ năm 2025 (thời hạn thẩm định, thẩm định nhanh). https://pbgdpl.gov.vn/noidung/tintuc/Lists/TLDCGioiThieu/Attachments/440/Tai%20lieu%20gioi%20thieu%20Luat%20sdbs%20msd%20Luat%20SHTT%202025.pdf ; Cục Sở hữu trí tuệ. Một số điểm mới người nộp đơn cần lưu ý. https://ipvietnam.gov.vn
+[32] Luật Việt An. Chuyển đổi đơn đăng ký sáng chế thành giải pháp hữu ích (Điều 115 Luật SHTT). https://luatvietan.vn/chuyen-doi-don-dang-ky-sang-che-thanh-giai-phap-huu-ich.html
+[33] Tạp chí Luật sư Việt Nam. Bàn về 12 điều khoản quan trọng về sáng chế tại Luật SHTT sửa đổi năm 2022 (thời hạn 12 tháng không mất tính mới). https://lsvn.vn/ban-ve-12-dieu-khoan-quan-trong-ve-sang-che-tai-luat-so-huu-tri-tue-sua-doi-nam-2022-1671767719-a126908.html
 
 ## Phụ lục E. Thuật ngữ và chữ viết tắt
 
@@ -859,6 +920,14 @@ Trạm bổ sung (1 tỷ năm 2028, 1 tỷ năm 2029) và vốn lưu động tă
 
 | Thuật ngữ | Nghĩa trong thuyết minh này |
 | --- | --- |
+| **Sở hữu trí tuệ** | |
+| Đơn sáng chế đã công bố | Đơn đã được Cục SHTT đăng trên Công báo; nội dung công khai, chủ đơn có quyền tạm thời. Chưa phải văn bằng. |
+| Thẩm định nội dung | Bước Cục SHTT đánh giá tính mới, trình độ sáng tạo, khả năng áp dụng công nghiệp để quyết định cấp hay từ chối cấp bằng. |
+| Ngày ưu tiên | Ngày dùng để so sánh ai nộp trước; với đơn này là ngày nộp 05/08/2026. |
+| Quyền tạm thời | Quyền của chủ đơn từ ngày công bố đến khi cấp bằng: người cố ý sử dụng sau khi biết đơn phải trả tiền đền bù khi bằng được cấp (Điều 131 Luật SHTT). |
+| Bằng độc quyền sáng chế | Văn bằng cho giải pháp có tính mới, trình độ sáng tạo, khả năng áp dụng công nghiệp; hiệu lực 20 năm từ ngày nộp đơn. |
+| Bằng độc quyền giải pháp hữu ích | Văn bằng cho giải pháp có tính mới và khả năng áp dụng công nghiệp, không cần trình độ sáng tạo; hiệu lực 10 năm. Đơn sáng chế có thể chuyển thành đơn giải pháp hữu ích trong khi đang thẩm định. |
+| PCT | Hiệp ước hợp tác về sáng chế: một đơn quốc tế để xin bảo hộ ở nhiều nước, nộp trong 12 tháng từ ngày ưu tiên. |
 | **Ngành sợi** | |
 | Xơ thô | Bó xơ vừa tách khỏi lá dứa tươi, đã ép nước và phơi khô; còn cứng, dính thành bó. Do Phần 1 của sáng chế tạo ra tại trạm HTX. |
 | Bông hóa | Làm tơi bó xơ thô thành từng sợi xơ mảnh, mềm, giống xơ bông, để máy kéo sợi bông dùng được. Do Phần 2 của sáng chế thực hiện tại nhà máy. |

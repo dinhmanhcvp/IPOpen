@@ -74,7 +74,7 @@
 | Vốn nhà máy | ~500 tỷ | ~25 tỷ | 25 tỷ |
 | Đầu ra | xơ rời | xơ rời | **cúi ghép** (bỏ qua cung bông + chải thô ở nhà máy sợi) |
 
-Trồng bông: 8.920 m³ nước/t (số VietFiber). Đốt lá: 4.500 kg CO₂/t xơ (số VietFiber).
+Trồng bông: 8.920 m³ nước/t (số VietFiber). CO₂ tránh được: 4.500 kg CO₂/t xơ (số VietFiber) = ~3.000 kg do thay thế trồng bông + ~1.500 kg do không đốt lá (biểu đồ VietFiber [5]; thuyết minh 5.5).
 
 **Định hướng thương mại hóa của tác giả:** (1) chuyển giao công nghệ + thiết bị trọn gói **25 tỷ/dự án**, 16 hạng mục máy (nhiều máy đã qua sử dụng), công suất 1,5 t/ngày, xưởng ~1.000 m², điện 3 pha 104,6 kW, 3–4 công nhân/ca, 11 lao động trực tiếp; (2) **mạng trạm sơ chế xơ thô vệ tinh** sát vùng trồng; sắp ra **máy tách xơ thô mini 30–70 kg/ca**, giá 1/10–1/15 máy Trung Quốc (máy TQ 100 kg/ca, chào 87.000 USD); (3) sản phẩm: xơ/cúi ghép giá mục tiêu **13.000 USD/t = 338.000 đ/kg**, sợi pha (Ne 10–30), vải dứa, B2C **"Tất Dứa Mộc" 78.000 đ/đôi**; (4) mở rộng đa xơ libe (tre, gai xanh, gai dầu, lanh).
 

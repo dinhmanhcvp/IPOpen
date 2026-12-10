@@ -1,6 +1,6 @@
 /**
  * Hồ sơ chạy thử (T1) cho 8 lần chạy thử trong phễu bán hàng mô phỏng. Cấu hình pha/chi số là MÔ PHỎNG
- * (trong khoảng pha 10–30% của thuyết minh 1.5); lô mẫu lấy từ kiện thật trong CSDL demo, đạt QC, đóng trước ngày gửi ≥ 3 ngày.
+ * (trong khoảng pha 10–30% của thuyết minh 1.8); lô mẫu lấy từ kiện thật trong CSDL demo, đạt QC, đóng trước ngày gửi ≥ 3 ngày.
  */
 import type { DB } from "./client";
 

@@ -38,6 +38,11 @@ Thuyết minh đã hoàn thiện (38 trang, 19 hình, có phụ lục thuật ng
 - `/xanh` (T4, T5): CO₂ theo lô + công bố phương pháp + xác minh không đốt. **Phát hiện cần đội xem:** điện nhà máy theo mô hình (5.021 đ/kg ≈ 1,67 kWh/kg) nhân hệ số lưới giả định 0,66 đã ≈1.086 kg CO₂/t, gấp 4,4 lần số 246 của VietFiber–CCS; lô tự làm (thêm điện trạm) 1.866 kg/t. Cần hỏi VietFiber/CCS ranh giới và đơn vị của số 246 trước khi dùng với khách. FIRMS chưa có khóa – dán CSV thủ công.
 - `/cong-thuc` (M2): thông số công thức là giá trị minh họa; cần chuyên gia VietFiber cung cấp số thật trước khi đưa ảnh vào slide.
 
+### Thuyết minh – mục 1 viết lại theo hướng tài sản trí tuệ (10/12)
+- Mục 1 giờ nói về **quyền**: ngày ưu tiên 05/08/2026, quyền tạm thời (Điều 131), hạn PCT 05/08/2027, thẩm định nội dung 12 tháng theo Luật 131/2025/QH15 (đơn nộp sau 01/04/2026), hai kịch bản văn bằng: sáng chế (đến 2046) hoặc chuyển sang giải pháp hữu ích (đến 2036) – cả hai phủ kế hoạch 5 năm. Slide `sang-che` và `rui-ro` sửa theo.
+- **Cần tác giả xác nhận:** (1) bản mô tả + yêu cầu bảo hộ đầy đủ; (2) nội dung đã công khai ở P4G (04/2025) và giải thưởng 2024 – hơn 12 tháng trước ngày nộp đơn, có thể ảnh hưởng tính mới; (3) có xin thẩm định nhanh / nộp PCT không.
+- Nguồn luật [30]–[33] là văn bản luật và bài phân tích tìm qua tìm kiếm; **chưa đọc được nguyên văn văn bản hợp nhất** (máy chủ chặn). Nên nhờ đại diện SHCN đọc lại mục 1.2–1.4 trước khi nộp.
+
 ### Thuyết minh – các thay đổi về từ ngữ
 - Giữ **"cúi ghép"** (thuật ngữ chuẩn ngành, khớp slide và nền tảng) và **"bông hóa"** (tên sáng chế). Cả hai được giải thích ở khung "Ba từ cần biết" (đầu Tóm tắt điều hành), Hình 2 và Phụ lục E.
   - *Lưu ý:* đừng dùng lại cụm "cúi xơ"/"cúi xơ dứa". Đó là cụm tự đặt, không phải từ có thật; người dùng đã yêu cầu bỏ.
@@ -102,7 +107,7 @@ Kịch bản trình diễn: `platform/demo/KICH_BAN_DEMO.md`. Ảnh cho slide: `
   - giá xơ thô tự tách 170.000 đ/kg
   - lượng lá/ha
   - ý kiến về cổ phần ≤10% và lớp N (vẫn là "đề xuất, cần thống nhất với tác giả")
-- [ ] Xuất PDF slide; gửi kèm PDF thuyết minh và `data/DuaTex Hub - Bang tinh tai chinh.xlsx`.
+- [x] Xuất PDF slide: `deck/DuaTex Hub - Slide.pdf` (tạo lại: `node deck/export.mjs`); gửi kèm PDF thuyết minh và `data/DuaTex Hub - Bang tinh tai chinh.xlsx`.
 
 **Lệch số liệu cần quyết (chưa tự sửa, theo quy tắc "báo trước khi sửa"):**
 - [x] Ngưỡng giá thống nhất **304.400** (model) ở slide `do-nhay`, `CONTEXT.md`, prompt nền tảng (đã sửa 10/12 theo quyết định của người dùng).
