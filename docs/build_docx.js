@@ -183,7 +183,7 @@ const cover = [
   new Paragraph({ spacing: { before: 0, after: 900 }, children: [new TextRun({ text: "Khai thác sáng chế số 1: Công nghệ sản xuất xơ dứa bông hóa – đơn sáng chế 1-2026-06654 (VietFiber), đã công bố, đang thẩm định nội dung", font: FONT, size: 22, color: GREY })] }),
   table([
     ["Đội thi", "Trường", "Vòng", "Ngày"],
-    ["\\[Tên đội\\]", "Đại học Bách khoa Hà Nội", "Sơ khảo – hồ sơ", "10/12/2026"],
+    ["IT Hust", "Đại học Bách khoa Hà Nội", "Sơ khảo – hồ sơ", "10/12/2026"],
   ]),
   new Paragraph({ spacing: { before: 600, after: 120 }, children: [new TextRun({ text: "Bốn con số của phương án", font: FONT, size: 18, bold: true, color: G2 })] }),
   kpiStrip([["×4", "lãi gộp/kg so với phương án chỉ mua xơ thô (84.860 đ)"], ["33,4 tỷ", "NPV @12%, 5 năm"], ["54%", "IRR 5 năm, không giá trị cuối kỳ"], ["2,9 năm", "hoàn vốn; 25/30 tỷ chỉ giải ngân khi đạt mốc"]]),

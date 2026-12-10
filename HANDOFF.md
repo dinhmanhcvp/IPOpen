@@ -1,11 +1,11 @@
 # HANDOFF – DứaTex Hub (cập nhật 10/12/2026)
 
 Đọc theo thứ tự: `CLAUDE.md` (quy tắc) → `CONTEXT.md` (nguồn sự thật) → file này (trạng thái mới nhất).
-Nhánh làm việc: `claude/ecstatic-newton-ywk1iw` (tiếp nối toàn bộ `claude/vietfiber-shipment-demo-3vumqn`; chưa gộp vào main, chưa mở PR).
+Nhánh làm việc: `claude/ecstatic-newton-ywk1iw`, đã gộp vào `main` (fast-forward).
 
 ## 1. Trạng thái một dòng
 
-Thuyết minh đã hoàn thiện (38 trang, 19 hình, có phụ lục thuật ngữ). Nền tảng DứaTex OS chạy được 7 cảnh demo (5 vận hành + 2 AI bán hàng/trợ lý) và qua kiểm thử: 129 unit test, 116 e2e. Trang chính là **hành trình 3D** (mô hình Blender → hạt WebGL, 10 chương theo một ki-lô-gam cúi); 7 cảnh demo chuyển sang `/demo`. **Còn thiếu thông tin đội, số liệu khảo sát và việc nộp hồ sơ (hạn 10/12).**
+Thuyết minh đã hoàn thiện (38 trang, 19 hình, có phụ lục thuật ngữ). Nền tảng DứaTex OS chạy được 7 cảnh demo (5 vận hành + 2 AI bán hàng/trợ lý) và qua kiểm thử: 129 unit test, 116 e2e. Trang chính là **hành trình 3D** (mô hình Blender → hạt WebGL, 10 chương theo một ki-lô-gam cúi); 7 cảnh demo chuyển sang `/demo`. **Hồ sơ đã đủ tệp; còn bước gửi email theo `NOP-HO-SO.md`.**
 
 ## 2. Đã làm trong phiên này
 
@@ -151,8 +151,9 @@ Kịch bản trình diễn: `platform/demo/KICH_BAN_DEMO.md`. Ảnh cho slide: `
 ## 4. Việc còn lại (theo thứ tự ưu tiên)
 
 **Trước 22:00 ngày 10/12 (nộp sơ khảo, email vieniptd@gmail.com):**
-- [ ] Điền tên đội, thành viên, vai trò, liên hệ: bảng đầu thuyết minh, Phụ lục A, Phụ lục F (chữ ký), slide `cover` và `doi-ngu`.
-- [ ] Mục 3.7: điền hoặc xóa "[số phản hồi, tỷ lệ quan tâm – điền sau]".
+- [ ] Gửi email theo `NOP-HO-SO.md` (tiêu đề, thân email, tệp đính kèm, link Drive cho video).
+- [x] Điền tên đội **IT Hust** và 5 thành viên: bảng đầu thuyết minh, Phụ lục A, Phụ lục F, bìa DOCX, slide `cover` và `doi-ngu`. Không ghi SĐT, email. Vai trò CEO/CFO/CMO/CTO/COO do Claude đề xuất theo thứ tự danh sách và ngành; đội đổi lại nếu khác.
+- [x] Mục 3.7: bỏ chỗ trống khảo sát, ghi rõ chưa có số liệu khảo sát.
 - [ ] Gọi VietFiber để xác nhận các giả định cần kiểm chứng:
   - phí gia công 45.000 đ/kg
   - giá xơ thô tự tách 170.000 đ/kg
@@ -162,7 +163,7 @@ Kịch bản trình diễn: `platform/demo/KICH_BAN_DEMO.md`. Ảnh cho slide: `
 
 **Lệch số liệu cần quyết (chưa tự sửa, theo quy tắc "báo trước khi sửa"):**
 - [x] Ngưỡng giá thống nhất **304.400** (model) ở slide `do-nhay`, `CONTEXT.md`, prompt nền tảng (đã sửa 10/12 theo quyết định của người dùng).
-- [ ] CO₂ theo lô trong nền tảng ≈ **1.850 kg/t**, vì có tính điện ở trạm. Hồ sơ VietFiber ghi **246 kg/t**. Thuyết minh vẫn dùng số của VietFiber, kèm ghi chú "sẽ thẩm định". Cần chọn cách trình bày thống nhất trước khi demo. (10/12: slide và phim tạm không nêu số nào; nền tảng demo vẫn hiện 1.847.)
+- [x] (Đã thêm ghi chú dưới Hình 11 của thuyết minh giải thích hai số.) CO₂ theo lô trong nền tảng ≈ **1.850 kg/t**, vì có tính điện ở trạm. Hồ sơ VietFiber ghi **246 kg/t**. Thuyết minh vẫn dùng số của VietFiber, kèm ghi chú "sẽ thẩm định". Cần chọn cách trình bày thống nhất trước khi demo. (10/12: slide và phim tạm không nêu số nào; nền tảng demo vẫn hiện 1.847.)
 - [ ] Slide vẫn dùng "cúi ghép", khớp thuyết minh. Có thể thêm một dòng giải thích trên slide `san-pham`.
 - [ ] Bản Claude Doc của thuyết minh chưa cập nhật theo bản mới. Nguồn đúng là `docs/thuyet-minh.md`.
 

@@ -14,10 +14,10 @@ Phiên bản nộp vòng sơ khảo · 10/12/2026
 
 | Mục | Nội dung |
 | --- | --- |
-| 1. Tên đội thi | \[Tên đội\] |
+| 1. Tên đội thi | IT Hust |
 | 2. Trường/đơn vị | Đại học Bách khoa Hà Nội |
-| 3. Thành viên đội thi | \[Họ tên – ngành, khóa – vai trò\] (3–5 thành viên; chi tiết tại Phụ lục A) |
-| 4. Đại diện đội thi, thông tin liên hệ | \[Họ tên – điện thoại – email\] |
+| 3. Thành viên đội thi | 5 thành viên: Kiều Thế Hiệp, Đinh Tiến Mạnh, Lê Trường Giang, Đỗ Đình Vũ (Trường Công nghệ Thông tin và Truyền thông, K68); Bùi Xuân Khánh (Trường Hóa và Khoa học sự sống, K71). Vai trò tại Phụ lục A |
+| 4. Đại diện đội thi, thông tin liên hệ | Kiều Thế Hiệp – trưởng nhóm; liên hệ qua email gửi hồ sơ |
 | 5. Sáng chế được giao | Số 1 – Công nghệ sản xuất xơ dứa bông hóa: "Hệ thống thiết bị sản xuất lá dứa thành xơ bông hóa", đơn sáng chế số 1-2026-06654, số công bố 129333 A, công bố ngày 15/09/2026 (Công báo SHCN số 467 tập A) – đang thẩm định nội dung. Tác giả, chủ đơn: ThS. Trần Thị Mỹ Hải; đơn vị nắm công nghệ: CTCP Nghiên cứu, Đầu tư và Phát triển Xơ sợi Tự nhiên Việt Nam (VietFiber) |
 | 6. Tên dự án/phương án khởi nghiệp | DứaTex Hub – chuỗi xơ dứa bông hóa khép kín từ trạm tách xơ tại vùng trồng |
 | 7. Tên doanh nghiệp, logo (dự kiến) | Công ty cổ phần DứaTex Hub (thành lập Q1/2027). Thông điệp: "Xơ có hồ sơ". Logo ở trang bìa |
@@ -379,7 +379,7 @@ Hồ sơ tác giả liệt kê nhiều quy định thị trường xuất khẩu
 
 *Nguồn: phương án huy động vốn của đội; ngưỡng giá và giá thành từ mô hình tài chính.*
 
-Trước vòng bán kết (18/12/2026), đội khảo sát nhanh một số nhà máy sợi và doanh nghiệp dệt kim về H1, H2. Kết quả nộp bổ sung làm minh chứng: \[số phản hồi, tỷ lệ quan tâm – điền sau\].
+Trước vòng bán kết (18/12/2026), đội khảo sát nhanh một số nhà máy sợi và doanh nghiệp dệt kim về H1, H2. Kết quả sẽ nộp bổ sung làm minh chứng. Hồ sơ này chưa đưa số liệu khảo sát nào vì khảo sát chưa thực hiện.
 
 ## 4. Chiến lược kinh doanh
 
@@ -546,6 +546,8 @@ Lớp N là **đề xuất, cần thống nhất với tác giả**: VietFiber t
 ![Hình 11. DứaTex OS: chuỗi truy xuất lô và bốn lớp tính năng](figures/i06_duatex_os.png)
 
 *Nguồn: đặc tả nền tảng của đội; bản demo chạy được nộp kèm. Lớp N là đề xuất, cần thống nhất với tác giả.*
+
+Trong bản demo, CO₂ của mỗi lô tính từ điện năng mô phỏng, gồm cả điện ở trạm tách xơ, nên cao hơn hệ số 246 kg/t của VietFiber [2] dùng trong thuyết minh. Hai số sẽ được đối chiếu khi có kWh đo thật (Phụ lục C).
 
 #### Cây chỉ số điều hành
 
@@ -833,13 +835,15 @@ Trạm bổ sung (1 tỷ năm 2028, 1 tỷ năm 2029) và vốn lưu động tă
 
 ## Phụ lục A. Đội ngũ
 
-| Vai trò trong dự án | Thành viên | Ngành / năng lực | Phụ trách |
+**Đội IT Hust gồm 5 sinh viên Đại học Bách khoa Hà Nội:** bốn sinh viên Trường Công nghệ Thông tin và Truyền thông (CNTT&TT) và một sinh viên Trường Hóa và Khoa học sự sống (Hóa & KHSS).
+
+| Vai trò trong dự án | Thành viên | Trường, khóa | Phụ trách |
 | --- | --- | --- | --- |
-| CEO – Trưởng nhóm | \[Họ tên\] | \[Ngành, khóa\] | Chiến lược, đối tác VietFiber, HTX, thuyết trình |
-| CFO | \[Họ tên\] | \[Ngành\] | Mô hình tài chính, vốn lưu động, gọi vốn |
-| CMO | \[Họ tên\] | \[Ngành\] | Khảo sát thị trường, bán hàng B2B, thương hiệu |
-| CTO – Công nghệ & dữ liệu | \[Họ tên\] | \[Ngành\] | Hiểu sáng chế, vận hành trạm, DứaTex OS |
-| COO – Vận hành (nếu đội 5 người) | \[Họ tên\] | \[Ngành\] | Quy trình sản xuất, QC, chuỗi cung ứng |
+| CEO – Trưởng nhóm | Kiều Thế Hiệp | CNTT&TT, K68 | Chiến lược, đối tác VietFiber, HTX, thuyết trình |
+| CFO | Lê Trường Giang | CNTT&TT, K68 | Mô hình tài chính, vốn lưu động, gọi vốn |
+| CMO | Đỗ Đình Vũ | CNTT&TT, K68 | Khảo sát thị trường, bán hàng B2B, thương hiệu |
+| CTO – Công nghệ & dữ liệu | Đinh Tiến Mạnh | CNTT&TT, K68 | DứaTex OS, dữ liệu lô, truy xuất |
+| COO – Công nghệ xơ & vận hành | Bùi Xuân Khánh | Hóa & KHSS, K71 | Hiểu sáng chế, vận hành trạm, quy trình sản xuất, QC |
 
 **Nguồn lực bổ sung:** cố vấn kỹ thuật VietFiber theo hợp đồng chuyển giao; giảng viên ĐH Bách khoa Hà Nội; tuyển giám đốc sản xuất có kinh nghiệm ngành sợi trước khi vận hành nhà máy.
 
@@ -852,6 +856,7 @@ Trạm bổ sung (1 tỷ năm 2028, 1 tỷ năm 2029) và vốn lưu động tă
 | 1. Bản thuyết minh (bắt buộc) | Bản thuyết minh này | DuaTex Hub - Thuyet minh - IP Open Connect 2026.pdf (.docx) | Viết theo thứ tự Mục III.1 và III.2 của thể lệ; chuyển sang mẫu BTC nếu nhận được mẫu |
 | 2. Slide thuyết trình (bắt buộc) | 16 slide | DuaTex Hub - Slide.pdf | Trình bày vòng bán kết (10 phút); 5 slide cho chung kết (5 phút) |
 | 3a. Video giới thiệu phương án (khuyến khích) | Video ~2 phút, phụ đề tiếng Việt, chưa có lời thoại | DuaTex Hub - Video gioi thieu.mp4 | Vấn đề, sáng chế và tình trạng pháp lý, mô hình, tài chính, demo DứaTex OS; phụ đề tiếng Việt |
+| 3a. Video sản phẩm (khuyến khích) | Phim DứaTex OS 96 giây, có nhạc | DuaTex OS - Phim san pham v2.mp4 | Tư liệu thực địa VietFiber, mô hình 3D minh họa (không phải bản vẽ thiết bị), màn hình nền tảng trên dữ liệu mô phỏng |
 | 3b. Hình ảnh minh họa (khuyến khích) | 19 hình trong thuyết minh; ảnh màn hình DứaTex OS | Kèm trong thuyết minh; thư mục ảnh demo | Ảnh demo là dữ liệu mô phỏng, ghi rõ trên từng màn hình |
 | 3c. Bảng tính tài chính (khuyến khích) | Bảng tính có công thức | DuaTex Hub - Bang tinh tai chinh.xlsx | Giả định, kết quả kinh doanh, dòng tiền, NPV/IRR, độ nhạy, đối chứng "chỉ mua xơ thô" |
 | 3d. Tài liệu khảo sát thị trường (khuyến khích) | Kết quả khảo sát mục 3.7 | Bổ sung khi có số liệu | Chưa nộp: đội không đưa số liệu khảo sát chưa có thật |
@@ -972,4 +977,4 @@ Trạm bổ sung (1 tỷ năm 2028, 1 tỷ năm 2029) và vốn lưu động tă
 
 Hà Nội, ngày 10 tháng 12 năm 2026
 
-Đại diện đội thi: \[Họ tên, chữ ký\]
+Đại diện đội thi IT Hust (ký, ghi rõ họ tên): **Kiều Thế Hiệp** – trưởng nhóm
