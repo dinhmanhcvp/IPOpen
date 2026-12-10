@@ -43,6 +43,12 @@ Thuyết minh đã hoàn thiện (38 trang, 19 hình, có phụ lục thuật ng
 - Gồm 9 slide + 4 đoạn quay màn hình DứaTex OS (hành trình, trạm, hồ sơ lô, điều hành). Kịch bản phụ đề nằm trong mảng `SCENES` của script – sửa ở đó, số liệu phải khớp mô hình.
 - Nên thu giọng đọc theo phụ đề rồi ghép đè (ffmpeg `-i video.mp4 -i voice.m4a -map 0:v -map 1:a -c:v copy -shortest`).
 
+### Phim sản phẩm DứaTex OS (kiểu SaaS, 96 giây) – `video/film/`
+- Thành phẩm: `video/DuaTex OS - Phim san pham.mp4` (1920×1080, 30 fps, nhạc tổng hợp, không lời thoại). Cách dựng lại: `video/film/README.md`.
+- Tư liệu thực địa (ruộng, cấp lá, máy tách xơ, xơ bông hóa, nhà máy Tân An, clip đốt lá) **trích từ VietFiber.pptx trong thư mục Drive của BTC**. Cố ý không dùng ảnh lãnh đạo/P4G và giấy chứng nhận.
+- Tìm thêm footage trên web: không có video VietFiber dùng được; hai bài liên quan (e.vnexpress.net 4991336, vietnamnet.vn 2444089) chưa đọc được vì host chưa được mở. Footage stock (Pexels/Pixabay…) cần mở host và kiểm tra giấy phép.
+- Nên hỏi VietFiber xin video gốc độ phân giải cao (ảnh trong pptx chỉ ~800–1.000 px) và xin phép dùng chính thức trong phim.
+
 ### Thuyết minh – mục 1 viết lại theo hướng tài sản trí tuệ (10/12)
 - Mục 1 giờ nói về **quyền**: ngày ưu tiên 05/08/2026, quyền tạm thời (Điều 131), hạn PCT 05/08/2027, thẩm định nội dung 12 tháng theo Luật 131/2025/QH15 (đơn nộp sau 01/04/2026), hai kịch bản văn bằng: sáng chế (đến 2046) hoặc chuyển sang giải pháp hữu ích (đến 2036) – cả hai phủ kế hoạch 5 năm. Slide `sang-che` và `rui-ro` sửa theo.
 - **Cần tác giả xác nhận:** (1) bản mô tả + yêu cầu bảo hộ đầy đủ; (2) nội dung đã công khai ở P4G (04/2025) và giải thưởng 2024 – hơn 12 tháng trước ngày nộp đơn, có thể ảnh hưởng tính mới; (3) có xin thẩm định nhanh / nộp PCT không.
