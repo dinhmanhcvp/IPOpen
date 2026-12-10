@@ -9,13 +9,13 @@ Nộp qua email **vieniptd@gmail.com**.
 [IPOpen Connect 2026] – IT Hust – Đại học Bách khoa Hà Nội – Công nghệ sản xuất xơ dứa bông hóa
 ```
 
-## 2. Đính kèm trực tiếp (tổng ~12 MB, dưới giới hạn 25 MB của Gmail)
+## 2. Đính kèm trực tiếp (tổng ~14 MB, dưới giới hạn 25 MB của Gmail)
 
 | # | Hạng mục theo thể lệ | Tệp trong repo | Dung lượng |
 | --- | --- | --- | --- |
 | 1 | Bản thuyết minh (bắt buộc) | `docs/DuaTex Hub - Thuyet minh - IP Open Connect 2026.pdf` | 3,1 MB |
 | 1b | Bản thuyết minh, bản Word | `docs/DuaTex Hub - Thuyet minh - IP Open Connect 2026.docx` | 3,1 MB |
-| 2 | Slide thuyết trình (bắt buộc) | `deck/DuaTex Hub - Slide.pdf` | 5,8 MB |
+| 2 | Slide thuyết trình (bắt buộc) | `deck/DuaTex Hub - Slide.pdf` | 7,4 MB |
 | 3c | Bảng tính tài chính (khuyến khích) | `data/DuaTex Hub - Bang tinh tai chinh.xlsx` | 16 KB |
 
 ## 3. Gửi bằng đường dẫn Google Drive (video quá lớn để đính kèm cùng)
