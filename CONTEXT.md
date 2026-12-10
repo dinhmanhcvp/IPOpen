@@ -26,6 +26,9 @@
 | Slide thuyết trình (16 slide, có speaker notes) | Claude Slides: https://claude.ai/artifact/RwW9jsbj5muYMjtwmDbWjr · mã nguồn: `deck/` | Hoàn chỉnh; còn placeholder tên đội |
 | Bảng tính tài chính có công thức (125 công thức, 0 lỗi) | `data/DuaTex Hub - Bang tinh tai chinh.xlsx` | Khớp 100% với thuyết minh và slide |
 | Mô hình tài chính Python | `model/financial_model.py` (hàm `run()`), `model/build_xlsx.py` | Dùng để tái tạo xlsx và chạy độ nhạy |
+| Video giới thiệu (~2 phút, slide + quay màn hình, phụ đề) | `video/DuaTex Hub - Video gioi thieu.mp4` (`video/make_video.mjs`) | Xong; chưa có lời thoại |
+| Phim sản phẩm DứaTex OS (96 s, kiểu SaaS, có nhạc) | `video/DuaTex OS - Phim san pham.mp4` (`video/film/`) | Đang thay cảnh hạt bằng 3D Blender/Cycles – xem HANDOFF |
+| Nền tảng số DứaTex OS (demo chạy được) | `platform/` (README, KICH_BAN) | 11 màn hình, 129 unit + 116 e2e test |
 | Tài liệu chiến lược (phân tích thể lệ, so sánh 4 sáng chế, góc nhìn BGK) | Claude Doc: https://claude.ai/artifact/8eQtdBPBsRJgTQAFJ1N9fN | **Lưu ý:** số tài chính trong tài liệu này là bản cũ (7 năm, IRR ~57%) – KHÔNG dùng khi nộp |
 
 **Quy tắc nhất quán:** mọi con số trong thuyết minh, slide và xlsx phải khớp với `model/financial_model.py`. Nếu đổi giả định → chạy lại model → cập nhật cả 3.
@@ -56,6 +59,8 @@
 ## 3. Dữ liệu sáng chế & VietFiber (từ thư mục Drive BTC cung cấp)
 
 **Drive:** thư mục gốc `1RXfxm69O-g5Rm-aVRsLseoj8bKZs6w5s`; thư mục "XƠ TỪ LÁ DỨA" `1uYR9eypGi0MkENm7OVq0TcSyl4i2WyuU` gồm: Công báo `CB467A1 - Xơ dứa.pdf`, `VietFiber chuyển giao công nghệ.docx`, `VietFiber - tính điểm hòa vốn và thời gian thu hồi vốn.xlsx`, `Slide - Xơ dứa - Ke_hoach_khoi_nghiep.pdf`, `VietFiber.pptx`.
+
+**Tư liệu hình ảnh trong `VietFiber.pptx`:** ~40 ảnh (ruộng dứa từ trên cao, kênh ruộng, cấp lá, máy tách xơ, xơ bông hóa, nhà máy thực nghiệm Tân An, P4G/Thủ tướng, giấy chứng nhận giải thưởng) + 1 clip 7 s phun thuốc/đốt lá (1280×720). Ảnh nhỏ (~400–1.000 px). Đã trích vào `video/film/assets/`; không dùng ảnh lãnh đạo/chứng nhận trong phim.
 
 **Pháp lý:** Đơn sáng chế **1-2026-06654**, nộp 05/08/2026, công bố 15/09/2026 (Công báo SHCN 467A), đã yêu cầu thẩm định nội dung – **chưa cấp bằng**. Tên: "Hệ thống thiết bị sản xuất lá dứa thành xơ bông hóa". Chủ đơn: Trần Thị Mỹ Hải.
 - **Phần 1:** module tách lá tươi thành chùm xơ libe khô (băng tải + trục dao).

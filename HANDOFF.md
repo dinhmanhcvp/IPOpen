@@ -1,4 +1,4 @@
-# HANDOFF – DứaTex Hub (cập nhật 09/12/2026)
+# HANDOFF – DứaTex Hub (cập nhật 10/12/2026)
 
 Đọc theo thứ tự: `CLAUDE.md` (quy tắc) → `CONTEXT.md` (nguồn sự thật) → file này (trạng thái mới nhất).
 Nhánh làm việc: `claude/vietfiber-shipment-demo-3vumqn` (chưa gộp vào main, chưa mở PR).
@@ -44,10 +44,18 @@ Thuyết minh đã hoàn thiện (38 trang, 19 hình, có phụ lục thuật ng
 - Nên thu giọng đọc theo phụ đề rồi ghép đè (ffmpeg `-i video.mp4 -i voice.m4a -map 0:v -map 1:a -c:v copy -shortest`).
 
 ### Phim sản phẩm DứaTex OS (kiểu SaaS, 96 giây) – `video/film/`
-- Thành phẩm: `video/DuaTex OS - Phim san pham.mp4` (1920×1080, 30 fps, nhạc tổng hợp, không lời thoại). Cách dựng lại: `video/film/README.md`.
-- Tư liệu thực địa (ruộng, cấp lá, máy tách xơ, xơ bông hóa, nhà máy Tân An, clip đốt lá) **trích từ VietFiber.pptx trong thư mục Drive của BTC**. Cố ý không dùng ảnh lãnh đạo/P4G và giấy chứng nhận.
+- Thành phẩm: `video/DuaTex OS - Phim san pham.mp4` (1920×1080, 30 fps, nhạc tổng hợp, không lời thoại, 29 MB). Cách dựng lại: `video/film/README.md`.
+- Kịch bản 12 cảnh: đốt lá → ruộng 52.000 ha → sáng chế + tình trạng đơn → **3D Blender** → trạm HTX (điện thoại) → hồ sơ lô (điện thoại) → lô bất thường / trợ lý AI / chào giá AI (laptop, con trỏ, phóng to) → tường 9 màn hình → KPI (84.860 đ/kg, NPV 33,4 tỷ, IRR 54%, hoàn vốn 2,9 năm) → kết.
+- Tư liệu thực địa (ruộng, cấp lá, máy tách xơ, xơ bông hóa, nhà máy Tân An, clip phun thuốc/đốt lá 7 s) **trích từ VietFiber.pptx trong thư mục Drive của BTC** (`video/film/assets/`). Cố ý không dùng ảnh lãnh đạo/P4G và giấy chứng nhận.
 - Tìm thêm footage trên web: không có video VietFiber dùng được; hai bài liên quan (e.vnexpress.net 4991336, vietnamnet.vn 2444089) chưa đọc được vì host chưa được mở. Footage stock (Pexels/Pixabay…) cần mở host và kiểm tra giấy phép.
 - Nên hỏi VietFiber xin video gốc độ phân giải cao (ảnh trong pptx chỉ ~800–1.000 px) và xin phép dùng chính thức trong phim.
+
+**3D – đang làm dở (10/12):** người dùng nhận xét cảnh hạt "nhìn như hạt, chưa phải khối hoàn chỉnh". Đã kiểm tra: mô hình cũ `platform/public/models/journey.glb` render dạng khối rất thô (lá phẳng, máy là khối hộp, búp sợi thưa). Đã thay bằng 3 cảnh dựng lại bằng Blender + Cycles:
+- `video/film/blender/hero.py -- <field|decort|can> <thư_mục> [--still N]`: ruộng dứa (lá chữ V, quả có mắt, đất đỏ, hàng tới chân trời), máy tách xơ (thân xanh như máy VietFiber, băng tải chở lá, trục ép, động cơ, xơ chảy ra), thùng cúi (cúi xếp vòng, **thẻ hồ sơ lô có QR thật** `assets/tag-lo.png` do `blender/make_tag.py` tạo, búp sợi). 108 khung/cảnh, 1280×720, 24 mẫu + khử nhiễu, ~12–22 s/khung trên CPU (tổng ~80 phút).
+- Cần bpy: `python3 -m venv .venv-bl && .venv-bl/bin/pip install bpy` (Blender 5.3). EEVEE không chạy được (không có GPU/EGL) → dùng Cycles.
+- `film.js`/`index.html` đã chuyển S4 sang chuỗi ảnh `dist/hero/<cảnh>_0001.jpg…` (ruộng 22,9 s, máy 26,5 s, thùng 30,0 s; logo DứaTex OS hiện trên cảnh thùng). Sân khấu hạt và `src/entry.ts` đã bỏ khỏi phim.
+- **Việc tiếp theo:** render xong 3 cảnh vào `video/film/dist/hero/` → `node video/film/render.mjs --at 24,28,32` xem thử → `node video/film/render.mjs` → ghép nhạc (lệnh trong README) → kiểm tra khung → commit mp4 mới. Bản mp4 đang commit **vẫn là bản có cảnh hạt**.
+- Trang Hành trình trên web vẫn dùng hạt WebGL từ `journey.glb`; nếu muốn đổi sang khối thì xuất GLB từ các mô hình mới (đề xuất, chưa làm).
 
 ### Thuyết minh – mục 1 viết lại theo hướng tài sản trí tuệ (10/12)
 - Mục 1 giờ nói về **quyền**: ngày ưu tiên 05/08/2026, quyền tạm thời (Điều 131), hạn PCT 05/08/2027, thẩm định nội dung 12 tháng theo Luật 131/2025/QH15 (đơn nộp sau 01/04/2026), hai kịch bản văn bằng: sáng chế (đến 2046) hoặc chuyển sang giải pháp hữu ích (đến 2036) – cả hai phủ kế hoạch 5 năm. Slide `sang-che` và `rui-ro` sửa theo.
