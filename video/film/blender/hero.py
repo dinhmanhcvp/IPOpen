@@ -439,7 +439,7 @@ elif SHOT == "decort":
     light("AREA", (2.6, 1.8, 2.6), (math.radians(-55), 0, math.radians(140)), 650, (0.75, 0.88, 1.0), size=2.0)
     light("AREA", (0.5, -3.5, 0.8), (math.radians(85), 0, 0), 120, (1, 1, 1), size=3)
 
-    BLUE = simple("paint_blue", (0.006, 0.028, 0.11), 0.48, coat=0.15)
+    BLUE = simple("paint_blue", (0.010, 0.030, 0.075), 0.55, coat=0.25)  # xanh công nghiệp như máy VietFiber, sơn mờ
     STEEL = simple("steel", (0.62, 0.64, 0.66), 0.28, metal=1.0)
     DARK = simple("dark_steel", (0.08, 0.09, 0.10), 0.45, metal=0.7)
     RUBBER = simple("rubber", (0.025, 0.025, 0.025), 0.7)
