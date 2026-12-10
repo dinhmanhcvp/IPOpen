@@ -50,11 +50,11 @@ Thuyết minh đã hoàn thiện (38 trang, 19 hình, có phụ lục thuật ng
 - Tìm thêm footage trên web: không có video VietFiber dùng được; hai bài liên quan (e.vnexpress.net 4991336, vietnamnet.vn 2444089) chưa đọc được vì host chưa được mở. Footage stock (Pexels/Pixabay…) cần mở host và kiểm tra giấy phép.
 - Nên hỏi VietFiber xin video gốc độ phân giải cao (ảnh trong pptx chỉ ~800–1.000 px) và xin phép dùng chính thức trong phim.
 
-**3D – đang làm dở (10/12):** người dùng nhận xét cảnh hạt "nhìn như hạt, chưa phải khối hoàn chỉnh". Đã kiểm tra: mô hình cũ `platform/public/models/journey.glb` render dạng khối rất thô (lá phẳng, máy là khối hộp, búp sợi thưa). Đã thay bằng 3 cảnh dựng lại bằng Blender + Cycles:
+**3D – đã thay bằng khối đặc (10/12):** người dùng nhận xét cảnh hạt "nhìn như hạt, chưa phải khối hoàn chỉnh". Đã kiểm tra: mô hình cũ `platform/public/models/journey.glb` render dạng khối rất thô (lá phẳng, máy là khối hộp, búp sợi thưa). Đã thay bằng 3 cảnh dựng lại bằng Blender + Cycles:
 - `video/film/blender/hero.py -- <field|decort|can> <thư_mục> [--still N]`: ruộng dứa (lá chữ V, quả có mắt, đất đỏ, hàng tới chân trời), máy tách xơ (thân xanh như máy VietFiber, băng tải chở lá, trục ép, động cơ, xơ chảy ra), thùng cúi (cúi xếp vòng, **thẻ hồ sơ lô có QR thật** `assets/tag-lo.png` do `blender/make_tag.py` tạo, búp sợi). 108 khung/cảnh, 1280×720, 24 mẫu + khử nhiễu, ~12–22 s/khung trên CPU (tổng ~80 phút).
 - Cần bpy: `python3 -m venv .venv-bl && .venv-bl/bin/pip install bpy` (Blender 5.3). EEVEE không chạy được (không có GPU/EGL) → dùng Cycles.
 - `film.js`/`index.html` đã chuyển S4 sang chuỗi ảnh `dist/hero/<cảnh>_0001.jpg…` (ruộng 22,9 s, máy 26,5 s, thùng 30,0 s; logo DứaTex OS hiện trên cảnh thùng). Sân khấu hạt và `src/entry.ts` đã bỏ khỏi phim.
-- **Việc tiếp theo:** render xong 3 cảnh vào `video/film/dist/hero/` → `node video/film/render.mjs --at 24,28,32` xem thử → `node video/film/render.mjs` → ghép nhạc (lệnh trong README) → kiểm tra khung → commit mp4 mới. Bản mp4 đang commit **vẫn là bản có cảnh hạt**.
+- Đã render 3 cảnh (ruộng ~59 phút, máy ~24 phút, thùng ~21 phút), dựng lại phim và ghép nhạc: `video/DuaTex OS - Phim san pham.mp4` (96 s, 28 MB) **là bản mới, không còn cảnh hạt**. Lệnh dựng lại trong `video/film/README.md`.
 - Trang Hành trình trên web vẫn dùng hạt WebGL từ `journey.glb`; nếu muốn đổi sang khối thì xuất GLB từ các mô hình mới (đề xuất, chưa làm).
 
 ### Thuyết minh – mục 1 viết lại theo hướng tài sản trí tuệ (10/12)
