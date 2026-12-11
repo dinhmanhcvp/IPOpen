@@ -15,7 +15,7 @@ Nộp qua email **vieniptd@gmail.com**.
 | --- | --- | --- | --- |
 | 1 | Bản thuyết minh (bắt buộc) | `docs/DuaTex Hub - Thuyet minh - IP Open Connect 2026.pdf` | 3,2 MB |
 | 1b | Bản thuyết minh, bản Word | `docs/DuaTex Hub - Thuyet minh - IP Open Connect 2026.docx` | 2,2 MB |
-| 2 | Slide thuyết trình (bắt buộc) | `deck/DuaTex Hub - Slide.pdf` | 7,4 MB |
+| 2 | Slide thuyết trình (bắt buộc) | `deck/DuaTex Hub - Slide.pdf` | 7,3 MB |
 | 3c | Bảng tính tài chính (khuyến khích) | `data/DuaTex Hub - Bang tinh tai chinh.xlsx` | 16 KB |
 
 ## 3. Gửi bằng đường dẫn Google Drive (video quá lớn để đính kèm cùng)
