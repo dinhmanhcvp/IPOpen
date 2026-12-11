@@ -37,7 +37,7 @@
 
 ## 2. Thể lệ – những điểm quyết định cách viết
 
-**Hồ sơ sơ khảo:** (1) Bản thuyết minh theo mẫu BTC (**chưa nhận được mẫu** – thuyết minh đang viết theo đúng thứ tự Mục III.1 + III.2 của thể lệ); (2) Slide; (3) Khuyến khích: video, bảng tính tài chính, khảo sát thị trường. Tiếng Việt. Email tiêu đề: `[IPOpen Connect 2026] – [Tên đội] – [Tên trường] – [Tên sáng chế/công nghệ]`.
+**Hồ sơ sơ khảo:** (1) Bản thuyết minh theo mẫu BTC (`Mau_ban_thuyet_minh_IP_OPEN_CONNECT.docx` trong thư mục Drive gốc: I. Thông tin chung · II. Vòng 1, 7 mục · III. Vòng 2, 5 mục · IV. Phụ lục; Times New Roman 12 – thuyết minh đã khớp mẫu từ 11/12/2026); (2) Slide; (3) Khuyến khích: video, bảng tính tài chính, khảo sát thị trường. Tiếng Việt. Email tiêu đề: `[IPOpen Connect 2026] – [Tên đội] – [Tên trường] – [Tên sáng chế/công nghệ]`.
 
 **Mục III.1 Kế hoạch khởi nghiệp:** tính mới/sáng tạo của sáng chế · sản phẩm & mô hình KD · giải pháp thị trường · chiến lược KD · quy mô & vận hành · hiệu quả tài chính (vốn, chi phí, doanh thu, lợi nhuận, hòa vốn, hoàn vốn) · lộ trình & rủi ro.
 **Mục III.2 Kêu gọi đầu tư:** nhu cầu vốn · sử dụng vốn · hiệu quả đầu tư · tính khả thi · thuyết phục nhà đầu tư.

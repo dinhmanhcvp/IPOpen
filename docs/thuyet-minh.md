@@ -1,7 +1,7 @@
 <!-- cover -->
-# BẢN THUYẾT MINH PHƯƠNG ÁN KHỞI NGHIỆP
+IP OPEN CONNECT – “KHỞI NGHIỆP VỚI SÁNG CHẾ”
 
-IP OPEN CONNECT 2026 – "Khởi nghiệp với sáng chế"
+# BẢN THUYẾT MINH PHƯƠNG ÁN KHỞI NGHIỆP
 
 **DỨATEX HUB – Chuỗi xơ dứa bông hóa khép kín, từ trạm tách xơ tại vùng trồng đến cúi ghép có hồ sơ lô**
 
@@ -12,7 +12,7 @@ Phiên bản nộp vòng sơ khảo · 10/12/2026
 
 # I. THÔNG TIN CHUNG
 
-| Mục | Nội dung |
+| | |
 | --- | --- |
 | 1. Tên đội thi | \[Tên đội\] |
 | 2. Trường/đơn vị | Đại học Bách khoa Hà Nội |
@@ -20,9 +20,9 @@ Phiên bản nộp vòng sơ khảo · 10/12/2026
 | 4. Đại diện đội thi, thông tin liên hệ | \[Họ tên – điện thoại – email\] |
 | 5. Sáng chế được giao | Số 1 – Công nghệ sản xuất xơ dứa bông hóa: "Hệ thống thiết bị sản xuất lá dứa thành xơ bông hóa", đơn sáng chế số 1-2026-06654, số công bố 129333 A, công bố ngày 15/09/2026 (Công báo SHCN số 467 tập A) – đang thẩm định nội dung. Tác giả, chủ đơn: ThS. Trần Thị Mỹ Hải; đơn vị nắm công nghệ: CTCP Nghiên cứu, Đầu tư và Phát triển Xơ sợi Tự nhiên Việt Nam (VietFiber) |
 | 6. Tên dự án/phương án khởi nghiệp | DứaTex Hub – chuỗi xơ dứa bông hóa khép kín từ trạm tách xơ tại vùng trồng |
-| 7. Tên doanh nghiệp, logo (dự kiến) | Công ty cổ phần DứaTex Hub (thành lập Q1/2027). Thông điệp: "Xơ có hồ sơ". Logo ở trang bìa |
+| 7. Tên doanh nghiệp, logo doanh nghiệp khởi nghiệp (dự kiến) | Công ty cổ phần DứaTex Hub (dự kiến thành lập Q1/2027). Thông điệp: "Xơ có hồ sơ". ![Logo DứaTex Hub](figures/logo.png) |
 
-Bản thuyết minh tập trung vào phương án khai thác, kinh doanh và đầu tư do đội xây dựng độc lập trên cơ sở thông tin sáng chế Ban Tổ chức cung cấp [1–6]. Mọi số tài chính lấy từ một mô hình duy nhất (bảng tính nộp kèm). Số chưa kiểm chứng được ghi "giả định – cần kiểm chứng". Thuật ngữ ngành sợi và chữ viết tắt được giải thích ở Hình 2 và Phụ lục E.
+*Lưu ý: Bản thuyết minh tập trung vào phương án khai thác, kinh doanh và đầu tư do đội thi xây dựng độc lập trên cơ sở thông tin sáng chế Ban Tổ chức cung cấp [1–6]. Mọi số tài chính lấy từ một mô hình duy nhất (bảng tính nộp kèm). Số chưa kiểm chứng được ghi "giả định – cần kiểm chứng". Thuật ngữ ngành sợi và chữ viết tắt được giải thích ở Hình 2 và Phụ lục E.*
 
 ## Tóm tắt điều hành
 
@@ -56,7 +56,7 @@ Bản thuyết minh tập trung vào phương án khai thác, kinh doanh và đ�
 
 # II. NỘI DUNG THUYẾT MINH VÒNG 1 – KẾ HOẠCH KHỞI NGHIỆP
 
-## 1. Sáng chế là tài sản trí tuệ: tình trạng pháp lý, quyền và cách dự án khai thác
+## 1. Tình trạng pháp lý, tính mới và tính sáng tạo của sáng chế
 
 **Kết luận:** đối tượng dự án khai thác là **đơn sáng chế 1-2026-06654 đã công bố, đang thẩm định nội dung** – chưa cấp bằng. Đơn đã tạo ra ba quyền dùng được ngay: ngày ưu tiên 05/08/2026, quyền tạm thời từ ngày công bố, và quyền xin bảo hộ ở nước ngoài đến 05/08/2027. Nếu được cấp, bằng độc quyền sáng chế có hiệu lực đến 05/08/2046. Nếu trình độ sáng tạo bị phản bác, đơn có thể chuyển sang giải pháp hữu ích, hiệu lực đến 05/08/2036. Kế hoạch tài chính 5 năm (2027–2031) nằm trọn trong thời hạn ngắn hơn này.
 
@@ -249,7 +249,7 @@ Giá thành xơ thô tự làm được giả định 170.000 đ/kg. Ước tín
 
 ### 2.4. Mô hình kinh doanh
 
-**Lợi nhuận đến từ một chỗ: tự làm xơ thô rẻ hơn mua ngoài, rồi bán cúi ghép có hồ sơ lô với giá của xơ dùng ngay.** Chín khối của mô hình kinh doanh được tóm trên một trang (Hình X).
+**Lợi nhuận đến từ một chỗ: tự làm xơ thô rẻ hơn mua ngoài, rồi bán cúi ghép có hồ sơ lô với giá của xơ dùng ngay.** Chín khối của mô hình kinh doanh được tóm trên một trang (Hình 5).
 
 ![Hình 5. Mô hình kinh doanh DứaTex Hub trên một trang (năm ổn định 2030)](figures/i02_mo_hinh_kinh_doanh.png)
 
@@ -379,7 +379,7 @@ Hồ sơ tác giả liệt kê nhiều quy định thị trường xuất khẩu
 
 *Nguồn: phương án huy động vốn của đội; ngưỡng giá và giá thành từ mô hình tài chính.*
 
-Trước vòng bán kết (18/12/2026), đội khảo sát nhanh một số nhà máy sợi và doanh nghiệp dệt kim về H1, H2. Kết quả nộp bổ sung làm minh chứng: \[số phản hồi, tỷ lệ quan tâm – điền sau\].
+Trước vòng bán kết (18/12/2026), đội khảo sát nhanh một số nhà máy sợi và doanh nghiệp dệt kim về H1, H2. Đến ngày nộp hồ sơ, đội chưa có số liệu khảo sát nên không nêu con số nào. Kết quả sẽ nộp bổ sung làm minh chứng (Phụ lục B, mục 3d).
 
 ## 4. Chiến lược kinh doanh
 
@@ -700,7 +700,7 @@ Nhà đầu tư nhận báo cáo hàng tháng từ cùng dữ liệu gốc. Các
 
 **Ngưỡng an toàn (NPV 5 năm = 0):** giá bán ≥304.400 đ/kg (–9,9%); giá thành xơ thô tự làm ≤217.500 đ/kg; sản lượng ≥48% kế hoạch. Kể cả khi hai yếu tố xấu xảy ra cùng lúc, dự án vẫn có lãi mỗi năm, hoàn vốn trong 4,6 năm và đạt IRR 30% trên vòng đời 10 năm. Hai biến nhạy nhất là giá bán và giá thành xơ thô; cả hai được đo trước khi giải ngân đợt 2.
 
-## 7. Lộ trình triển khai, rủi ro và giải pháp
+## 7. Lộ trình triển khai
 
 **Kết luận:** dự án vận hành sau 3 tháng, có doanh thu từ Q2/2027 và chạy nhà máy riêng từ Q1/2028. Mỗi bước lớn có mốc kiểm tra.
 
@@ -829,7 +829,7 @@ Trạm bổ sung (1 tỷ năm 2028, 1 tỷ năm 2029) và vốn lưu động tă
 
 <!-- pagebreak -->
 
-# IV. PHỤ LỤC, TÀI LIỆU MINH CHỨNG
+# IV. PHỤ LỤC, TÀI LIỆU MINH CHỨNG (NẾU CÓ)
 
 ## Phụ lục A. Đội ngũ
 
@@ -849,7 +849,7 @@ Trạm bổ sung (1 tỷ năm 2028, 1 tỷ năm 2029) và vốn lưu động tă
 
 | Hạng mục theo thể lệ | Tài liệu | Tệp | Nội dung |
 | --- | --- | --- | --- |
-| 1. Bản thuyết minh (bắt buộc) | Bản thuyết minh này | DuaTex Hub - Thuyet minh - IP Open Connect 2026.pdf (.docx) | Viết theo thứ tự Mục III.1 và III.2 của thể lệ; chuyển sang mẫu BTC nếu nhận được mẫu |
+| 1. Bản thuyết minh (bắt buộc) | Bản thuyết minh này | DuaTex Hub - Thuyet minh - IP Open Connect 2026.pdf (.docx) | Theo mẫu bản thuyết minh của Ban Tổ chức: I. Thông tin chung; II. Vòng 1 – Kế hoạch khởi nghiệp (7 mục); III. Vòng 2 – Kêu gọi đầu tư (5 mục); IV. Phụ lục |
 | 2. Slide thuyết trình (bắt buộc) | 16 slide | DuaTex Hub - Slide.pdf | Trình bày vòng bán kết (10 phút); 5 slide cho chung kết (5 phút) |
 | 3a. Video giới thiệu phương án (khuyến khích) | Video ~2 phút, phụ đề tiếng Việt, chưa có lời thoại | DuaTex Hub - Video gioi thieu.mp4 | Vấn đề, sáng chế và tình trạng pháp lý, mô hình, tài chính, demo DứaTex OS; phụ đề tiếng Việt |
 | 3b. Hình ảnh minh họa (khuyến khích) | 19 hình trong thuyết minh; ảnh màn hình DứaTex OS | Kèm trong thuyết minh; thư mục ảnh demo | Ảnh demo là dữ liệu mô phỏng, ghi rõ trên từng màn hình |
