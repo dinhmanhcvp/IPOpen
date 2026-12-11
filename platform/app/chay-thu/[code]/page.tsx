@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Shell, StatusChip } from "@/components/Shell";
-import { getDb } from "@/lib/db/client";
+import { openDb } from "@/lib/db/client";
 import { trialReport } from "@/lib/trials";
 import { vnd } from "@/lib/calc/format";
 
@@ -10,7 +10,7 @@ const day = (ts: string) => new Date(ts).toLocaleDateString("vi-VN", { timeZone:
 
 export default async function TrialReport({ params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
-  const r = trialReport(getDb(), decodeURIComponent(code));
+  const r = trialReport((await openDb()), decodeURIComponent(code));
   if (!r) notFound();
   const { trial: t, bale: b } = r;
   return (

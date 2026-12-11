@@ -1,13 +1,13 @@
 import { Shell, PageTitle } from "@/components/Shell";
 import { ResetButton } from "@/components/ResetButton";
 import { SceneGrid, KpiStrip } from "@/components/SceneGrid";
-import { getDb } from "@/lib/db/client";
+import { openDb } from "@/lib/db/client";
 import { hubData } from "@/lib/hub";
 
 export const dynamic = "force-dynamic";
 
-export default function DemoHub() {
-  const { scenes, kpis } = hubData(getDb());
+export default async function DemoHub() {
+  const { scenes, kpis } = hubData((await openDb()));
   return (
     <Shell active="/demo">
       <div className="flex flex-wrap items-end justify-between gap-6">

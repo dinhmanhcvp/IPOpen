@@ -1,12 +1,12 @@
 import { Shell, PageTitle } from "@/components/Shell";
 import { RecipeStudio } from "@/components/RecipeStudio";
-import { getDb } from "@/lib/db/client";
+import { openDb } from "@/lib/db/client";
 import { currentRecipes, pendingProposals, recipeHistory, reviewSuggestions, AUTHORS, REVIEWERS } from "@/lib/recipes";
 import { STAGE_LABEL } from "@/lib/calc/constants";
 
 export const dynamic = "force-dynamic";
-export default function RecipesPage() {
-  const db = getDb();
+export default async function RecipesPage() {
+  const db = await openDb();
   return (
     <Shell active="/cong-thuc">
       <PageTitle kicker="M2 · Công thức máy" title="Bí quyết vận hành thành dữ liệu có phiên bản"

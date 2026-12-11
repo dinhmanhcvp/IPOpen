@@ -512,7 +512,7 @@ export function Journey({ d, hub }: Props) {
             <div>
               <div className="kicker text-gold">Về trang này</div>
               <p className="mt-3 text-fibre/70">Mô hình 3D dựng bằng Blender (script art/build_journey_assets.py), hiển thị bằng WebGL. Hình máy là sơ đồ nguyên lý, không phải bản vẽ thiết bị. Số thứ tự nguồn theo danh mục tài liệu của thuyết minh.</p>
-              <div className="flex gap-4 mt-5"><Link href="/demo" className="j-link text-fibre">Bảng demo ↗</Link><Link href={`/lot/${d.heroCan}`} className="j-link text-fibre">Hồ sơ lô mẫu ↗</Link></div>
+              <div className="flex gap-4 mt-5"><Link href="/demo" className="j-link text-fibre">Bảng demo ↗</Link><Link href="/ho-so" className="j-link text-fibre">Hồ sơ dự thi ↗</Link><Link href={`/lot/${d.heroCan}`} className="j-link text-fibre">Hồ sơ lô mẫu ↗</Link></div>
             </div>
           </div>
           <div className="mono text-[11px] text-fibre/40 mt-16 flex flex-wrap justify-between gap-2"><span>DứaTex Hub · IP Open Connect 2026</span><span>Dữ liệu vận hành trong demo là mô phỏng</span></div>

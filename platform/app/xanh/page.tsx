@@ -1,15 +1,15 @@
 import Link from "next/link";
 import { Shell, PageTitle } from "@/components/Shell";
 import { FootprintSlider, BurnCheck } from "@/components/GreenLab";
-import { getDb } from "@/lib/db/client";
+import { openDb } from "@/lib/db/client";
 import { footprintSummary, leafCollected, COOP_AREAS } from "@/lib/green";
 import { ENV_DEFAULTS, LEAF_KG_PER_KG_RAW } from "@/lib/calc/constants";
 import { vnd } from "@/lib/calc/format";
 
 export const dynamic = "force-dynamic";
 
-export default function GreenPage() {
-  const db = getDb();
+export default async function GreenPage() {
+  const db = await openDb();
   const s = footprintSummary(db);
   const leaf = leafCollected(db);
   const leafT = leaf.reduce((a, c) => a + c.leafT, 0);

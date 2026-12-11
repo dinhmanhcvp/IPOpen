@@ -2,13 +2,13 @@ import Link from "next/link";
 import { Shell, PageTitle, StatusChip } from "@/components/Shell";
 import { LineChart } from "@/components/charts";
 import { AlertList } from "@/components/AlertList";
-import { getDb } from "@/lib/db/client";
+import { openDb } from "@/lib/db/client";
 import { alerts, machineSeries, machines, meta } from "@/lib/db/queries";
 import { vnd } from "@/lib/calc/format";
 
 export const dynamic = "force-dynamic";
-export default function Machines() {
-  const db = getDb();
+export default async function Machines() {
+  const db = await openDb();
   const ms = machines(db).map((m) => machineSeries(db, m.code, 6)!);
   const al = alerts(db, 100).filter((a) => a.kind === "machine");
   const start = new Date(meta(db).start).getTime();

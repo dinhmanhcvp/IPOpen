@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Shell, PageTitle } from "@/components/Shell";
 import { SalesStudio, type ProspectLite } from "@/components/SalesStudio";
 import { AiBadge } from "@/components/AiBadge";
-import { getDb } from "@/lib/db/client";
+import { openDb } from "@/lib/db/client";
 import { aiMode } from "@/lib/ai/config";
 import { funnel, pipeline, priorities, stockCans } from "@/lib/ai/sales";
 import { offerHistory } from "@/lib/ai/offer";
@@ -24,8 +24,8 @@ function Bar({ label, value, goal, unit = "", testId }: { label: string; value: 
   );
 }
 
-export default function SalesPage() {
-  const db = getDb();
+export default async function SalesPage() {
+  const db = await openDb();
   const f = funnel(db);
   const all = pipeline(db);
   const prio = priorities(db, 8);

@@ -46,6 +46,7 @@ export function Shell({ active, children, wide = true }: { active?: string; chil
           </Link>
           <nav className="flex gap-0.5 text-[13.5px] overflow-x-auto">
             <Link href="/demo" className={`px-2.5 py-1.5 rounded-full whitespace-nowrap transition ${active === "/demo" ? "bg-fibre text-night" : "text-fibre/75 hover:text-fibre hover:bg-white/5"}`}>Bảng demo</Link>
+            <Link href="/ho-so" className={`px-2.5 py-1.5 rounded-full whitespace-nowrap transition ${active === "/ho-so" ? "bg-fibre text-night" : "text-fibre/75 hover:text-fibre hover:bg-white/5"}`}>Hồ sơ</Link>
             {NAV.map((n, i) => (
               <Link key={n.href} href={n.href}
                 className={`px-2.5 py-1.5 rounded-full whitespace-nowrap transition ${active === n.href ? "bg-fibre text-night" : "text-fibre/75 hover:text-fibre hover:bg-white/5"}`}>

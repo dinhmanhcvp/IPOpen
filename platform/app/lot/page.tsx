@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { Shell, PageTitle } from "@/components/Shell";
-import { getDb } from "@/lib/db/client";
+import { openDb } from "@/lib/db/client";
 import { meta } from "@/lib/db/queries";
 import { baseUrl, qrSvg } from "@/lib/qr";
 
 export const dynamic = "force-dynamic";
 export default async function LotIndex() {
-  const m = meta(getDb());
+  const m = meta((await openDb()));
   const url = `${await baseUrl()}/lot/${m.hero_can}`;
   const svg = await qrSvg(url, 320);
   return (

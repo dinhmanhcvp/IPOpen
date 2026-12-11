@@ -5,7 +5,7 @@ Nhánh làm việc: `claude/vietfiber-shipment-demo-3vumqn` (chưa gộp vào ma
 
 ## 1. Trạng thái một dòng
 
-Thuyết minh đã hoàn thiện (38 trang, 19 hình, có phụ lục thuật ngữ). Nền tảng DứaTex OS chạy được 7 cảnh demo (5 vận hành + 2 AI bán hàng/trợ lý) và qua kiểm thử: 129 unit test, 116 e2e. Trang chính là **hành trình 3D** (mô hình Blender → hạt WebGL, 10 chương theo một ki-lô-gam cúi); 7 cảnh demo chuyển sang `/demo`. **Còn thiếu thông tin đội, số liệu khảo sát và việc nộp hồ sơ (hạn 10/12).**
+Thuyết minh đã hoàn thiện (38 trang, 19 hình, có phụ lục thuật ngữ). Nền tảng DứaTex OS chạy được 7 cảnh demo (5 vận hành + 2 AI bán hàng/trợ lý) và qua kiểm thử: 132 unit test, 119 e2e. **Sẵn sàng deploy Vercel** (xem mục dưới). Trang chính là **hành trình 3D** (mô hình Blender → hạt WebGL, 10 chương theo một ki-lô-gam cúi); 7 cảnh demo chuyển sang `/demo`. **Còn thiếu thông tin đội, số liệu khảo sát và việc nộp hồ sơ (hạn 10/12).**
 
 ## 2. Đã làm trong phiên này
 
@@ -57,6 +57,13 @@ Thuyết minh đã hoàn thiện (38 trang, 19 hình, có phụ lục thuật ng
 - Đã render 3 cảnh (ruộng ~59 phút, máy ~24 phút, thùng ~21 phút), dựng lại phim và ghép nhạc: `video/DuaTex OS - Phim san pham.mp4` (96 s, 28 MB) **là bản mới, không còn cảnh hạt**. Lệnh dựng lại trong `video/film/README.md`.
 - Trang Hành trình trên web vẫn dùng hạt WebGL từ `journey.glb`; nếu muốn đổi sang khối thì xuất GLB từ các mô hình mới (đề xuất, chưa làm).
 
+### Deploy Vercel (11/12) – chi tiết: `platform/README.md` mục "Triển khai lên Vercel"
+- Một địa chỉ cho tất cả: nền tảng + trang **`/ho-so`** (thuyết minh PDF/DOCX, slide, bảng tính, phim sản phẩm, video giới thiệu; tệp được chép vào `public/ho-so/` ở bước `prebuild`).
+- Cấu hình: Import repo → **Root Directory `platform`** → nối **Upstash for Redis** (Marketplace, miễn phí) → Deploy. Không cần biến nào khác; `ANTHROPIC_API_KEY` tùy chọn (trang công khai → tốn hạn mức).
+- Kỹ thuật: SQLite tạo trong `/tmp` mỗi hàm; mọi câu lệnh ghi đi qua nhật ký Redis chỉ-thêm (`lib/db/journal.ts`) để các hàm thấy cùng dữ liệu. Đã kiểm: `vercel build` chạy sạch; hai máy chủ thật dùng chung một Redis (giả lập REST Upstash) cho bảng khớp từng dòng; "Đặt lại demo" lan sang mọi máy.
+- Sửa kèm: trạng thái kết nối CSDL giữ trên `globalThis` (trước đây Next nạp module thành nhiều bản → đặt lại demo có thể gây lỗi "readonly database"); bỏ đóng gói thừa cả dự án vào hàm serverless.
+- **Chưa làm:** chưa deploy thật (cần tài khoản Vercel của đội). Bản công khai không có đăng nhập – ai có link cũng nhập/đặt lại được.
+
 ### Thuyết minh – mục 1 viết lại theo hướng tài sản trí tuệ (10/12)
 - Mục 1 giờ nói về **quyền**: ngày ưu tiên 05/08/2026, quyền tạm thời (Điều 131), hạn PCT 05/08/2027, thẩm định nội dung 12 tháng theo Luật 131/2025/QH15 (đơn nộp sau 01/04/2026), hai kịch bản văn bằng: sáng chế (đến 2046) hoặc chuyển sang giải pháp hữu ích (đến 2036) – cả hai phủ kế hoạch 5 năm. Slide `sang-che` và `rui-ro` sửa theo.
 - **Cần tác giả xác nhận:** (1) bản mô tả + yêu cầu bảo hộ đầy đủ; (2) nội dung đã công khai ở P4G (04/2025) và giải thưởng 2024 – hơn 12 tháng trước ngày nộp đơn, có thể ảnh hưởng tính mới; (3) có xin thẩm định nhanh / nộp PCT không.
@@ -104,7 +111,7 @@ bash docs/build.sh
 cd platform && npm install
 npm run setup     # tạo CSDL demo từ seed
 npm run dev       # http://localhost:3000 ; npm run dev:lan để mở trên điện thoại
-npm test          # 129 unit test
+npm test          # 132 unit test
 npm run build && npm run e2e   # 96 e2e (Playwright, Chromium có sẵn; AI ở chế độ mô phỏng)
 npm run golden    # xuất lại số chuẩn từ model/financial_model.py
 ```

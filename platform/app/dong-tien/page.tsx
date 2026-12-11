@@ -1,13 +1,13 @@
 import { Shell, PageTitle, StatusChip } from "@/components/Shell";
 import { CashPlanner } from "@/components/CashPlanner";
-import { getDb } from "@/lib/db/client";
+import { openDb } from "@/lib/db/client";
 import { inventorySummary } from "@/lib/inventory";
 import { cashReleased, yearBasis } from "@/lib/calc/cash";
 import { ty, vnd } from "@/lib/calc/format";
 
 export const dynamic = "force-dynamic";
-export default function CashPage() {
-  const inv = inventorySummary(getDb());
+export default async function CashPage() {
+  const inv = inventorySummary((await openDb()));
   const b30 = yearBasis(2030);
   const ok = inv.cans.filter((c) => c.qcPass), bad = inv.cans.filter((c) => !c.qcPass);
   const shown = [...ok.slice(0, 10), ...bad.slice(0, 3)];

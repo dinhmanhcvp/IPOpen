@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Shell, PageTitle, StatusChip } from "@/components/Shell";
 import { HBar } from "@/components/charts";
-import { getDb } from "@/lib/db/client";
+import { openDb } from "@/lib/db/client";
 import { baleDetail } from "@/lib/db/queries";
 import { THRESHOLDS } from "@/lib/calc/constants";
 import { pct, vnd } from "@/lib/calc/format";
@@ -12,7 +12,7 @@ const COLOR = { ok: "#1F7A4D", warn: "#B7791F", alert: "#B42318" } as const;
 
 export default async function BalePage({ params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
-  const db = getDb();
+  const db = await openDb();
   const d = baleDetail(db, decodeURIComponent(code));
   if (!d) notFound();
   const cans = d.cans;

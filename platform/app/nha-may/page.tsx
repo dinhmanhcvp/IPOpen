@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { Shell, PageTitle, StatusChip } from "@/components/Shell";
 import { AlertList } from "@/components/AlertList";
-import { getDb } from "@/lib/db/client";
+import { openDb } from "@/lib/db/client";
 import { alerts, baleDetail } from "@/lib/db/queries";
 import { pct, vnd } from "@/lib/calc/format";
 
 export const dynamic = "force-dynamic";
-export default function Factory() {
-  const db = getDb();
+export default async function Factory() {
+  const db = await openDb();
   const codes = (db.prepare("SELECT code FROM bale ORDER BY ts DESC LIMIT 40").all() as { code: string }[]).map((r) => r.code);
   const rows = codes.map((c) => baleDetail(db, c)!);
   const al = alerts(db, 100).filter((a) => a.kind !== "raw_cost");

@@ -378,8 +378,9 @@ export function generate(db: DB, seed = SEED): SeedSummary {
 }
 
 export function resetDatabase(file: string, seed = SEED): SeedSummary {
-  for (const f of [file, file + "-wal", file + "-shm"]) if (fs.existsSync(f)) fs.rmSync(f);
-  fs.mkdirSync(path.dirname(file), { recursive: true });
+  // Đường dẫn chỉ biết lúc chạy → chú thích để Turbopack không đóng gói cả dự án vào hàm serverless.
+  for (const f of [file, file + "-wal", file + "-shm"]) if (fs.existsSync(/*turbopackIgnore: true*/ f)) fs.rmSync(/*turbopackIgnore: true*/ f);
+  fs.mkdirSync(/*turbopackIgnore: true*/ path.dirname(file), { recursive: true });
   const db = new DatabaseSync(file);
   db.exec(SCHEMA);
   const s = generate(db, seed);

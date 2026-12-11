@@ -374,6 +374,14 @@ try {
   await page.getByTestId("answer").first().waitFor({ timeout: 20000 });
   check((await page.getByTestId("answer").first().textContent()).includes("1.866"), "trợ lý giải thích chênh lệch CO₂ từ dữ liệu lô");
 
+  console.log("Hồ sơ dự thi (/ho-so)");
+  await page.goto(BASE + "/ho-so");
+  const links = await page.getByTestId("ho-so-list").locator("a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+  check(links.length === 6, `liệt kê đủ 6 tệp hồ sơ (${links.length})`);
+  const heads = await Promise.all(links.map((h) => fetch(BASE + h, { method: "HEAD" }).then((r) => r.status)));
+  check(heads.every((s) => s === 200), "mọi tệp hồ sơ tải được (thuyết minh, slide, bảng tính, 2 video)");
+  check(await page.getByTestId("ho-so-video").count() === 1, "phim sản phẩm phát ngay trên trang");
+
   check(errors.length === 0, `không lỗi console (${errors.length})`);
   if (errors.length) console.log(errors.slice(0, 5));
   await browser.close();

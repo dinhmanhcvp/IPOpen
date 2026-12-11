@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { SimBanner, StatusChip } from "@/components/Shell";
-import { getDb } from "@/lib/db/client";
+import { openDb } from "@/lib/db/client";
 import { publicLotProfile } from "@/lib/db/queries";
 import { vnd, pct } from "@/lib/calc/format";
 import { LotQa } from "@/components/LotQa";
@@ -10,7 +10,7 @@ const fmtDate = (s: string) => new Date(s).toLocaleDateString("vi-VN", { timeZon
 
 export default async function LotPage({ params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
-  const p = publicLotProfile(getDb(), decodeURIComponent(code));
+  const p = publicLotProfile((await openDb()), decodeURIComponent(code));
   if (!p) notFound();
   const e = p.environment;
   const parts = [

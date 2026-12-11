@@ -96,6 +96,29 @@ Nguyên tắc: **số do mã và công cụ tính, AI chỉ viết lời; AI g�
 | `/dong-tien` (T6) | Mô phỏng tiền mặt theo ngày trong 13 tuần khi tăng quy mô (2027 mở thí điểm; 2028, 2030 tăng từ năm trước). Thanh trượt ngày tồn kho, phải thu, phải trả. So đáy tiền mặt với VLĐ thí điểm 2,5 tỷ và hạn mức dự phòng 5 tỷ. Kho số: thùng cúi tồn có cân, QC, người ký, phả hệ; gói JSON cho ngân hàng chỉ gồm thùng đạt QC. | Biến phí, doanh thu, định phí lấy từ `run()`; VLĐ mô hình = 1,5 tháng biến phí. Điều khoản 30/30/30 ngày là giả định – cần kiểm chứng; ra 1,33–1,47 tháng. Giảm 0,25 tháng ở 2030 = 2,6 tỷ (khớp CONTEXT §7.7). |
 | `/cong-thuc` (M2) | 6 công thức v1 (3 công đoạn × cấp A/B, C). Luật v0 chỉ ra công thức cần xem lại từ dữ liệu thật: kiện lệch đỏ, QC tạp lặp lại, chạy thử hỏng vì xơ ngắn. Lỗi độ ẩm chuyển QC. Kỹ sư đề xuất trong biên → chuyên gia duyệt; người đề xuất không tự duyệt; từ chối phải có lý do. | **Thông số là giá trị minh họa**, chưa phải thông số của VietFiber. Chưa có học máy: dữ liệu chưa có cặp thông số – kết quả. |
 
+## Triển khai lên Vercel
+
+Một địa chỉ Vercel phục vụ cả nền tảng (11 màn hình + trang Hành trình) lẫn **hồ sơ dự thi** ở `/ho-so`: thuyết minh PDF/DOCX, slide PDF, bảng tính, phim sản phẩm và video giới thiệu. Bước `prebuild` (`scripts/copy-deliverables.mjs`) chép các tệp này từ repo vào `public/ho-so/`; danh sách ở `lib/deliverables.json`.
+
+**Các bước (một lần):**
+1. vercel.com → Add New → Project → Import repo GitHub `IPOpen`.
+2. **Root Directory: `platform`**. Framework tự nhận Next.js; để nguyên lệnh build. Giữ bật "Include files outside the root directory" (mặc định) để bước prebuild đọc được `docs/`, `deck/`, `data/`, `video/`.
+3. Storage → Marketplace → **Upstash for Redis** (gói miễn phí) → Connect vào project. Vercel tự thêm `KV_REST_API_URL` và `KV_REST_API_TOKEN`.
+4. Deploy. Mỗi lần push lên nhánh là có bản xem thử; push lên `main` là bản chính.
+
+**Vì sao cần Redis:** trên Vercel mỗi trang/API là một hàm serverless riêng, có SQLite riêng trong `/tmp` (nạp mẫu ~0,2 s khi khởi động). Không có kho chung thì lô tạo ở `/tram` không hiện ở `/nha-may`, duyệt chào giá xong `/ban-hang` không đổi. `lib/db/journal.ts` ghi mọi câu lệnh INSERT/UPDATE/DELETE kèm tham số vào một danh sách Redis (chỉ thêm, đúng tinh thần sổ lô). Trước khi đọc, mỗi hàm phát lại phần nó chưa có. Dữ liệu mẫu tất định nên phát lại cho CSDL giống hệt (`tests/journal.test.ts`; đã thử hai máy chủ thật dùng chung một Redis: các bảng khớp từng dòng). "Đặt lại demo" xoá nhật ký và các hàm tự nạp lại mẫu. Thiếu biến Redis thì nền tảng vẫn chạy, nhưng mỗi hàm giữ dữ liệu riêng.
+
+**Biến môi trường trên Vercel (tùy chọn):**
+
+| Biến | Khi nào cần |
+|---|---|
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Tự có khi nối Upstash (bước 3). Tên `UPSTASH_REDIS_REST_URL/TOKEN` cũng dùng được. |
+| `ANTHROPIC_API_KEY` | Muốn AI chạy Claude thật. Để trống → AI mô phỏng theo luật. **Lưu ý:** trang công khai, ai cũng gọi được AI → tốn hạn mức; chỉ đặt khóa trong thời gian trình diễn. |
+| `FIRMS_MAP_KEY` | Lấy điểm cháy vệ tinh cho trang Số xanh. |
+| `PUBLIC_BASE_URL` | Không cần: mã QR tự lấy tên miền của bản deploy. |
+
+**Giới hạn của bản công khai (mô phỏng):** không có đăng nhập; ai có đường dẫn cũng nhập được và bấm "Đặt lại demo" được. Dữ liệu chỉ là dữ liệu giả. Kiểm tra cục bộ bằng chính công cụ Vercel: `npx vercel build` ở thư mục gốc repo (đã chạy thành công với Next 16.5, Node 22).
+
 ## Phần nào là mô phỏng
 
 | Thành phần | Trong demo | Bản thật |

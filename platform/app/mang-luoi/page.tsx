@@ -1,13 +1,13 @@
 import { Shell, PageTitle, StatusChip } from "@/components/Shell";
 import { HBar } from "@/components/charts";
-import { getDb } from "@/lib/db/client";
+import { openDb } from "@/lib/db/client";
 import { networkKpi } from "@/lib/db/queries";
 import { benchmark, NORMS } from "@/lib/calc/network";
 import { pct, vnd } from "@/lib/calc/format";
 
 export const dynamic = "force-dynamic";
-export default function Network() {
-  const rows = networkKpi(getDb());
+export default async function Network() {
+  const rows = networkKpi((await openDb()));
   const b = benchmark(rows.map((r) => ({ plantId: r.code, outputT: r.output_t, loss: r.loss, downtime: r.downtime, qcPass: r.qc_pass })), "DTX");
   const name = (code: string, alias: string) => code === "DTX" ? "DứaTex (đang xem)" : alias + " – giả định";
   const metrics = [

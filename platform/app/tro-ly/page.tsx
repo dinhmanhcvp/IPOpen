@@ -1,7 +1,7 @@
 import { Shell, PageTitle } from "@/components/Shell";
 import { Copilot } from "@/components/Copilot";
 import { AiBadge } from "@/components/AiBadge";
-import { getDb } from "@/lib/db/client";
+import { openDb } from "@/lib/db/client";
 import { aiMode, AI_MODEL } from "@/lib/ai/config";
 import { recentInteractions } from "@/lib/ai/log";
 
@@ -21,7 +21,7 @@ const SUGGESTIONS = [
 export default async function CopilotPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q } = await searchParams;
   const mode = aiMode();
-  const log = recentInteractions(getDb(), 8).filter((l) => l.feature !== "system");
+  const log = recentInteractions((await openDb()), 8).filter((l) => l.feature !== "system");
   return (
     <Shell active="/tro-ly">
       <PageTitle kicker="7 · Trợ lý AI · điều hành" title="Hỏi dữ liệu nhà máy bằng tiếng Việt"

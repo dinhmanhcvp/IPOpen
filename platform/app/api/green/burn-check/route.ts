@@ -1,4 +1,4 @@
-import { getDb } from "@/lib/db/client";
+import { openDb } from "@/lib/db/client";
 import { burnCheck, fetchFirms, parseFirmsCsv } from "@/lib/green";
 
 export const dynamic = "force-dynamic";
@@ -17,7 +17,7 @@ export async function POST(req: Request) {
   }
   const { points, errors } = parseFirmsCsv(csv);
   if (!points.length) return Response.json({ error: errors[0] ?? "Không có điểm cháy hợp lệ" }, { status: 422 });
-  const db = getDb();
+  const db = await openDb();
   const result = burnCheck(db, points);
   db.prepare("INSERT INTO audit_log (ts,actor,action,entity,entity_code,payload) VALUES (?,?,?,?,?,?)")
     .run(new Date().toISOString(), "điều phối vùng nguyên liệu (demo)", "burn_check", "cooperative", result.map((r) => r.coop).join(","),

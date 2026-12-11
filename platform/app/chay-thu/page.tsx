@@ -1,15 +1,15 @@
 import Link from "next/link";
 import { Shell, PageTitle, StatusChip } from "@/components/Shell";
 import { TrialPlanner } from "@/components/TrialPlanner";
-import { getDb } from "@/lib/db/client";
+import { openDb } from "@/lib/db/client";
 import { h2Status, suggestTrial, trialCandidates, trials } from "@/lib/trials";
 import { vnd } from "@/lib/calc/format";
 
 export const dynamic = "force-dynamic";
 const day = (ts: string) => new Date(ts).toLocaleDateString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" });
 
-export default function TrialsPage() {
-  const db = getDb();
+export default async function TrialsPage() {
+  const db = await openDb();
   const ts = trials(db), h = h2Status(db), cands = trialCandidates(db);
   const sugg = Object.fromEntries([...new Set(cands.map((c) => c.segment))].map((s) => [s, suggestTrial(db, s)]));
   return (

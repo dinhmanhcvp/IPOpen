@@ -1,0 +1,46 @@
+[
+  {
+    "file": "thuyet-minh.pdf",
+    "src": "docs/DuaTex Hub - Thuyet minh - IP Open Connect 2026.pdf",
+    "kind": "PDF",
+    "title": "Thuyết minh kế hoạch khởi nghiệp",
+    "note": "Bản nộp hồ sơ sơ khảo, theo Mục III.1 + III.2 thể lệ."
+  },
+  {
+    "file": "thuyet-minh.docx",
+    "src": "docs/DuaTex Hub - Thuyet minh - IP Open Connect 2026.docx",
+    "kind": "DOCX",
+    "title": "Thuyết minh (bản Word)",
+    "note": "Cùng nội dung bản PDF, để chỉnh sửa."
+  },
+  {
+    "file": "slide.pdf",
+    "src": "deck/DuaTex Hub - Slide.pdf",
+    "kind": "PDF",
+    "title": "Slide trình bày (16 trang)",
+    "note": "Dùng cho bán kết 10 phút và chung kết 5 phút."
+  },
+  {
+    "file": "bang-tinh-tai-chinh.xlsx",
+    "src": "data/DuaTex Hub - Bang tinh tai chinh.xlsx",
+    "kind": "XLSX",
+    "title": "Bảng tính tài chính",
+    "note": "Sinh từ model/financial_model.py – nguồn của mọi con số."
+  },
+  {
+    "file": "phim-san-pham.mp4",
+    "src": "video/DuaTex OS - Phim san pham.mp4",
+    "kind": "MP4",
+    "title": "Phim sản phẩm DứaTex OS (96 giây)",
+    "note": "Nhạc tổng hợp bằng mã; màn hình app là dữ liệu mô phỏng.",
+    "video": true
+  },
+  {
+    "file": "video-gioi-thieu.mp4",
+    "src": "video/DuaTex Hub - Video gioi thieu.mp4",
+    "kind": "MP4",
+    "title": "Video giới thiệu (~2 phút, slide + quay màn hình, phụ đề)",
+    "note": "Chưa có lời thoại.",
+    "video": true
+  }
+]

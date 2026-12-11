@@ -2,15 +2,15 @@ import { Shell, PageTitle, StatusChip } from "@/components/Shell";
 import { KpiDashboard } from "@/components/KpiDashboard";
 import { LineChart } from "@/components/charts";
 import { AlertList } from "@/components/AlertList";
-import { getDb } from "@/lib/db/client";
+import { openDb } from "@/lib/db/client";
 import { actualKpi, alerts, stationWeeklyCost } from "@/lib/db/queries";
 import { THRESHOLDS, LEAF_KG_PER_KG_RAW } from "@/lib/calc/constants";
 import { vnd, pct } from "@/lib/calc/format";
 import { h2Status } from "@/lib/trials";
 
 export const dynamic = "force-dynamic";
-export default function Dashboard() {
-  const db = getDb();
+export default async function Dashboard() {
+  const db = await openDb();
   const k = actualKpi(db, [1, 8]);
   const st = stationWeeklyCost(db).filter((r) => r.week <= 8);
   const byStation = (c: string) => st.filter((r) => r.station === c).map((r) => [r.week, r.costPerKg] as [number, number]);

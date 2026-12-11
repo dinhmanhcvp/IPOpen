@@ -1,9 +1,7 @@
-import { closeDb, dbPath } from "@/lib/db/client";
-import { resetDatabase } from "@/lib/db/seed";
+import { resetAll } from "@/lib/db/client";
 
 export const dynamic = "force-dynamic";
 export async function POST() {
-  closeDb();
-  const s = resetDatabase(dbPath());
+  const s = await resetAll();
   return Response.json({ ok: true, heroCan: s.heroCan, anomalyBale: s.anomalyBale });
 }
