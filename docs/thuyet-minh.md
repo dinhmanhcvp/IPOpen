@@ -14,10 +14,10 @@ Phiên bản nộp vòng sơ khảo · 10/12/2026
 
 | | |
 | --- | --- |
-| 1. Tên đội thi | \[Tên đội\] |
+| 1. Tên đội thi | IT Hust |
 | 2. Trường/đơn vị | Đại học Bách khoa Hà Nội |
-| 3. Thành viên đội thi | \[Họ tên – ngành, khóa – vai trò\] (3–5 thành viên; chi tiết tại Phụ lục A) |
-| 4. Đại diện đội thi, thông tin liên hệ | \[Họ tên – điện thoại – email\] |
+| 3. Thành viên đội thi | 5 thành viên: Kiều Thế Hiệp, Đinh Tiến Mạnh, Lê Trường Giang, Đỗ Đình Vũ (Trường Công nghệ Thông tin và Truyền thông, K68); Bùi Xuân Khánh (Trường Hóa và Khoa học sự sống, K71). Vai trò tại Phụ lục A |
+| 4. Đại diện đội thi, thông tin liên hệ | Kiều Thế Hiệp – trưởng nhóm; liên hệ qua email gửi hồ sơ |
 | 5. Sáng chế được giao | Số 1 – Công nghệ sản xuất xơ dứa bông hóa: "Hệ thống thiết bị sản xuất lá dứa thành xơ bông hóa", đơn sáng chế số 1-2026-06654, số công bố 129333 A, công bố ngày 15/09/2026 (Công báo SHCN số 467 tập A) – đang thẩm định nội dung. Tác giả, chủ đơn: ThS. Trần Thị Mỹ Hải; đơn vị nắm công nghệ: CTCP Nghiên cứu, Đầu tư và Phát triển Xơ sợi Tự nhiên Việt Nam (VietFiber) |
 | 6. Tên dự án/phương án khởi nghiệp | DứaTex Hub – chuỗi xơ dứa bông hóa khép kín từ trạm tách xơ tại vùng trồng |
 | 7. Tên doanh nghiệp, logo doanh nghiệp khởi nghiệp (dự kiến) | Công ty cổ phần DứaTex Hub (dự kiến thành lập Q1/2027). Thông điệp: "Xơ có hồ sơ". ![Logo DứaTex Hub](figures/logo.png) |
@@ -48,7 +48,7 @@ Phiên bản nộp vòng sơ khảo · 10/12/2026
 2. **"Xơ có hồ sơ" cho hàng dệt kim mặc sát người.** Mỗi lô cúi ghép có mã QR truy ngược đến hợp tác xã, kèm phiếu kiểm tra chất lượng (QC), điện năng, CO₂ và nước của chính lô đó. Đây là gói dữ liệu nhãn hàng cần khi lập hộ chiếu số sản phẩm (DPP) cho quần áo bán vào EU [19–21].
 3. **Vốn đi theo bằng chứng.** 5 tỷ đầu tiên dùng để đo giá thành xơ thô và nhu cầu thật; 25 tỷ cho nhà máy chỉ giải ngân khi đạt 3 mốc định lượng.
 
-![Hình 1. Hành trình 1 kg xơ DứaTex – từ lá bị đốt bỏ đến sợi pha](figures/h01_hanh_trinh.png)
+![Hình 1. Một ki-lô-gam xơ DứaTex qua từng khâu, từ lá đến sợi pha](figures/h01_hanh_trinh.png)
 
 *Nguồn: VietFiber [2], [5] (CO₂, nước); Báo Nhân Dân [7] (70 kg lá/kg xơ); tính toán của đội.*
 
@@ -328,7 +328,7 @@ Hồ sơ tác giả liệt kê nhiều quy định thị trường xuất khẩu
 | --- | --- | --- | --- |
 | Nhà máy kéo sợi trong nước | Cần dòng sợi đặc biệt có biên lợi nhuận cao; ngại xơ mới vì khó chải, dễ lẫn vào hàng khác | Cúi ghép dùng ngay không phải chải; kỹ sư hỗ trợ chạy thử | 1 (2027–2028) |
 | Doanh nghiệp dệt kim/dệt thoi xuất khẩu | Nhãn hàng đòi vật liệu bền vững có dữ liệu | Xơ nội địa, truy xuất từng lô, CO₂ theo lô | 2 (2028–2029) |
-| Thương hiệu bền vững, nhà phân phối EU, Mỹ, Nhật | Tìm xơ thay bông có câu chuyện tuần hoàn | "Từ lá bị đốt đến sợi" có số liệu đi kèm | 3 (2029+) |
+| Thương hiệu bền vững, nhà phân phối EU, Mỹ, Nhật | Cần xơ thay một phần bông, có số liệu nguồn gốc và phát thải | Hồ sơ lô ghi lượng lá không phải đốt, CO₂ và nước của từng lô | 3 (2029+) |
 
 **Nhu cầu xây từ dưới lên:** một nhà máy chạy dòng sợi pha 20% dứa ở mức ~22 t sợi/tháng tiêu thụ ~4,5 t xơ/tháng (~54 t/năm). Sản lượng kế hoạch tương ứng: **2 khách định kỳ (2027), 6 khách (2028), 8 khách (2029), 9 khách (từ 2030)**. Phương án tham chiếu của tác giả cần 3 → 5 → 6 khách cho 324 → 540 t [4]; kế hoạch của đội thận trọng hơn ở năm đầu.
 
@@ -355,13 +355,13 @@ Hồ sơ tác giả liệt kê nhiều quy định thị trường xuất khẩu
 | Mua hàng / nhân viên phát triển đơn hàng dệt kim | Nguồn cung không đều, giá biến động, thiếu chứng từ | Giá cố định, giao đúng hạn, hồ sơ đủ | Hợp đồng khung giữ giá 6–12 tháng; tồn kho đệm; gói dữ liệu theo đơn |
 | Phát triển bền vững của nhãn hàng | Bị cáo buộc tẩy xanh | Số liệu nước, CO₂, nguồn gốc có chứng từ | Hồ sơ lô truy đến HTX; phương pháp tính công bố |
 
-**Phễu bán hàng 2027:** 20 bộ mẫu thử (cúi ghép 5–10 kg + hồ sơ kỹ thuật) → 8 nhà máy chạy thử lô 200–500 kg → ≥3 hợp đồng khung (mốc giải ngân đợt 2). Khách hàng xơ dứa thường chỉ mua khi đã tự kéo sợi thử [15], nên hành trình mua ước 3–6 tháng: nhận mẫu (tuần 0) → thử nội bộ (tuần 2–4) → chạy thử (tháng 2) → đơn nhỏ 1–2 t (tháng 3–4) → hợp đồng khung (tháng 4–6). Bộ mẫu phải gửi trong Q1/2027 để kịp mốc Q3/2027.
+**Phễu bán hàng 2027:** 20 bộ mẫu thử (cúi ghép 5–10 kg + hồ sơ kỹ thuật) → 8 nhà máy chạy thử lô 200–500 kg → ≥3 hợp đồng khung (mốc giải ngân đợt 2). Khách hàng xơ dứa thường chỉ mua khi đã tự kéo sợi thử [15], nên chu kỳ mua ước 3–6 tháng: nhận mẫu (tuần 0) → thử nội bộ (tuần 2–4) → chạy thử (tháng 2) → đơn nhỏ 1–2 t (tháng 3–4) → hợp đồng khung (tháng 4–6). Bộ mẫu phải gửi trong Q1/2027 để kịp mốc Q3/2027.
 
-![Hình 8. Phễu bán hàng 2027 và hành trình mua của một nhà máy sợi](figures/i03_pheu_ban_hang.png)
+![Hình 8. Phễu bán hàng 2027 và chu kỳ mua của một nhà máy sợi](figures/i03_pheu_ban_hang.png)
 
-*Nguồn: kế hoạch bán hàng của đội; thời gian hành trình mua là giả định – cần kiểm chứng, dựa trên [15].*
+*Nguồn: kế hoạch bán hàng của đội; thời gian chu kỳ mua là giả định – cần kiểm chứng, dựa trên [15].*
 
-**Kênh quảng bá:** bán hàng kỹ thuật trực tiếp; gói dữ liệu cho nhà máy dệt dùng khi chào nhãn hàng EU; hội chợ dệt may Hà Nội và TP.HCM; truyền thông câu chuyện "lá dứa không còn bị đốt"; xuất khẩu qua nhà phân phối nguyên liệu từ 2029.
+**Kênh quảng bá:** bán hàng kỹ thuật trực tiếp; gói dữ liệu cho nhà máy dệt dùng khi chào nhãn hàng EU; hội chợ dệt may Hà Nội và TP.HCM; truyền thông số liệu lá không phải đốt theo từng lô; xuất khẩu qua nhà phân phối nguyên liệu từ 2029.
 
 ### 3.7. Kiểm chứng thị trường: năm giả thuyết, năm phép thử
 
@@ -372,14 +372,14 @@ Hồ sơ tác giả liệt kê nhiều quy định thị trường xuất khẩu
 | H1 | Nhà máy sợi chấp nhận giá ≥304.400 đ/kg (ngưỡng NPV = 0) | Báo giá 338.000 cho 20 nhà máy | ≥3 hợp đồng khung hoặc thư ý định mua (LOI) ở giá ≥304.400, tổng ≥250 t/năm | Không xây nhà máy; giữ quy mô gia công |
 | H2 | Cúi ghép chạy được trên máy kéo sợi của khách, không phải chỉnh máy nhiều | 8 lần chạy thử tại nhà máy khách | ≥6/8 lô đạt chỉ tiêu sợi của khách | Cùng VietFiber chỉnh thông số bông hóa, thử lại |
 | H3 | Giá thành xơ thô tự làm ≤200.000 đ/kg | Đo 6 tháng tại 2 trạm qua DứaTex OS | Trung bình 3 tháng cuối ≤200.000 | Giảm tỷ lệ tự làm; đàm phán mua dài hạn |
-| H4 | Vải pha 20–30% dứa có hoạt tính kháng khuẩn đáng kể | Phòng thí nghiệm công nhận, trước và sau giặt | Đạt mức hoạt tính theo phương pháp thử đã chọn | Bỏ tuyên bố kháng khuẩn; giữ định vị "xơ có hồ sơ" |
+| H4 | Vải pha 20–30% dứa có hoạt tính kháng khuẩn | Phòng thí nghiệm công nhận, trước và sau giặt | Đạt mức hoạt tính theo phương pháp thử đã chọn | Bỏ tuyên bố kháng khuẩn; giữ định vị "xơ có hồ sơ" |
 | H5 | HTX cung lá đúng hợp đồng | Theo dõi sản lượng lá hàng tuần | ≥80% kế hoạch lá | Thêm HTX, vùng trồng; tăng giá lá trong biên an toàn |
 
 ![Hình 9. Cổng giải ngân: 5 tỷ để kiểm chứng, 25 tỷ chỉ khi đạt](figures/i04_cong_giai_ngan.png)
 
 *Nguồn: phương án huy động vốn của đội; ngưỡng giá và giá thành từ mô hình tài chính.*
 
-Trước vòng bán kết (18/12/2026), đội khảo sát nhanh một số nhà máy sợi và doanh nghiệp dệt kim về H1, H2. Đến ngày nộp hồ sơ, đội chưa có số liệu khảo sát nên không nêu con số nào. Kết quả sẽ nộp bổ sung làm minh chứng (Phụ lục B, mục 3d).
+Trước vòng bán kết (18/12/2026), đội khảo sát nhanh một số nhà máy sợi và doanh nghiệp dệt kim về H1, H2. Kết quả sẽ nộp bổ sung làm minh chứng. Hồ sơ này chưa đưa số liệu khảo sát nào vì khảo sát chưa thực hiện.
 
 ## 4. Chiến lược kinh doanh
 
@@ -394,7 +394,7 @@ Trước vòng bán kết (18/12/2026), đội khảo sát nhanh một số nhà
 
 ### 4.2. Phương thức tạo doanh thu và chiến lược giá
 
-- **Giá niêm yết 338.000 đ/kg** (13.000 USD/t), theo giá mục tiêu của tác giả [2]. Định giá theo giá trị: khi pha 20% vào sợi, xơ dứa cộng ~67.600 đ vào mỗi kg sợi; đổi lại sợi có câu chuyện tuần hoàn, dữ liệu truy xuất và bán ở phân khúc sợi đặc biệt.
+- **Giá niêm yết 338.000 đ/kg** (13.000 USD/t), theo giá mục tiêu của tác giả [2]. Định giá theo giá trị: khi pha 20% vào sợi, xơ dứa cộng ~67.600 đ vào mỗi kg sợi; đổi lại sợi có dữ liệu truy xuất đến hợp tác xã và bán được ở phân khúc sợi đặc biệt.
 - **Chiết khấu sản lượng:** tối đa 3–5% cho hợp đồng khung ≥50 t/năm – đã nằm trong kịch bản "giá bán –5%" (mục 6.6).
 - **Thanh toán:** cọc 30% khi đặt hàng, phần còn lại trong 30 ngày – giảm nhu cầu vốn lưu động.
 - **Mẫu thử:** miễn phí 5–10 kg cho khách đủ điều kiện; lô chạy thử 200–500 kg tính giá niêm yết.
@@ -513,9 +513,9 @@ Giá thành thực tế được đo trong 6 tháng đầu 2027 và là một m�
 
 ### 5.6. Nền tảng số DứaTex OS
 
-**Kết luận:** DứaTex OS đặt công nghệ vào ba biến quyết định lợi nhuận – giá thành xơ thô, hao hụt và niềm tin vào dữ liệu. Mỗi tính năng bắt đầu từ một điểm đau có trong hồ sơ VietFiber và kết thúc bằng một con số tiền hoặc một mốc giải ngân.
+**Kết luận:** DứaTex OS đặt công nghệ vào ba biến quyết định lợi nhuận – giá thành xơ thô, hao hụt và niềm tin vào dữ liệu. Mỗi tính năng bắt đầu từ một vấn đề có trong hồ sơ VietFiber và kết thúc bằng một con số tiền hoặc một mốc giải ngân.
 
-#### Ma trận điểm đau → tính năng
+#### Ma trận vấn đề → tính năng
 
 | # | Điểm đau | Bằng chứng trong hồ sơ tác giả | Tính năng |
 | --- | --- | --- | --- |
@@ -546,6 +546,8 @@ Lớp N là **đề xuất, cần thống nhất với tác giả**: VietFiber t
 ![Hình 11. DứaTex OS: chuỗi truy xuất lô và bốn lớp tính năng](figures/i06_duatex_os.png)
 
 *Nguồn: đặc tả nền tảng của đội; bản demo chạy được nộp kèm. Lớp N là đề xuất, cần thống nhất với tác giả.*
+
+Trong bản demo, CO₂ của mỗi lô tính từ điện năng mô phỏng, gồm cả điện ở trạm tách xơ, nên cao hơn hệ số 246 kg/t của VietFiber [2] dùng trong thuyết minh. Hai số sẽ được đối chiếu khi có kWh đo thật (Phụ lục C).
 
 #### Cây chỉ số điều hành
 
@@ -800,7 +802,7 @@ Trạm bổ sung (1 tỷ năm 2028, 1 tỷ năm 2029) và vốn lưu động tă
 | Tài chính | Hòa vốn 15% công suất; 83% vốn chỉ giải ngân sau khi đo | Mô hình tài chính | Giá xơ thô (H3) – ngưỡng 217.500 đ/kg |
 | Tổ chức | VietFiber đào tạo, chuyển giao; cố vấn ĐH Bách khoa Hà Nội | Cam kết trong hồ sơ chuyển giao [2] | Tuyển giám đốc sản xuất ngành sợi trước khi vận hành nhà máy |
 
-Đối tác then chốt có lợi ích song hành: VietFiber có doanh thu từ gia công, bán máy và gói chuyển giao; HTX có thu nhập từ lá vốn bị đốt; nhà máy sợi có dòng sản phẩm biên cao.
+Ba đối tác chính đều có lợi ích riêng từ dự án: VietFiber có doanh thu từ gia công, bán máy và gói chuyển giao; HTX có thu nhập từ lá vốn bị đốt; nhà máy sợi có dòng sản phẩm biên cao.
 
 ## 5. Thuyết phục nhà đầu tư
 
@@ -833,13 +835,15 @@ Trạm bổ sung (1 tỷ năm 2028, 1 tỷ năm 2029) và vốn lưu động tă
 
 ## Phụ lục A. Đội ngũ
 
-| Vai trò trong dự án | Thành viên | Ngành / năng lực | Phụ trách |
+**Đội IT Hust gồm 5 sinh viên Đại học Bách khoa Hà Nội:** bốn sinh viên Trường Công nghệ Thông tin và Truyền thông (CNTT&TT) và một sinh viên Trường Hóa và Khoa học sự sống (Hóa & KHSS).
+
+| Vai trò trong dự án | Thành viên | Trường, khóa | Phụ trách |
 | --- | --- | --- | --- |
-| CEO – Trưởng nhóm | \[Họ tên\] | \[Ngành, khóa\] | Chiến lược, đối tác VietFiber, HTX, thuyết trình |
-| CFO | \[Họ tên\] | \[Ngành\] | Mô hình tài chính, vốn lưu động, gọi vốn |
-| CMO | \[Họ tên\] | \[Ngành\] | Khảo sát thị trường, bán hàng B2B, thương hiệu |
-| CTO – Công nghệ & dữ liệu | \[Họ tên\] | \[Ngành\] | Hiểu sáng chế, vận hành trạm, DứaTex OS |
-| COO – Vận hành (nếu đội 5 người) | \[Họ tên\] | \[Ngành\] | Quy trình sản xuất, QC, chuỗi cung ứng |
+| CEO – Trưởng nhóm | Kiều Thế Hiệp | CNTT&TT, K68 | Chiến lược, đối tác VietFiber, HTX, thuyết trình |
+| CFO | Lê Trường Giang | CNTT&TT, K68 | Mô hình tài chính, vốn lưu động, gọi vốn |
+| CMO | Đỗ Đình Vũ | CNTT&TT, K68 | Khảo sát thị trường, bán hàng B2B, thương hiệu |
+| CTO – Công nghệ & dữ liệu | Đinh Tiến Mạnh | CNTT&TT, K68 | DứaTex OS, dữ liệu lô, truy xuất |
+| COO – Công nghệ xơ & vận hành | Bùi Xuân Khánh | Hóa & KHSS, K71 | Hiểu sáng chế, vận hành trạm, quy trình sản xuất, QC |
 
 **Nguồn lực bổ sung:** cố vấn kỹ thuật VietFiber theo hợp đồng chuyển giao; giảng viên ĐH Bách khoa Hà Nội; tuyển giám đốc sản xuất có kinh nghiệm ngành sợi trước khi vận hành nhà máy.
 
@@ -852,6 +856,7 @@ Trạm bổ sung (1 tỷ năm 2028, 1 tỷ năm 2029) và vốn lưu động tă
 | 1. Bản thuyết minh (bắt buộc) | Bản thuyết minh này | DuaTex Hub - Thuyet minh - IP Open Connect 2026.pdf (.docx) | Theo mẫu bản thuyết minh của Ban Tổ chức: I. Thông tin chung; II. Vòng 1 – Kế hoạch khởi nghiệp (7 mục); III. Vòng 2 – Kêu gọi đầu tư (5 mục); IV. Phụ lục |
 | 2. Slide thuyết trình (bắt buộc) | 16 slide | DuaTex Hub - Slide.pdf | Trình bày vòng bán kết (10 phút); 5 slide cho chung kết (5 phút) |
 | 3a. Video giới thiệu phương án (khuyến khích) | Video ~2 phút, phụ đề tiếng Việt, chưa có lời thoại | DuaTex Hub - Video gioi thieu.mp4 | Vấn đề, sáng chế và tình trạng pháp lý, mô hình, tài chính, demo DứaTex OS; phụ đề tiếng Việt |
+| 3a. Video sản phẩm (khuyến khích) | Phim DứaTex OS 96 giây, có nhạc | DuaTex OS - Phim san pham v2.mp4 | Tư liệu thực địa VietFiber, mô hình 3D minh họa (không phải bản vẽ thiết bị), màn hình nền tảng trên dữ liệu mô phỏng |
 | 3b. Hình ảnh minh họa (khuyến khích) | 19 hình trong thuyết minh; ảnh màn hình DứaTex OS | Kèm trong thuyết minh; thư mục ảnh demo | Ảnh demo là dữ liệu mô phỏng, ghi rõ trên từng màn hình |
 | 3c. Bảng tính tài chính (khuyến khích) | Bảng tính có công thức | DuaTex Hub - Bang tinh tai chinh.xlsx | Giả định, kết quả kinh doanh, dòng tiền, NPV/IRR, độ nhạy, đối chứng "chỉ mua xơ thô" |
 | 3d. Tài liệu khảo sát thị trường (khuyến khích) | Kết quả khảo sát mục 3.7 | Bổ sung khi có số liệu | Chưa nộp: đội không đưa số liệu khảo sát chưa có thật |
@@ -972,4 +977,4 @@ Trạm bổ sung (1 tỷ năm 2028, 1 tỷ năm 2029) và vốn lưu động tă
 
 Hà Nội, ngày 10 tháng 12 năm 2026
 
-Đại diện đội thi: \[Họ tên, chữ ký\]
+Đại diện đội thi IT Hust (ký, ghi rõ họ tên): **Kiều Thế Hiệp** – trưởng nhóm

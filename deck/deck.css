@@ -123,3 +123,79 @@ ul.ls li:first-child{border-top:0}
 .flow.photos>div::before{top:169px}
 ul.ls[style*="--f"] li{font-size:var(--f);padding:8px 0}
 table.risk td{padding:20px 18px 20px 0}
+
+/* ---- v3: họa tiết chìm, nền xen kẽ, bố cục đa dạng ----
+   Họa tiết sinh bằng deck/textures.py (mắt dứa, bó xơ, ngọn lá, lưới chấm); luôn mờ, chỉ phủ một góc để không tranh chữ. */
+section{isolation:isolate}
+section.sage{background:#EEF1E8}
+.sage .panel,.sage .gate{background:#fff}
+section::after{content:"";position:absolute;left:0;top:0;height:4px;width:calc(var(--i,0) / 16 * 100%);background:var(--gold);z-index:3}
+.dark::after{background:var(--goldl)}
+#cover::after{display:none}
+.tx-lat::before,.tx-fib::before,.tx-crown::before,.tx-dots::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.tx-lat::before{background:url(assets/tex/lattice-l-tr.svg) 0 0/100% 100% no-repeat}
+.dark.tx-lat::before{background-image:url(assets/tex/lattice-d-tr.svg)}
+.tx-lat.bl::before{background-image:url(assets/tex/lattice-l-bl.svg)}
+.tx-fib::before{background:url(assets/tex/fiber-l.svg) center/cover no-repeat}
+.dark.tx-fib::before{background-image:url(assets/tex/fiber-d.svg)}
+.tx-fib.up::before{transform:scaleY(-1)}
+.tx-crown::before{background:url(assets/tex/crown-d.svg) right -170px bottom -150px/1150px auto no-repeat}
+.tx-dots::before{background:url(assets/tex/dots-d-fade.svg) 0 0/100% 100% no-repeat}
+
+/* ảnh màu (giữ màu lửa thật), có lớp tối dưới để đặt số */
+.photo.color img{filter:saturate(.92) contrast(1.04);mix-blend-mode:normal;opacity:1}
+.photo.color::after{background:linear-gradient(180deg,rgba(8,20,16,.35) 0%,rgba(8,20,16,0) 30%,rgba(8,20,16,.15) 55%,rgba(8,20,16,.88) 100%)}
+.credit{position:absolute;font-size:15px;color:rgba(243,241,234,.72);text-shadow:0 1px 3px rgba(0,0,0,.5);margin:0}
+.onphoto .fig,.onphoto h3{color:#fff} .onphoto .fig small{color:rgba(255,255,255,.75)} .onphoto p{color:rgba(243,241,234,.86)}
+.onphoto .lab{color:var(--goldl)}
+
+/* thẻ ảnh sản phẩm có số đặt trên ảnh */
+.pcard{position:relative;height:360px;border-radius:6px;overflow:hidden;background:var(--forest);margin-bottom:26px}
+.pcard img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.75) contrast(1.05)}
+.pcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,50,42,0) 40%,rgba(16,50,42,.9))}
+.pcard .fig{position:absolute;left:30px;bottom:6px;z-index:1;color:#fff;margin:0 0 18px}
+.pcard .fig small{color:rgba(255,255,255,.75)}
+.pcard .lab{position:absolute;left:30px;top:26px;z-index:1;color:#fff;background:rgba(16,50,42,.55);padding:8px 12px;border-radius:3px;margin:0}
+
+/* thẻ nổi (mô hình kinh doanh) */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.card{position:relative;background:#fff;border-radius:6px;padding:34px 40px 38px;border-top:4px solid var(--forest);
+  box-shadow:0 1px 0 rgba(15,31,26,.05),0 22px 44px -30px rgba(15,31,26,.45)}
+.card.g{border-top-color:var(--gold)}
+.card .cn{position:absolute;right:26px;top:4px;font-size:132px;font-weight:700;line-height:1;letter-spacing:-.05em;color:rgba(16,50,42,.07)}
+.card.g .cn{color:rgba(184,134,42,.16)}
+
+/* nền tảng số trên nền tối */
+.pain{font-size:19px;line-height:1.35;color:var(--ink3);margin:-4px 0 6px}
+.dark .pain{color:var(--on3)}
+.dark ul.ls li{color:var(--on2);border-top-color:var(--onrule)}
+.dark .shot{border-color:rgba(243,241,234,.18);box-shadow:0 40px 90px -30px rgba(0,0,0,.7)}
+.dark .shot .bar{background:#1C463D;border-bottom-color:rgba(243,241,234,.1)}
+.dark .shot .bar i{background:rgba(243,241,234,.28)}
+.dark .cap{color:var(--on3)}
+
+/* dải số liệu tối ở chân slide (tài chính) */
+section.band{background:linear-gradient(180deg,var(--paper) 0,var(--paper) 818px,var(--forest) 818px)}
+.band .kpis{position:absolute;left:112px;right:112px;top:846px;border-top:0}
+.band .kpis .lab{color:var(--on3)} .band .kpis .fig{color:var(--on)} .band .kpis .fig small{color:var(--on3)}
+.band .kpis>div{border-right-color:var(--onrule);padding-top:4px}
+.band .kpis .fig.hl{color:var(--goldl)}
+.band .bot{border-top-color:var(--onrule)} .band .bot .src,.band .bot .pg{color:var(--on3)}
+
+/* rủi ro: số thứ tự và nhãn mức */
+.rk{display:inline-block;font:500 15px/1 var(--mono);color:var(--ink3);letter-spacing:.08em;width:44px}
+.pill{display:inline-block;font:500 15px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.pill.hi{background:rgba(217,101,42,.12);color:#A9461A;box-shadow:inset 0 0 0 1px rgba(217,101,42,.45)}
+.pill.md{background:rgba(184,134,42,.12);color:#86601A;box-shadow:inset 0 0 0 1px rgba(184,134,42,.45)}
+
+/* đội ngũ: chữ lồng tên */
+.mono{width:92px;height:92px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:24px;
+  font-size:30px;font-weight:600;letter-spacing:.02em;color:var(--goldl);box-shadow:inset 0 0 0 1.5px var(--goldl);background:rgba(227,174,69,.07)}
+
+/* thị trường: vòng TAM/SAM/SOM */
+.rings text{font-family:'Be Vietnam Pro',Arial,sans-serif}
+.rings .m{font-family:'IBM Plex Mono',monospace}
+.dark.tx-lat.tl::before{background-image:url(assets/tex/lattice-d-tl.svg)}
+
+.bot .pg{white-space:nowrap}
+table.risk td{padding:24px 18px 24px 0}

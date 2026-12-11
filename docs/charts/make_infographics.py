@@ -145,7 +145,7 @@ for x, w, t, lines in bot:
 save(fig, "i02_mo_hinh_kinh_doanh.png")
 
 # =========================================================================
-# i03 – Phễu bán hàng và hành trình mua
+# i03 – Phễu bán hàng và chu kỳ mua
 # =========================================================================
 fig, ax = canvas(11, 4.2)
 levels = [("20", "bộ mẫu thử", "cúi ghép 5–10 kg\n+ hồ sơ kỹ thuật", G3), ("8", "nhà máy chạy thử", "lô 200–500 kg,\nkỹ sư có mặt", G2), ("≥3", "hợp đồng khung", "tổng ≥250 t/năm,\ngiá ≥304.400 đ/kg", G)]
@@ -157,10 +157,10 @@ for k, (n, t, s, col) in enumerate(levels):
     ax.text(cx, y0 + hh * .64, n, ha="center", va="center", fontsize=20, fontweight="bold", color="white")
     ax.text(cx, y0 + hh * .3, t, ha="center", va="center", fontsize=8.6, color="white", fontweight="bold")
     ax.text(cx + w0 / 2 + .12, y0 + hh / 2, s, va="center", fontsize=8.3, color=INK, linespacing=1.2)
-# hành trình mua
+# chu kỳ mua
 tl = [("Tuần 0", "Nhận bộ mẫu"), ("Tuần 2–4", "Thử nội bộ"), ("Tháng 2", "Chạy thử\n200–500 kg"), ("Tháng 3–4", "Đơn nhỏ\n1–2 t"), ("Tháng 4–6", "Hợp đồng\nkhung")]
 x0, x1, yl = 6.9, 10.6, 2.35
-ax.text(x0, 3.75, "HÀNH TRÌNH MUA CỦA MỘT NHÀ MÁY (3–6 THÁNG)", fontsize=9, fontweight="bold", color=G)
+ax.text(x0, 3.75, "CHU KỲ MUA CỦA MỘT NHÀ MÁY (3–6 THÁNG)", fontsize=9, fontweight="bold", color=G)
 ax.plot([x0, x1], [yl, yl], color=G3, lw=3, solid_capstyle="round")
 for k, (a, b) in enumerate(tl):
     x = x0 + k * (x1 - x0) / 4

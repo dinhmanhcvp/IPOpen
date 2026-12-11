@@ -27,7 +27,7 @@
 | Bảng tính tài chính có công thức (125 công thức, 0 lỗi) | `data/DuaTex Hub - Bang tinh tai chinh.xlsx` | Khớp 100% với thuyết minh và slide |
 | Mô hình tài chính Python | `model/financial_model.py` (hàm `run()`), `model/build_xlsx.py` | Dùng để tái tạo xlsx và chạy độ nhạy |
 | Video giới thiệu (~2 phút, slide + quay màn hình, phụ đề) | `video/DuaTex Hub - Video gioi thieu.mp4` (`video/make_video.mjs`) | Xong; chưa có lời thoại |
-| Phim sản phẩm DứaTex OS (96 s, kiểu SaaS, có nhạc) | `video/DuaTex OS - Phim san pham.mp4` (`video/film/`) | Đang thay cảnh hạt bằng 3D Blender/Cycles – xem HANDOFF |
+| Phim sản phẩm DứaTex OS (96 s, kiểu SaaS, có nhạc) | `video/DuaTex OS - Phim san pham v2.mp4` (bản dựng của đội, dùng để nộp); bản trước: `video/DuaTex OS - Phim san pham.mp4` (`video/film/`) | Xong – cảnh 3D dựng khối bằng Blender/Cycles; v2 thêm nhịp dựng và hiệu ứng âm thanh (10/12) |
 | Nền tảng số DứaTex OS (demo chạy được) | `platform/` (README, KICH_BAN) | 11 màn hình, 129 unit + 116 e2e test |
 | Tài liệu chiến lược (phân tích thể lệ, so sánh 4 sáng chế, góc nhìn BGK) | Claude Doc: https://claude.ai/artifact/8eQtdBPBsRJgTQAFJ1N9fN | **Lưu ý:** số tài chính trong tài liệu này là bản cũ (7 năm, IRR ~57%) – KHÔNG dùng khi nộp |
 

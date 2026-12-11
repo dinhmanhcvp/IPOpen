@@ -183,7 +183,7 @@ const cover = [
   C("Đơn sáng chế 1-2026-06654 (VietFiber) đã công bố, đang thẩm định nội dung", 24, {}, { after: 1200 }),
   table([
     ["", ""],
-    ["Tên đội thi", "\\[Tên đội\\]"],
+    ["Tên đội thi", "IT Hust"],
     ["Trường/đơn vị", "Đại học Bách khoa Hà Nội"],
     ["Ngày nộp", "10/12/2026"],
   ]),

@@ -23,19 +23,19 @@ const slidePng = (id) => {
 
 // Kịch bản: số liệu khớp thuyết minh / model/financial_model.py
 const SCENES = [
-  { slide: "cover", sec: 5, cap: "DứaTex Hub – chuỗi xơ dứa bông hóa khép kín. Khai thác đơn sáng chế 1-2026-06654 của VietFiber (đã công bố, đang thẩm định nội dung)." },
-  { slide: "van-de", sec: 8, cap: "Mỗi năm khoảng 63.000 tấn xơ dứa bị đốt bỏ cùng lá sau thu hoạch, trong khi ngành dệt may phải nhập gần như toàn bộ bông." },
-  { slide: "sang-che", sec: 14, cap: "Đơn đã công bố tạo quyền ngay: ngày ưu tiên 05/08/2026, quyền tạm thời từ 15/09/2026. Bằng sáng chế: bảo hộ đến 2046; nếu chuyển sang giải pháp hữu ích: đến 2036 – cả hai phủ trọn kế hoạch 5 năm." },
-  { slide: "phat-hien", sec: 10, cap: "Công nghệ rẻ, nhưng xơ thô mua ngoài chiếm 81% chi phí biến đổi. Tự làm 60% xơ thô tại hợp tác xã đưa lãi gộp lên 84.860 đ/kg – gấp 4 lần." },
+  { slide: "cover", sec: 5, cap: "DứaTex Hub, đội IT Hust, Đại học Bách khoa Hà Nội. Khai thác đơn sáng chế 1-2026-06654 của VietFiber, đã công bố, đang thẩm định nội dung." },
+  { slide: "van-de", sec: 8, cap: "Mỗi năm khoảng 63.000 tấn xơ dứa bị đốt cùng lá. Cùng lúc, ngành dệt may xuất khẩu 46,2 tỷ USD phải nhập gần như toàn bộ bông." },
+  { slide: "sang-che", sec: 14, cap: "Đơn đã công bố cho ba quyền dùng được ngay: ngày ưu tiên 05/08/2026, quyền tạm thời từ 15/09/2026, hạn nộp quốc tế 05/08/2027. Bảo hộ đến 2046, hoặc đến 2036 nếu là giải pháp hữu ích." },
+  { slide: "phat-hien", sec: 10, cap: "Chế biến chỉ tốn 7.714 đ/kg; 81% biến phí là xơ thô mua ngoài. Tự làm 60% xơ thô tại hợp tác xã: lãi gộp 84.860 đ/kg thay vì 21.140 đ/kg." },
   { slide: "giai-phap", sec: 10, cap: "Phần 1 của sáng chế đặt tại trạm hợp tác xã, Phần 2 bông hóa tại nhà máy. Sản phẩm: cúi ghép 338.000 đ/kg cho nhà máy sợi." },
-  { rec: "journey", sec: 15, cap: "DứaTex OS: mỗi ki-lô-gam cúi ghép có hồ sơ lô từ thửa dứa đến nhà máy sợi. Dữ liệu trong bản demo là mô phỏng." },
-  { rec: "tram", sec: 8, cap: "Ứng dụng trạm: cân lá, trả tiền lá, tạo lô xơ thô có mã QR – vẫn chạy khi mất mạng." },
-  { rec: "lot", sec: 8, cap: "Hồ sơ lô công khai: hợp tác xã, vùng, kết quả QC, điện năng – không hiển thị tên hộ nông dân." },
-  { rec: "dieu-hanh", sec: 8, cap: "Bảng điều hành: năm giả thuyết H1–H5 được đo bằng dữ liệu vận hành trước khi giải ngân vốn lớn." },
+  { rec: "journey", sec: 15, cap: "DứaTex OS: mỗi ki-lô-gam cúi ghép có hồ sơ lô từ hợp tác xã đến nhà máy sợi. Dữ liệu trong bản demo là mô phỏng." },
+  { rec: "tram", sec: 8, cap: "Ứng dụng trạm: cân lá, trả tiền lá, tạo lô xơ thô có mã QR. Chạy được khi mất mạng." },
+  { rec: "lot", sec: 8, cap: "Hồ sơ lô công khai: hợp tác xã, vùng, kết quả QC, điện năng. Không hiển thị tên hộ nông dân." },
+  { rec: "dieu-hanh", sec: 8, cap: "Bảng điều hành đo năm giả thuyết H1–H5 bằng dữ liệu vận hành, trước khi giải ngân vốn lớn." },
   { slide: "tai-chinh", sec: 11, cap: "Năm 2030: doanh thu 166,2 tỷ, lợi nhuận sau thuế 27,4 tỷ đồng. NPV @12% (5 năm) 33,4 tỷ, IRR 54%, hoàn vốn 2,9 năm." },
-  { slide: "do-nhay", sec: 9, cap: "Ngưỡng an toàn: giá bán ≥ 304.400 đ/kg, xơ thô tự làm ≤ 217.500 đ/kg, sản lượng ≥ 48% kế hoạch." },
-  { slide: "goi-von", sec: 10, cap: "Gọi 30 tỷ đồng, hai đợt: 5 tỷ để chứng minh; 25 tỷ cho nhà máy chỉ giải ngân khi đạt 3 mốc định lượng." },
-  { slide: "doi-ngu", sec: 6, cap: "DứaTex Hub · IP Open Connect 2026. Số liệu từ mô hình tài chính nộp kèm; số chưa kiểm chứng được ghi rõ trong thuyết minh." },
+  { slide: "do-nhay", sec: 9, cap: "NPV 5 năm về 0 khi giá bán xuống 304.400 đ/kg hoặc xơ thô tự làm lên 217.500 đ/kg. Cả hai được đo trước khi giải ngân đợt 2." },
+  { slide: "goi-von", sec: 10, cap: "Gọi 30 tỷ đồng, hai đợt: 5 tỷ để đo giá xơ thô và lấy hợp đồng khung; 25 tỷ chỉ giải ngân khi đạt 3 mốc." },
+  { slide: "doi-ngu", sec: 6, cap: "Đội IT Hust · IP Open Connect 2026. Số liệu từ mô hình tài chính nộp kèm; số chưa kiểm chứng được ghi rõ trong thuyết minh." },
 ];
 
 const fsrc = path.join(root, "platform/node_modules/@fontsource");
