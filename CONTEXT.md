@@ -8,7 +8,7 @@
 ## 0. TL;DR
 
 - **Cuộc thi:** IP Open Connect 2026 – "Khởi nghiệp đổi mới sáng tạo" (Cục SHTT – Bộ KH&CN và Cục KHCN&TT – Bộ GD&ĐT).
-- **Hạn nộp hồ sơ sơ khảo: hết 10/12/2026.** Nộp qua email `vieniptd@gmail.com`. Bán kết + chung kết: **chiều 18/12/2026 tại ĐH Bách khoa Hà Nội**.
+- **Hạn nộp hồ sơ sơ khảo: 23:59 ngày 13/12/2026** (BTC thông báo 12/12: sửa bài thì gửi nối tiếp vào email đã nộp, BTC tính bản cuối; thuyết minh tối đa 12 trang Word cỡ 12; cần bài trình bày demo bằng video hoặc họp trực tuyến 13–15/12, trừ 22:00–6:00). Nộp qua email `vieniptd@gmail.com`. Bán kết + chung kết: **chiều 18/12/2026 tại ĐH Bách khoa Hà Nội**.
 - **Đề tài đã chọn:** sáng chế số 1 – *Công nghệ sản xuất xơ dứa bông hóa* của VietFiber (ThS. Trần Thị Mỹ Hải).
 - **Dự án:** **DứaTex Hub** – doanh nghiệp nhận chuyển giao công nghệ VietFiber, **tự làm chủ xơ thô** qua mạng trạm tách xơ tại HTX (Phần 1 của sáng chế), bán **cúi ghép xơ dứa 338.000 đ/kg** cho nhà máy sợi. Ngách đầu tiên: **"xơ có hồ sơ" cho dệt kim sát da** (tất, đồ lót, khăn).
 - **Phát hiện cốt lõi (vũ khí thắng cặp bán kết):** trong phương án của tác giả, mua xơ thô 260.000 đ/kg = **81% biến phí** → lãi gộp chỉ **21.140 đ/kg (6,2%)**. Tự làm 60% xơ thô ở 170.000 đ/kg → lãi gộp **84.860 đ/kg (24,8%)**, gấp 4 lần.

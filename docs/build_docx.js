@@ -68,7 +68,8 @@ function cellParas(c, base, align) {
   if (!m) return [p(inline(c, base))];
   const buf = fs.readFileSync(path.join(DOCS, m[2])), w = buf.readUInt32BE(16), h = buf.readUInt32BE(20);
   return [p(inline(c.replace(m[0], "").trim(), base)),
-    p([new ImageRun({ type: "png", data: buf, transformation: { width: 150, height: Math.round((h / w) * 150) }, altText: { title: m[1], description: m[1], name: path.basename(m[2]) } })], AlignmentType.LEFT)];
+    new Paragraph({ spacing: { before: 40, after: 0, line: 240, lineRule: LineRuleType.AUTO }, alignment: AlignmentType.LEFT,
+      children: [new ImageRun({ type: "png", data: buf, transformation: { width: 150, height: Math.round((h / w) * 150) }, altText: { title: m[1], description: m[1], name: path.basename(m[2]) } })] })];
 }
 function table(rows) {
   const hasHead = rows[0].some((c) => c); // hàng tiêu đề rỗng "| | |" = bảng không tiêu đề
@@ -172,29 +173,12 @@ while (i < lines.length) {
 const logo = fs.readFileSync(path.join(DOCS, "figures/logo.png"));
 const C = (text, size, o = {}, sp = {}) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 0, after: 120, ...sp },
   children: [new TextRun({ text, font: FONT, size, color: INK, ...o })] });
+// Bản 12 trang: khối tiêu đề gọn ở đầu trang 1, không trang bìa riêng, không mục lục.
 const cover = [
-  C("IP OPEN CONNECT – “KHỞI NGHIỆP VỚI SÁNG CHẾ”", 24),
-  C("BẢN THUYẾT MINH PHƯƠNG ÁN KHỞI NGHIỆP", 32, { bold: true }),
-  C("Hồ sơ dự thi Vòng Sơ khảo", 24, { italics: true }, { after: 1200 }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 0, after: 360, line: 240, lineRule: LineRuleType.AUTO }, children: [new ImageRun({ type: "png", data: logo, transformation: { width: 260, height: 94 }, altText: { title: "Logo DứaTex Hub", description: "Logo DứaTex Hub", name: "logo" } })] }),
-  C("DỨATEX HUB", 32, { bold: true }),
-  C("Chuỗi xơ dứa bông hóa khép kín, từ trạm tách xơ tại vùng trồng đến cúi ghép có hồ sơ lô", 26, {}, { after: 360 }),
-  C("Sáng chế được giao: số 1 – Công nghệ sản xuất xơ dứa bông hóa", 24),
-  C("Đơn sáng chế 1-2026-06654 (VietFiber) đã công bố, đang thẩm định nội dung", 24, {}, { after: 1200 }),
-  table([
-    ["", ""],
-    ["Tên đội thi", "IT Hust"],
-    ["Trường/đơn vị", "Đại học Bách khoa Hà Nội"],
-    ["Ngày nộp", "10/12/2026"],
-  ]),
-  new Paragraph({ children: [new PageBreak()] }),
-  new Paragraph({ spacing: { before: 0, after: 200 }, alignment: AlignmentType.CENTER, children: [new TextRun({ text: "MỤC LỤC", font: FONT, size: 28, bold: true, color: INK })] }),
-  ...headings.map((h, k) => new Paragraph({
-    spacing: { before: h.lvl === 1 ? 140 : 20, after: 20, line: 240, lineRule: LineRuleType.AUTO }, indent: { left: h.lvl === 1 ? 0 : 360 },
-    tabStops: [{ type: TabStopType.RIGHT, position: CONTENT_W, leader: "dot" }],
-    children: [new TextRun({ text: h.text + "\t" + (TOC[k] || "–"), font: FONT, size: h.lvl === 1 ? 24 : 22, bold: h.lvl === 1, color: INK })],
-  })),
-  new Paragraph({ children: [new PageBreak()] }),
+  C("IP OPEN CONNECT – “KHỞI NGHIỆP VỚI SÁNG CHẾ”", 22, {}, { after: 60 }),
+  C("BẢN THUYẾT MINH PHƯƠNG ÁN KHỞI NGHIỆP", 30, { bold: true }, { after: 60 }),
+  C("DỨATEX HUB – Chuỗi xơ dứa bông hóa khép kín, từ trạm tách xơ tại vùng trồng đến cúi ghép có hồ sơ lô", 24, { bold: true }, { after: 60 }),
+  C("Sáng chế số 1 – Công nghệ sản xuất xơ dứa bông hóa · Đội IT Hust, Đại học Bách khoa Hà Nội · 13/12/2026", 22, { italics: true }, { after: 200 }),
 ];
 
 // ---------- chân trang theo mẫu BTC (mẫu không có đầu trang) ----------
@@ -228,8 +212,8 @@ const doc = new Document({
     { reference: "numbers", levels: [{ level: 0, format: LevelFormat.DECIMAL, text: "%1.", alignment: AlignmentType.LEFT, style: { run: { bold: true, color: INK }, paragraph: { indent: { left: 400, hanging: 320 } } } }] },
   ] },
   sections: [
-    { properties: { page: { size: { width: PAGE_W, height: 16838 }, margin: { top: 1134, bottom: 1134, left: MARGIN, right: MARGIN } }, titlePage: true },
-      footers: { default: footer, first: new Footer({ children: [new Paragraph("")] }) },
+    { properties: { page: { size: { width: PAGE_W, height: 16838 }, margin: { top: 1134, bottom: 1134, left: MARGIN, right: MARGIN } } },
+      footers: { default: footer },
       children: [...cover, ...body] },
   ],
 });

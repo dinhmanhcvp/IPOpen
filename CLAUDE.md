@@ -3,7 +3,9 @@
 Đọc `CONTEXT.md` trước mọi việc. Đó là nguồn sự thật về cuộc thi, sáng chế, số liệu và đặc tả nền tảng số.
 
 ## Mốc thời gian
-- Hồ sơ sơ khảo: hết 10/12/2026 (email vieniptd@gmail.com).
+- Hồ sơ sơ khảo: hết 23:59 13/12/2026 (email vieniptd@gmail.com; sửa bài = gửi nối tiếp vào email đã nộp, BTC tính bản cuối).
+- Thuyết minh nộp tối đa **12 trang Word, cỡ chữ 12** (`docs/thuyet-minh.md`, `docs/build.sh` chặn khi vượt). Bản đầy đủ 41 trang: `docs/thuyet-minh-day-du.md`, chỉ để tham chiếu.
+- Bài trình bày demo cho BTC: video hoặc họp trực tuyến trong 13–15/12 (trừ 22:00–6:00).
 - Bán kết + chung kết: chiều 18/12/2026, ĐH Bách khoa Hà Nội. Bán kết 10' + 5' phản biện; chung kết 5' + 5'.
 - Nền tảng số DứaTex OS cần một **bản demo chạy được trước 17/12/2026** để trình diễn và chụp ảnh đưa vào slide.
 
