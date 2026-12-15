@@ -14,7 +14,7 @@ export type CashTerms = { stockDays: number; arDays: number; apDays: number };
 export const DEFAULT_TERMS: CashTerms = { stockDays: 30, arDays: 30, apDays: 30 };
 export const MODEL_WC_MONTHS = 1.5;
 /** Nguồn tiền đã có trong kế hoạch gọi vốn (CONTEXT.md mục 6): VLĐ thí điểm đợt 1 và hạn mức tín dụng dự phòng, triệu đồng. */
-export const FUNDING = { pilotWc: 2_500, creditLine: 9_000 } // ~9 tỷ: đề xuất, đỉnh nhu cầu ~6,9 tỷ + đệm >2 tỷ as const;
+export const FUNDING = { pilotWc: 2_500, creditLine: 9_000 } as const; // ~9 tỷ: đề xuất, đỉnh nhu cầu ~6,9 tỷ + đệm >2 tỷ
 
 const SELF_SHARE = [0.5, 0.5, 0.6, 0.6, 0.6];
 const OTHER_VAR = [47_000, 13_960, 13_960, 13_960, 13_960];

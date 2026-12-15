@@ -51,7 +51,7 @@ export default function SalesPage() {
           <div className="label">Điều kiện (1) giải ngân đợt 2</div>
           <div className={`text-2xl font-bold mt-1 ${f.gateMet ? "text-ok" : "text-[#8A5A10]"}`}>{f.gateMet ? "Đã đạt" : "Chưa đạt"}</div>
           <div className="text-sm text-[#4A524E] mt-1">
-            {f.gateMet ? `≥3 HĐ khung, ${vnd(f.contractT)} t/năm, giá BQ ${vnd(f.avgPrice ?? 0)} đ/kg` : `Còn thiếu ${f.gap.contracts} HĐ và ${vnd(f.gap.t)} t/năm. Chạy thử đạt ${f.trialPass}/8 (mục tiêu ≥6).`}
+            {f.gateMet ? `≥${f.goal.contracts} HĐ khung, ${vnd(f.contractT)} t/năm, giá BQ ${vnd(f.avgPrice ?? 0)} đ/kg` : `Còn thiếu ${f.gap.contracts} HĐ và ${vnd(f.gap.t)} t/năm. Chạy thử đạt ${f.trialPass}/8 (mục tiêu ≥6).`}
           </div>
         </div>
       </div>

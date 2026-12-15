@@ -38,10 +38,13 @@ Người dùng phải duyệt lời nói và hình **trước khi render**.
   - `rawShareOfVc` có tính hao hụt (`lib/journey.ts`).
   - `npx vitest run` đạt 129/129; `npx tsc --noEmit` sạch.
 
+- **Kiểm demo (tối 15/12):** `/dieu-hanh` năm 2028 + "Xơ thô 200k" cho 74.240 → 56.540 đ/kg (đã thành check e2e). Ảnh 1600×1000@2x: `platform/demo/screenshots/04c-nam-2028-xo-200k.png` (slide `nen-tang-so` hiện chưa nhúng ảnh nào; chèn hay không do người dùng duyệt).
+- **e2e 118/118 đạt** sau khi sửa các chỗ còn theo số cũ: UI `/ban-hang` và facts AI ghi "≥3 HĐ" → lấy từ `FUNNEL_GOAL` (5); e2e cổng giải ngân (2/5 → ghi HĐ thứ 3 → còn thiếu 2, ảnh đổi tên `06c-ghi-hop-dong.png`); hạn mức 9,0 tỷ; `KICH_BAN_DEMO.md` cảnh 6 không còn "cổng chuyển xanh".
+- **Sửa lỗi nút "Đặt lại dữ liệu demo" trên Windows:** kết nối SQLite giữ ở `globalThis` (`lib/db/client.ts`), trước đó bản build giữ nhiều bản sao module nên `/api/reset` không đóng được file → EPERM.
+
 **Chưa làm hoặc chưa kiểm:**
-- Chưa mở `/dieu-hanh` trong trình duyệt để xem nhãn mới. Chưa chạy e2e Playwright của platform.
 - Chưa clone giọng, chưa quay demo, chưa render video tổng duyệt.
-- Chưa commit.
+- OneDrive khóa ảnh vừa ghi trong `demo/screenshots` → chạy e2e với `E2E_SHOTS=<thư mục tạm>` rồi chép ảnh về.
 
 ### Tệp liên quan
 | Tệp | Vì sao |
@@ -66,8 +69,8 @@ Phản biện lần 4 khuyên **chốt kịch bản**. Công sức còn lại n�
 - Làm video tổng duyệt.
 
 ### Việc tiếp theo
-1. Commit phần sửa (tiếng Anh, ví dụ "Sync plan, deck and platform with semi-final script v5"). Không commit `node_modules`.
-2. Chạy `cd platform && npm run dev`, mở `/dieu-hanh`, chọn năm 2028, bấm "Xơ thô 200k", xác nhận 74.240 → 56.540; chụp lại để dùng trong slide 10.
+1. ~~Commit~~ (xong: `3579e51` + commit kiểm demo 15/12).
+2. ~~Kiểm `/dieu-hanh` năm 2028~~ (xong, xem trên). Người dùng quyết có chèn ảnh `04c` vào slide `nen-tang-so` không.
 3. Chờ đội gửi: file giọng mẫu 20–40 giây mỗi người kèm lời đồng ý clone giọng, và các quyết định ở `kich-ban.md` mục 6.
 4. Clone giọng bằng VoiceStudio → đọc từng câu trong mục 5 → kiểm chữ bằng Whisper → quay demo bằng Playwright theo bảng cảnh 10 (làm luôn video demo dự phòng) → dựng → MP4 1080p.
 5. Nếu đội quyết tính lãi vay hạn mức: sửa `model/financial_model.py` → `python model/build_xlsx.py` → `python deck/charts.py` → sửa số trong thuyết minh và slide → `bash docs/build.sh` → `node deck/export.mjs`.

@@ -9,7 +9,8 @@ const require = createRequire(import.meta.url);
 const { chromium, devices } = require("playwright");
 const PORT = process.env.E2E_PORT || "3210";
 const BASE = `http://localhost:${PORT}`;
-const SHOTS = path.join(process.cwd(), "demo", "screenshots");
+// E2E_SHOTS: chụp ra thư mục khác khi OneDrive/trình quét khóa ảnh vừa ghi trong demo/screenshots
+const SHOTS = process.env.E2E_SHOTS || path.join(process.cwd(), "demo", "screenshots");
 fs.mkdirSync(SHOTS, { recursive: true });
 
 let failures = 0, passes = 0;
@@ -219,6 +220,12 @@ try {
   await page.getByTestId("s-price").fill("304000");
   check((await page.getByTestId("n-price").getAttribute("class")).includes("alert"), "kéo giá dưới 304.400 → nhánh đỏ");
   await shot("04b-cay-kpi-do-nhay.png");
+  // con số đội nói trong demo bán kết (kịch bản bản 5, cảnh 10): năm 2028 tự làm 50%
+  await page.getByTestId("year").selectOption("2028");
+  check((await page.getByTestId("gm").textContent()).includes("74.240"), "năm 2028 → 74.240 đ/kg");
+  await page.getByTestId("preset-Xơ thô 200k").click();
+  check((await page.getByTestId("gm").textContent()).includes("56.540"), "2028 + xơ thô 200k → 56.540 đ/kg");
+  await page.screenshot({ path: path.join(SHOTS, "04c-nam-2028-xo-200k.png") });
   check((await page.getByTestId("hypotheses").textContent()).includes("H3"), "bảng H1–H5");
 
   console.log("Cảnh 5 – mạng lưới");
@@ -229,7 +236,7 @@ try {
 
   console.log("Cảnh 6 – bán hàng AI");
   await page.goto(BASE + "/ban-hang");
-  check((await page.getByTestId("gate").textContent()).includes("Còn thiếu 1 HĐ"), "cổng giải ngân: còn thiếu 1 hợp đồng");
+  check((await page.getByTestId("gate").textContent()).includes("Còn thiếu 3 HĐ"), "cổng giải ngân: còn thiếu 3 hợp đồng");
   check((await page.getByTestId("f-contracts").textContent()).includes("2"), "phễu: 2 hợp đồng");
   check((await page.locator("[data-testid^=prio-KTN-]").count()) > 0, "có danh sách việc ưu tiên");
   check((await page.getByTestId("pipeline-table").locator("tbody tr").count()) === 20, "20 khách tiềm năng");
@@ -256,10 +263,10 @@ try {
   check((await page.getByTestId("studio-done").textContent()).includes("Đã duyệt"), "giám đốc duyệt → ghi nhật ký");
   await page.getByTestId("contract-btn").click();
   await page.waitForFunction(() => document.querySelector("[data-testid=studio-done]")?.textContent?.includes("hợp đồng khung"));
-  await page.waitForFunction(() => /Đã đạt/.test(document.querySelector("[data-testid=gate]")?.textContent ?? ""), null, { timeout: 8000 });
-  check((await page.getByTestId("f-contracts").textContent()).includes("3"), "ghi hợp đồng thứ 3 → phễu 3 hợp đồng, cổng đạt");
+  await page.waitForFunction(() => /Còn thiếu 2 HĐ/.test(document.querySelector("[data-testid=gate]")?.textContent ?? ""), null, { timeout: 8000 });
+  check((await page.getByTestId("f-contracts").textContent()).includes("3"), "ghi hợp đồng thứ 3 → phễu 3/5, còn thiếu 2");
   check((await page.getByTestId("offer-history").textContent()).includes("CH-KTN-03"), "lịch sử chào giá có bản vừa duyệt");
-  await shot("06c-cong-giai-ngan-dat.png");
+  await shot("06c-ghi-hop-dong.png");
 
   console.log("Cảnh 7 – trợ lý AI");
   await page.goto(BASE + "/tro-ly");
@@ -289,7 +296,7 @@ try {
   await page.waitForLoadState("networkidle");
   check((await page.getByTestId("cash-need").textContent()).includes("6,9"), "2028 cần ứng thêm 6,9 tỷ");
   check((await page.getByTestId("cash-first-in").textContent()).includes("9"), "tiền khách về từ tuần 9");
-  check((await page.getByTestId("cash-verdict").textContent()).includes("Vượt hạn mức"), "so hạn mức dự phòng 5 tỷ");
+  check((await page.getByTestId("cash-verdict").textContent()).includes("Nằm trong hạn mức tín dụng 9,0 tỷ"), "6,9 tỷ nằm trong hạn mức 9 tỷ (đề xuất)");
   await page.getByTestId("cash-year-2030").click();
   await page.getByTestId("cash-arDays").fill("15");
   await page.waitForFunction(() => document.querySelector("[data-testid=cash-freed]")?.textContent?.startsWith("+") && !document.querySelector("[data-testid=cash-freed]")?.textContent?.startsWith("+0,0"));
