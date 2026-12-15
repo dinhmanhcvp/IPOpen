@@ -225,6 +225,10 @@ try {
   check((await page.getByTestId("gm").textContent()).includes("74.240"), "năm 2028 → 74.240 đ/kg");
   await page.getByTestId("preset-Xơ thô 200k").click();
   check((await page.getByTestId("gm").textContent()).includes("56.540"), "2028 + xơ thô 200k → 56.540 đ/kg");
+  // ảnh dùng cho slide nen-tang-so: không để nút nào đang hover/focus
+  await page.locator("h1").first().hover();
+  await page.evaluate(() => document.activeElement?.blur());
+  await page.waitForTimeout(200);
   await page.screenshot({ path: path.join(SHOTS, "04c-nam-2028-xo-200k.png") });
   check((await page.getByTestId("hypotheses").textContent()).includes("H3"), "bảng H1–H5");
 
