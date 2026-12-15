@@ -42,8 +42,15 @@ Người dùng phải duyệt lời nói và hình **trước khi render**.
 - **e2e 118/118 đạt** sau khi sửa các chỗ còn theo số cũ: UI `/ban-hang` và facts AI ghi "≥3 HĐ" → lấy từ `FUNNEL_GOAL` (5); e2e cổng giải ngân (2/5 → ghi HĐ thứ 3 → còn thiếu 2, ảnh đổi tên `06c-ghi-hop-dong.png`); hạn mức 9,0 tỷ; `KICH_BAN_DEMO.md` cảnh 6 không còn "cổng chuyển xanh".
 - **Sửa lỗi nút "Đặt lại dữ liệu demo" trên Windows:** kết nối SQLite giữ ở `globalThis` (`lib/db/client.ts`), trước đó bản build giữ nhiều bản sao module nên `/api/reset` không đóng được file → EPERM.
 
+- **Video tổng duyệt – đường ống xong, chờ giọng** (`video/rehearsal/make.mjs`, đọc lời và mốc giờ thẳng từ `kich-ban.md` mục 5):
+  - `lines` → `video/rehearsal/audio/LOI-DOC.md`: 19 câu, mỗi câu một file (`01.wav`…`15.wav`, cảnh 10 chia `10a`–`10e`).
+  - `demo` → quay cảnh 10 bằng Playwright (57 s: trạm cân 420 kg, phân cấp A, lô QR → biểu đồ trạm B → 2028 + "Xơ thô 200k" 74.240 → 56.540 → bảng H1–H5). Tự báo lỗi nếu số lệch.
+  - `video` → `video/rehearsal/dist/DuaTex Hub - Tong duyet ban ket.mp4`. Bản nháp im lặng 9:20 đã dựng; có file giọng thì cảnh dài theo giọng thật, cảnh 10 báo câu nào tràn khung.
+  - Cả 5 thành viên đã đồng ý clone giọng (người dùng xác nhận 15/12). Câu mẫu để ghi: `video/demo/voices/CAU-MAU.md`. File giọng bị `.gitignore`.
+  - VoiceStudio v0.6.1: bộ cài đã tải, SHA256 khớp, ở `C:\Users\Admin\Downloads\voicestudio-0.6.1\`. GPU 4 GB → dùng engine OmniVoice GGUF (Q4_K_M); engine mặc định cần 6 GB. Cloning GGUF cần lời đọc của file mẫu (có sẵn trong CAU-MAU.md). Chưa rõ VoiceStudio có API tổng hợp hàng loạt; nếu không thì tạo 19 câu trong app (hàng đợi).
+
 **Chưa làm hoặc chưa kiểm:**
-- Chưa clone giọng, chưa quay demo, chưa render video tổng duyệt.
+- Chưa có giọng mẫu, chưa cài VoiceStudio, chưa clone giọng. Chưa chuẩn hóa cách đọc số (vd "1-2026-06654", "ThS.") cho TTS – nghe thử rồi sửa.
 - OneDrive khóa ảnh vừa ghi trong `demo/screenshots` → chạy e2e với `E2E_SHOTS=<thư mục tạm>` rồi chép ảnh về.
 
 ### Tệp liên quan

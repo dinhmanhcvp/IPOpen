@@ -11,3 +11,8 @@ __pycache__/
 *.sqlite
 video/film/shots/
 video/ref_langease/
+# giọng thật/clone của thành viên: không đưa lên git
+video/demo/voices/*
+!video/demo/voices/CAU-MAU.md
+video/rehearsal/audio/*
+!video/rehearsal/audio/LOI-DOC.md
