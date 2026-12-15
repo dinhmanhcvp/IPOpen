@@ -30,7 +30,7 @@ export type KpiTree = {
   grossMarginPct: number;
 };
 
-/** lãi gộp/kg = giá bán + phế phẩm − giá xơ thô BQ × (1 + hao hụt) − chế biến */
+/** số dư đảm phí/kg = giá bán + phế phẩm − giá xơ thô BQ × (1 + hao hụt) − chế biến */
 export function kpiTree(p: KpiParams): KpiTree {
   const revenue = p.price + p.waste;
   const rawAvg = (1 - p.selfShare) * p.rawBuy + p.selfShare * p.rawSelf;

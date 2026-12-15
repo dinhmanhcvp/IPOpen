@@ -33,7 +33,7 @@ export default function Dashboard() {
   ];
   return (
     <Shell active="/dieu-hanh">
-      <PageTitle kicker="Cảnh 4 · Cây KPI & độ nhạy" title={`Lãi gộp thực tế 8 tuần: ${vnd(k.tree.grossMargin)} đ/kg`}
+      <PageTitle kicker="Cảnh 4 · Cây KPI & độ nhạy" title={`Số dư đảm phí thực tế 8 tuần: ${vnd(k.tree.grossMargin)} đ/kg`}
         sub="Số thực tế tính từ dữ liệu vận hành (giá đơn hàng, giá thành xơ thô theo lô, hao hụt cân thực). Kéo thanh trượt để chạy độ nhạy ngay khi bị phản biện." />
       <KpiDashboard actual={{ price: k.params.price, rawSelf: k.params.rawSelf, rawBuy: k.params.rawBuy, selfShare: k.params.selfShare, loss: k.params.loss }} />
       <div className="grid grid-cols-[1.4fr_1fr] gap-5 mt-5">

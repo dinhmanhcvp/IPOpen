@@ -1,5 +1,5 @@
 /**
- * Phễu bán hàng mô phỏng giai đoạn kiểm chứng (H1, H2 trong thuyết minh): 20 bộ mẫu → 8 chạy thử → ≥3 hợp đồng khung, tổng ≥250 t/năm.
+ * Phễu bán hàng mô phỏng giai đoạn kiểm chứng (H1, H2 trong thuyết minh): 20 bộ mẫu → 8 chạy thử → ≥5 hợp đồng khung, tổng ≥250 t/năm.
  * Kịch bản viết tay, tất định (không dùng số ngẫu nhiên): đến "hôm nay" đã ký 2 hợp đồng (210 t/năm), 1 chào giá đang chờ.
  * Toàn bộ khách tiềm năng là GIẢ ĐỊNH; không có tên người, chỉ có vai trò người ra quyết định.
  */

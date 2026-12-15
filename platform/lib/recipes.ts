@@ -92,7 +92,7 @@ export function reviewSuggestions(db: DB): Suggestion[] {
     out.push({
       id: `R3-${code}`, code, stage: "chai_ghep", group: "A/B", pending: pendingCodes.has(code),
       title: `Chạy thử hỏng ở khách: xơ ngắn (${short.length} lần)`,
-      why: `${short.map((f) => `${f.code}: "${f.note}"`).join("; ")}. Mỗi khách thêm ≈ 4,6 tỷ lãi gộp/năm, nên một lần chạy thử hỏng đắt hơn nhiều một ca thử công thức.`,
+      why: `${short.map((f) => `${f.code}: "${f.note}"`).join("; ")}. Mỗi khách thêm ≈ 4,6 tỷ số dư đảm phí/năm, nên một lần chạy thử hỏng đắt hơn nhiều một ca thử công thức.`,
       evidence: short.map((f) => ({ ref: f.code, text: f.note })),
       direction: "Thử giảm tốc độ ra cúi máy chải trên lô gửi mẫu lại, đo độ dài xơ trước khi gửi.",
       startPoint: { key: "card_mpm", delta: -10 },

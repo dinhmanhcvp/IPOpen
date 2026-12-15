@@ -81,7 +81,7 @@ describe("rào chắn nội dung", () => {
 
 describe("trợ lý điều hành (mô phỏng) trả lời bằng số tra từ dữ liệu", () => {
   const ask = (q: string) => askCopilot(db, q);
-  it("tổng quan: lãi gộp 84.860 đ/kg", async () => {
+  it("tổng quan: số dư đảm phí 84.860 đ/kg", async () => {
     const a = await ask("Tình hình nhà máy thế nào?");
     expect(a.mode).toBe("mock");
     expect(a.answer).toContain("84.860");
@@ -154,7 +154,7 @@ describe("bán hàng: chính sách giá, soạn – duyệt – hợp đồng", 
     expect(f.trialPass).toBe(6);
     expect(f.contracts).toBe(2);
     expect(f.contractT).toBe(210);
-    expect(f.gap).toEqual({ contracts: 1, t: 40 });
+    expect(f.gap).toEqual({ contracts: 3, t: 40 });
     expect(f.gateMet).toBe(false);
   });
   it("chỉ thùng cúi từ kiện đạt QC được gửi kèm chào hàng", () => {
@@ -202,14 +202,15 @@ describe("bán hàng: chính sách giá, soạn – duyệt – hợp đồng", 
     expect(a.ok).toBe(false);
     if (!a.ok) expect(a.status).toBe(422);
   });
-  it("ghi hợp đồng thứ 3 đạt cổng phễu; giá dưới ngưỡng và ký trùng bị từ chối", () => {
+  it("ghi hợp đồng thứ 3: chưa đủ cổng 5 hợp đồng; giá dưới ngưỡng và ký trùng bị từ chối", () => {
     expect(recordContract(db, { prospect: "KTN-03", price: 300_000, tPerYear: 60, approver: "x" }).ok).toBe(false);
     expect(recordContract(db, { prospect: "KTN-03", price: 334_000, tPerYear: 60, approver: "Giám đốc (test)" }).ok).toBe(true);
     expect(recordContract(db, { prospect: "KTN-03", price: 334_000, tPerYear: 60, approver: "x" }).ok).toBe(false);
     const f = funnel(db);
     expect(f.contracts).toBe(3);
     expect(f.contractT).toBe(270);
-    expect(f.gateMet).toBe(true);
+    expect(f.gateMet).toBe(false);
+    expect(f.gap.contracts).toBe(2);
   });
 });
 

@@ -19,6 +19,15 @@ ffmpeg -i video/film/dist/film-video.mp4 -i video/film/dist/music.wav -c:v libx2
 
 Xem thử vài khung: `node video/film/render.mjs --at 4,30,52.5` → `dist/preview/`.
 
+## Lời MC (bản v3)
+Giọng ElevenLabs "Đức – Clear, Calm Master of Ceremonies" (MC Hà Nội), model Eleven v4, đọc cả 14 câu trong `vo/lines.json` thành **một đoạn liền** (dán nhiều đoạn có dòng trống thì ô nhập web chỉ nhận đoạn đầu). Tên riêng viết theo cách đọc: "Việt Phai-bơ", "Dứa Téc Ô Ét", "Kiu A", "Xê Ô Hai", "Ây Ai".
+
+```bash
+python video/film/vo/asr.py video/film/vo/raw/take1.mp3 video/film/vo/raw/take1.words.json   # mốc từng từ (faster-whisper medium)
+python video/film/vo/mix.py raw/take1.mp3 [--from raw/fix1.mp3:8]                            # → "video/DuaTex OS - Phim san pham v3.mp4"
+```
+`mix.py` cắt câu ở chỗ lặng nhất giữa hai câu, đặt vào giây `t`, báo lỗi nếu câu đè lên câu sau, hạ nhạc 9 dB dưới giọng, chuẩn hóa -14 LUFS, giữ nguyên hình v2 (`-c:v copy`). Đọc lại một câu: tạo file chỉ chứa câu đó, chạy `asr.py` cho file đó rồi thêm `--from`.
+
 ## Tệp
 - `index.html`, `film.js` – bố cục và timeline GSAP (dừng sẵn, `window.seek(t)` tua đến từng khung).
 - `blender/hero.py` – dựng 3 cảnh 3D bằng mã (tất định); `blender/make_tag.py` – thẻ hồ sơ lô có QR thật.

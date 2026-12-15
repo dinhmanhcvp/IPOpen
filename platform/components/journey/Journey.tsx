@@ -335,7 +335,7 @@ export function Journey({ d, hub }: Props) {
       {/* ===== 03 · Tách xơ ===== */}
       <Chapter id="tach-xo" i={3} k={3} kicker="Tách xơ · Phần 1 của sáng chế" title={[<>Trục dao bóc thịt lá,</>, <>giữ lại <em className="display-i text-gold">bó xơ.</em></>]}>
         <p>Băng tải đưa lá tươi qua cặp trục ép và trục dao. Phần thịt lá bị đánh ra, chùm xơ dài ở lại, được ép nước và phơi khô thành xơ thô. Làm ngay tại trạm nên không phải chở 70 kg lá về nhà máy cho mỗi ki-lô-gam xơ.</p>
-        <p><b>Xơ thô quyết định lãi.</b> Mua ngoài {vnd(e.rawBuy)} đ/kg – chiếm {pct(e.rawShareOfVc, 0)} chi phí biến đổi trong bảng tính của tác giả. Tự tách tại trạm ước {vnd(e.rawSelf)} đ/kg <span className="text-fibre/60">(giả định – cần kiểm chứng; mốc giải ngân yêu cầu đo thực tế ≤ {vnd(e.thresholds.rawMilestone)} đ/kg)</span>.</p>
+        <p><b>Xơ thô quyết định lãi.</b> Mua ngoài {vnd(e.rawBuy)} đ/kg – cộng hao hụt chiếm {pct(e.rawShareOfVc, 1)} chi phí biến đổi trong bảng tính của tác giả. Tự tách tại trạm ước {vnd(e.rawSelf)} đ/kg <span className="text-fibre/60">(giả định – cần kiểm chứng; mốc giải ngân yêu cầu đo thực tế ≤ {vnd(e.thresholds.rawMilestone)} đ/kg)</span>.</p>
         <Figs items={[
           { v: vnd(e.rawBuy), u: "đ/kg", l: "xơ thô mua ngoài", src: "VietFiber [3]" },
           { v: vnd(e.rawSelf), u: "đ/kg", l: "xơ thô tự tách", src: "giả định – cần kiểm chứng" },

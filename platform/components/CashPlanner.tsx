@@ -80,7 +80,7 @@ export function CashPlanner() {
           <div className="flex justify-between items-baseline">
             <div className="label">Tiền mặt lũy kế phải ứng thêm, 13 tuần (tỷ đồng)</div>
             <span className={`chip ${level === "ok" ? "chip-ok" : "chip-warn"}`} data-testid="cash-verdict">
-              {level === "ok" ? "Nằm trong hạn mức tín dụng dự phòng 5 tỷ" : `Vượt hạn mức dự phòng 5 tỷ ${ty(need - FUNDING.creditLine)} tỷ`}
+              {level === "ok" ? `Nằm trong hạn mức tín dụng ${ty(FUNDING.creditLine)} tỷ (đề xuất)` : `Vượt hạn mức ${ty(FUNDING.creditLine)} tỷ ${ty(need - FUNDING.creditLine)} tỷ`}
             </span>
           </div>
           <LineChart title="Tiền mặt lũy kế 13 tuần"
@@ -90,10 +90,10 @@ export function CashPlanner() {
             ]}
             refs={[
               { y: -FUNDING.pilotWc / 1000, label: "VLĐ thí điểm 2,5 tỷ", color: "#5B6560" },
-              { y: -FUNDING.creditLine / 1000, label: "Hạn mức dự phòng 5 tỷ", color: "#9B2C2C" },
+              { y: -FUNDING.creditLine / 1000, label: `Hạn mức tín dụng ${ty(FUNDING.creditLine)} tỷ (đề xuất)`, color: "#9B2C2C" },
             ]}
             xTicks={[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]} xFormat={(v) => (v === 0 ? "T0" : `T${v}`)} yFormat={(v) => vnd(v, 1)} yMax={0.5} />
-          <p className="text-[13px] text-mute mt-2">Mỗi ngày dây chuyền chạy, tiền lá, công trạm, điện đi ra ngay; tiền bán hàng chỉ về sau thời gian tồn kho + phải thu. Đường đi xuống tới khi tiền khách bắt đầu về, rồi đi lên theo lãi gộp trừ định phí ({ty(r.plan.steadyWeeklyNet, 2)} tỷ/tuần ở mức {year}).</p>
+          <p className="text-[13px] text-mute mt-2">Mỗi ngày dây chuyền chạy, tiền lá, công trạm, điện đi ra ngay; tiền bán hàng chỉ về sau thời gian tồn kho + phải thu. Đường đi xuống tới khi tiền khách bắt đầu về, rồi đi lên theo số dư đảm phí trừ định phí ({ty(r.plan.steadyWeeklyNet, 2)} tỷ/tuần ở mức {year}).</p>
         </div>
 
         <div className="card">

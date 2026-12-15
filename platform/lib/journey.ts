@@ -28,7 +28,7 @@ export function journeyData(db: DB, qrUrl: string) {
     { key: "raw", label: "Xơ thô (bình quân)", value: -t.rawAvg, kind: "out" as const },
     { key: "loss", label: "Hao hụt 18%", value: -t.lossCost, kind: "out" as const },
     { key: "proc", label: "Chế biến tại nhà máy", value: -t.processing, kind: "out" as const },
-    { key: "gm", label: "Lãi gộp", value: t.grossMargin, kind: "total" as const },
+    { key: "gm", label: "Số dư đảm phí", value: t.grossMargin, kind: "total" as const },
   ];
 
   return {
@@ -49,8 +49,8 @@ export function journeyData(db: DB, qrUrl: string) {
       buy: { gm: buy.grossMargin, pct: buy.grossMarginPct, share: 0, rows: waterfall(buy) },
       rawBuy: selfP.rawBuy,
       rawSelf: selfP.rawSelf,
-      // Bảng tính hòa vốn VietFiber [3]: biến phí 320.760 đ/kg, trong đó xơ thô 260.000 đ/kg
-      rawShareOfVc: selfP.rawBuy / 320_760,
+      // Bảng tính hòa vốn VietFiber [3]: biến phí 320.760 đ/kg, trong đó xơ thô 260.000 + tiêu hao 46.800 = 95,6%
+      rawShareOfVc: (selfP.rawBuy * (1 + LOSS)) / 320_760,
       npvTy: base.npv / 1000,
       irr: base.irr,
       payback: base.payback,

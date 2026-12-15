@@ -1,9 +1,86 @@
-# HANDOFF – DứaTex Hub (cập nhật 10/12/2026)
+# HANDOFF – DứaTex Hub (cập nhật 15/12/2026)
 
-Đọc theo thứ tự: `CLAUDE.md` (quy tắc) → `CONTEXT.md` (nguồn sự thật) → file này (trạng thái mới nhất).
-Nhánh làm việc: `claude/ecstatic-newton-ywk1iw`, đã gộp vào `main` (fast-forward).
+Đọc theo thứ tự: `CLAUDE.md` (quy tắc) → `CONTEXT.md` (nguồn sự thật) → mục 0 dưới đây (trạng thái mới nhất) → các mục 1 trở đi (lịch sử phiên 10–11/12).
 
-## 1. Trạng thái một dòng
+## 0. Phiên 15/12 – chuẩn bị bán kết 18/12
+
+> Nhánh `main`. **Chưa commit** gì trong phiên này (xem `git status`): toàn bộ sửa dưới đây đang nằm trong working tree.
+
+### Mục tiêu
+Đội IT Hust (ĐHBK Hà Nội) thi bán kết IP Open Connect 2026 chiều 18/12: nói 10 phút, phản biện 5 phút. Đầu ra cần có:
+1. **Kịch bản nói** được người dùng duyệt.
+2. **Video tổng duyệt** của bài nói: giọng từng thành viên clone bằng VoiceStudio (https://github.com/debpalash/voicestudio), ghép slide và quay demo DứaTex OS.
+3. **Hồ sơ khớp số liệu tuyệt đối:** thuyết minh, slide, xlsx và DứaTex OS trùng nhau.
+
+Người dùng phải duyệt lời nói và hình **trước khi render**.
+
+### Trạng thái hiện tại
+**Đã xong:**
+- **Kịch bản bản 5** tại `video/demo/kich-ban.md`, đã sửa qua 4 vòng phản biện BGK mô phỏng.
+  - Dài ≈9:20 theo số chữ, cộng khoảng 15 giây cho ba chỗ nói chậm.
+  - Bản cũ lưu ở `kich-ban-v1..v4.md`; bảng đối chiếu hồ sơ BTC nằm ở `kich-ban-v4.md` mục 1.
+  - Phân vai: Hiệp mở/gọi vốn/kết; Khánh sáng chế/giải pháp/sản phẩm; Giang (CFO) phát hiện/lộ trình/tài chính; Vũ (CMO) thị trường/cạnh tranh/mô hình; Mạnh demo.
+- **Đọc lại hồ sơ gốc BTC** (thư mục Drive "XƠ TỪ LÁ DỨA", ID trong CONTEXT §3). Kết quả đã ghi vào CONTEXT §3 "Đối chiếu lại 15/12".
+- **Đồng bộ hồ sơ theo bản 5**, người dùng duyệt bằng câu "Sửa ngay":
+  - 81% → **95,6%**.
+  - Chủ đơn = **ThS. Trần Thị Mỹ Hải**; VietFiber là đơn vị triển khai.
+  - "lãi gộp" → **"số dư đảm phí"** ở mọi nơi.
+  - **5 cổng giải ngân** (≥5 hợp đồng khung ≥250 t/năm giá ≥304.400; xơ thô ≤200k; QC; hợp đồng chuyển giao; hạn mức vốn lưu động).
+  - Hạn mức tín dụng **~9 tỷ** (đề xuất, ngoài vốn cổ phần, lãi vay chưa tính).
+  - Cổ phần **10% sau đợt 1 → 40% sau đợt 2**, cùng giá (định giá trước đầu tư 45 tỷ).
+  - Trả gói 25 tỷ theo nghiệm thu (đề xuất).
+- **Slide:** 18 trang = 16 + 2 phụ lục Q&A (`phu-luc-kinh-te`, `phu-luc-von`). Không tràn lề. PDF tại `deck/DuaTex Hub - Slide.pdf`.
+- **Thuyết minh:** dựng lại thành 44 trang (DOCX + PDF trong `docs/`), hình minh họa vẽ lại. **xlsx** dựng lại.
+- **DứaTex OS:**
+  - Nhãn "Số dư đảm phí/kg".
+  - `FUNNEL_GOAL.contracts` = 5 (`lib/ai/sales.ts`).
+  - `FUNDING.creditLine` = 9_000 (`lib/calc/cash.ts`).
+  - `rawShareOfVc` có tính hao hụt (`lib/journey.ts`).
+  - `npx vitest run` đạt 129/129; `npx tsc --noEmit` sạch.
+
+**Chưa làm hoặc chưa kiểm:**
+- Chưa mở `/dieu-hanh` trong trình duyệt để xem nhãn mới. Chưa chạy e2e Playwright của platform.
+- Chưa clone giọng, chưa quay demo, chưa render video tổng duyệt.
+- Chưa commit.
+
+### Tệp liên quan
+| Tệp | Vì sao |
+| --- | --- |
+| `video/demo/kich-ban.md` | Kịch bản bản 5. Mục 5 là lời từng cảnh; mục 6 là việc đội phải quyết; mục 8 là Q&A; mục 9 là checklist |
+| `deck/slides/*.html`, `deck/charts.py`, `deck/deck.json` | Slide. Biểu đồ sinh bằng `python deck/charts.py`; xuất bằng `node deck/export.mjs` (in ra danh sách slide tràn lề) |
+| `docs/thuyet-minh.md`, `docs/build.sh`, `docs/charts/*.py` | Thuyết minh. `bash docs/build.sh` dựng hình, DOCX và PDF (cần `soffice` và `pdftotext`) |
+| `model/financial_model.py`, `model/build_xlsx.py` | Nguồn số liệu duy nhất; dựng lại xlsx |
+| `platform/lib/ai/sales.ts`, `lib/calc/cash.ts`, `lib/journey.ts`, `components/KpiDashboard.tsx`, `components/CashPlanner.tsx`, `tests/ai.test.ts` | Các chỗ đã sửa trong DứaTex OS |
+
+### Đã thử và hỏng (đừng lặp lại)
+- **Ghi file bằng Python `Path.write_text` / `open(...,'w')` trên Windows:** tự đổi LF thành CRLF. Hậu quả: `docs/build_docx.js` không nhận tiêu đề markdown (mục lục rỗng, PDF hiện nguyên `#`). Cách đúng: ghi bằng `write_bytes(s.encode())` hoặc dùng công cụ Edit. Đã đưa mọi tệp về LF.
+- **`npm install --no-save docx`** ở thư mục gốc đã xóa `playwright` (gói ngoại lai) khỏi `node_modules`. Phải cài cùng lúc: `npm install --no-save docx@9 playwright@1.64.0`. Bản 1.64.0 khớp trình duyệt có sẵn `ms-playwright/chromium-1248`; bản mới hơn đòi tải trình duyệt khác.
+- **Kịch bản bản 2–3 ghi "đơn của VietFiber"** là sai. Công báo mục (75) ghi chủ đơn là cá nhân Trần Thị Mỹ Hải.
+- **Con số 81% (= 260.000 / 320.760)** bỏ sót hao hụt 46.800 mà bảng hòa vốn của tác giả ghi riêng.
+- **Demo dùng năm 2030 nhưng nói 324 tấn** là lệch: năm 2028 tự làm 50%. Demo đúng: chọn năm 2028 trong ô "Năm", bấm "Xơ thô 200k", số dư đổi 74.240 → 56.540 (≈5,73 tỷ/năm).
+
+### Hướng đi hiện tại
+Phản biện lần 4 khuyên **chốt kịch bản**. Công sức còn lại nên dồn vào:
+- Bằng chứng thật: gọi ít nhất một nhà máy sợi; xác định vùng và HTX cụ thể.
+- Luyện Q&A.
+- Làm video tổng duyệt.
+
+### Việc tiếp theo
+1. Commit phần sửa (tiếng Anh, ví dụ "Sync plan, deck and platform with semi-final script v5"). Không commit `node_modules`.
+2. Chạy `cd platform && npm run dev`, mở `/dieu-hanh`, chọn năm 2028, bấm "Xơ thô 200k", xác nhận 74.240 → 56.540; chụp lại để dùng trong slide 10.
+3. Chờ đội gửi: file giọng mẫu 20–40 giây mỗi người kèm lời đồng ý clone giọng, và các quyết định ở `kich-ban.md` mục 6.
+4. Clone giọng bằng VoiceStudio → đọc từng câu trong mục 5 → kiểm chữ bằng Whisper → quay demo bằng Playwright theo bảng cảnh 10 (làm luôn video demo dự phòng) → dựng → MP4 1080p.
+5. Nếu đội quyết tính lãi vay hạn mức: sửa `model/financial_model.py` → `python model/build_xlsx.py` → `python deck/charts.py` → sửa số trong thuyết minh và slide → `bash docs/build.sh` → `node deck/export.mjs`.
+
+### Ràng buộc
+- Quy tắc số liệu và pháp lý trong `CLAUDE.md`. Mọi đề xuất chưa hỏi tác giả hoặc nhà đầu tư phải ghi "đề xuất".
+- Người dùng duyệt lời và hình trước khi render. Không tự điền tên khách hàng, HTX hay quyền nhà đầu tư.
+- Script tính thời lượng: 150 từ/phút + 0,5 s mỗi cảnh, demo cố định 65 s. Chạy bằng `PYTHONIOENCODING=utf-8`.
+- ElevenLabs đã dùng cho phim sản phẩm; video tổng duyệt dùng giọng team clone bằng VoiceStudio.
+
+---
+
+## 1. Trạng thái một dòng (phiên 10–11/12)
 
 Thuyết minh đã hoàn thiện theo mẫu BTC (42 trang, Times New Roman 12, 19 hình, có phụ lục thuật ngữ). Nền tảng DứaTex OS chạy được 7 cảnh demo (5 vận hành + 2 AI bán hàng/trợ lý) và qua kiểm thử: 129 unit test, 116 e2e. Trang chính là **hành trình 3D** (mô hình Blender → hạt WebGL, 10 chương theo một ki-lô-gam cúi); 7 cảnh demo chuyển sang `/demo`. **Hồ sơ đã đủ tệp; còn bước gửi email theo `NOP-HO-SO.md`.**
 
@@ -22,7 +99,7 @@ Thuyết minh đã hoàn thiện theo mẫu BTC (42 trang, Times New Roman 12, 1
 - Mỗi slide có khung cố định: nhãn chương (01 Bối cảnh · 02 Giải pháp · 03 Tài chính), tiêu đề là một câu kết luận, chân trang có nguồn và số trang.
 - Bỏ thẻ bo góc và mũi tên; thay bằng cột kẻ mảnh, mốc thời gian, số lớn.
 - 9 biểu đồ SVG **sinh từ `model/financial_model.py`** bằng `python3 deck/charts.py` (chèn giữa `<!--chart:x-->…<!--/chart:x-->`), gồm:
-  - cơ cấu chi phí 81% và lãi gộp ×4;
+  - cơ cấu chi phí 95,6% và số dư đảm phí ×4;
   - thời hạn bảo hộ so với kế hoạch;
   - chi phí chế biến theo công nghệ;
   - số khách; sản lượng theo năm;

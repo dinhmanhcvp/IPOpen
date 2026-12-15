@@ -76,7 +76,7 @@ save(fig, "h02_cong_nghe.png", "Hồ sơ chuyển giao công nghệ VietFiber (2
 # ---------- H3: Waterfall kinh tế đơn vị ----------
 def waterfall(ax, raw, title):
     rev = 341900; loss = raw * .18; proc = 13960; gp = rev - raw - loss - proc
-    items = [("Doanh thu\n(xơ+phế)", rev, "t"), ("Xơ thô\nbình quân", -raw, "d"), ("Hao hụt\n18%", -loss, "d"), ("Chế biến", -proc, "d"), ("Lãi gộp", gp, "t")]
+    items = [("Doanh thu\n(xơ+phế)", rev, "t"), ("Xơ thô\nbình quân", -raw, "d"), ("Hao hụt\n18%", -loss, "d"), ("Chế biến", -proc, "d"), ("Số dư đảm phí", gp, "t")]
     run = 0
     for i, (lab, v, k) in enumerate(items):
         if k == "t":
@@ -91,7 +91,7 @@ def waterfall(ax, raw, title):
 fig, axs = plt.subplots(1, 2, figsize=(10, 3.3), sharey=True)
 waterfall(axs[0], 260000, "Phương án tham chiếu: mua 100% xơ thô")
 waterfall(axs[1], 206000, "DứaTex Hub: tự làm 60% xơ thô (từ 2029)")
-fig.suptitle("Lãi gộp trên 1 kg xơ bông hóa (đồng/kg)", x=0.02, ha="left", fontsize=11, color=G, fontweight="bold", y=1.03)
+fig.suptitle("Số dư đảm phí trên 1 kg xơ bông hóa (đồng/kg)", x=0.02, ha="left", fontsize=11, color=G, fontweight="bold", y=1.03)
 save(fig, "h03_kinh_te_don_vi.png", "Bảng tính hòa vốn VietFiber (biến phí 320.760 đ/kg); " + MODEL + ".")
 
 # ---------- H4: Quy mô thị trường ----------
@@ -124,14 +124,14 @@ save(fig, "h05_dinh_vi.png", "Đội tổng hợp từ VnBusiness, Mekong ASEAN 
 fig, ax = plt.subplots(figsize=(10, 3.3))
 rev = [r["rev"] / 1000 for r in R0]; ni = [r["ni"] / 1000 for r in R0]; gp = [r["gp"] / 1000 for r in R0]
 x = range(5); w = .26
-ax.bar([i - w for i in x], rev, w, color=G, label="Doanh thu"); ax.bar(x, gp, w, color=G3, label="Lãi gộp"); ax.bar([i + w for i in x], ni, w, color=Y, label="Lợi nhuận sau thuế")
+ax.bar([i - w for i in x], rev, w, color=G, label="Doanh thu"); ax.bar(x, gp, w, color=G3, label="Số dư đảm phí"); ax.bar([i + w for i in x], ni, w, color=Y, label="Lợi nhuận sau thuế")
 for i in x:
     ax.text(i - w, rev[i] + 3, vn(rev[i], 1), ha="center", fontsize=8); ax.text(i + w, ni[i] + 3, vn(ni[i], 1), ha="center", fontsize=8, fontweight="bold")
 ax.set_xticks(list(x)); ax.set_xticklabels([f"{r['y']}\n{vn(r['t'])} tấn" for r in R0]); ax.set_ylabel("tỷ đồng"); ax.set_ylim(0, 190)
 ax2 = ax.twinx(); ax2.plot(list(x), [n / r * 100 for n, r in zip(ni, rev)], color=R, marker="o", lw=1.8, label="Biên LNST (%)")
 ax2.set_ylim(0, 25); ax2.set_ylabel("Biên LNST (%)", color=R); ax2.spines["right"].set_visible(True); ax2.tick_params(colors=R)
 h1, l1 = ax.get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels(); ax.legend(h1 + h2, l1 + l2, frameon=False, ncol=4, loc="upper left", fontsize=8.5)
-ax.set_title("Doanh thu, lãi gộp và lợi nhuận sau thuế 2027–2031")
+ax.set_title("Doanh thu, số dư đảm phí và lợi nhuận sau thuế 2027–2031")
 save(fig, "h06_ket_qua_kinh_doanh.png", MODEL + ".")
 
 # ---------- H7: Dòng tiền ----------
@@ -168,7 +168,7 @@ q = np.linspace(0, 540, 200)
 fixed = 3840 + 3200  # triệu: định phí tiền mặt + khấu hao, năm ổn định
 ebit_dt = q * 1000 * 84860 / 1e9 - fixed / 1000; ebit_buy = q * 1000 * 21140 / 1e9 - fixed / 1000
 fig, ax = plt.subplots(figsize=(10, 3.2))
-ax.plot(q, ebit_dt, color=G, lw=2.2, label="DứaTex Hub (lãi gộp 84.860 đ/kg)"); ax.plot(q, ebit_buy, color=GR, lw=2, ls="--", label="Chỉ mua xơ thô (21.140 đ/kg)")
+ax.plot(q, ebit_dt, color=G, lw=2.2, label="DứaTex Hub (số dư đảm phí 84.860 đ/kg)"); ax.plot(q, ebit_buy, color=GR, lw=2, ls="--", label="Chỉ mua xơ thô (21.140 đ/kg)")
 ax.axhline(0, color=INK, lw=.8)
 for be, col in [(fixed / 84.86, G), (fixed / 21.14, GR)]:
     ax.scatter([be], [0], color=col, zorder=3, s=40); ax.text(be, 2.5, f"{vn(be)} t\n({vn(be / 540 * 100)}% CS)", ha="center", fontsize=8.5, color=col, fontweight="bold")
@@ -186,7 +186,7 @@ for n, v, col in uses:
     if v >= 1.4: ax.text(left + v / 2, 0, f"{vn(v, 1)} tỷ", ha="center", va="center", color="white", fontsize=9, fontweight="bold")
     left += v
 ax.annotate("", xy=(0, .45), xytext=(5, .45), arrowprops=dict(arrowstyle="<->", color=G2)); ax.text(2.5, .55, "Đợt 1 · Q1/2027 · 5 tỷ", ha="center", fontsize=8.8, color=G2, fontweight="bold")
-ax.annotate("", xy=(5, .45), xytext=(30, .45), arrowprops=dict(arrowstyle="<->", color=G)); ax.text(17.5, .55, "Đợt 2 · Q4/2027 · 25 tỷ – chỉ giải ngân khi đạt 3 mốc", ha="center", fontsize=8.8, color=G, fontweight="bold")
+ax.annotate("", xy=(5, .45), xytext=(30, .45), arrowprops=dict(arrowstyle="<->", color=G)); ax.text(17.5, .55, "Đợt 2 · Q4/2027 · 25 tỷ – chỉ giải ngân khi qua đủ 5 cổng", ha="center", fontsize=8.8, color=G, fontweight="bold")
 ax.set_xlim(0, 30); ax.set_ylim(-.5, .8); ax.axis("off")
 from matplotlib.patches import Patch
 ax.legend(handles=[Patch(color=c, label=f"{n} ({vn(v, 1)})") for n, v, c in uses], ncol=3, frameon=False, fontsize=8, loc="upper center", bbox_to_anchor=(.5, -.02))

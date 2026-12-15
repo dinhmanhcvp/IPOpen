@@ -37,7 +37,7 @@ export default function SalesPage() {
   return (
     <Shell active="/ban-hang">
       <div className="flex items-start justify-between gap-6">
-        <PageTitle kicker="6 · Bán hàng AI · kiểm chứng H1, H2" title="Từ 20 bộ mẫu đến 3 hợp đồng khung"
+        <PageTitle kicker="6 · Bán hàng AI · kiểm chứng H1, H2" title="Từ 20 bộ mẫu đến 5 hợp đồng khung"
           sub="Luật xếp ưu tiên việc cần làm với từng khách; AI soạn thư chào giá theo đúng nỗi lo của người ra quyết định; giám đốc kinh doanh duyệt. Khách tiềm năng là giả định (mô phỏng)." />
         <div className="pt-6"><AiBadge mode={aiMode()} /></div>
       </div>

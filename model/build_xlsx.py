@@ -81,7 +81,7 @@ lines={
 7:('Biến phí (đ/kg xơ bông hóa)','={c}6*(1+{G}$B$8)+IF({G}{c}26>0,{G}$B$10+{G}$B$11,{G}$B$9)',NUM),
 8:('Doanh thu','={c}5*({G}$B$4*{G}$B$14+{G}$B$5)/1000',NUM1),
 9:('Biến phí','={c}5*{c}7/1000',NUM1),
-10:('Lãi gộp','={c}8-{c}9',NUM1),
+10:('Số dư đảm phí','={c}8-{c}9',NUM1),
 11:('Định phí tiền mặt','={G}{c}29',NUM1),
 12:('EBITDA','={c}10-{c}11',NUM1),
 13:('Khấu hao nhà máy','={G}$B$18/{G}$B$19*{G}{c}32',NUM1),
@@ -118,7 +118,7 @@ ind=[
 (31,'NPV @ suất chiết khấu (triệu đ)','=NPV(GiaDinh!$B$17,C25:G25)',NUM),
 (32,'IRR','=IRR(C25:G25)',PCT),
 (33,'Thời gian hoàn vốn (năm)','=COUNTIF(C26:G26,"<0")+(-INDEX(C26:G26,COUNTIF(C26:G26,"<0")))/INDEX(C25:G25,COUNTIF(C26:G26,"<0")+1)','0.0'),
-(34,'Lãi gộp/kg khi ổn định – 2030 (đ)','=GiaDinh!$B$4*GiaDinh!$B$14+GiaDinh!$B$5-F7',NUM),
+(34,'Số dư đảm phí/kg khi ổn định – 2030 (đ)','=GiaDinh!$B$4*GiaDinh!$B$14+GiaDinh!$B$5-F7',NUM),
 (35,'Điểm hòa vốn (tấn/năm, 2030)','=(F11+F13+F14)*1000/C34',NUM),
 (36,'Điểm hòa vốn (% công suất thiết kế)','=C35/(GiaDinh!$B$12*12/1000)',PCT),
 ]
@@ -138,8 +138,8 @@ rws=[
 (5,'Chi phí xơ thô bình quân','=GiaDinh!B6','=(1-GiaDinh!E28)*GiaDinh!B6+GiaDinh!E28*GiaDinh!B7'),
 (6,'Hao hụt','=B5*GiaDinh!B8','=C5*GiaDinh!B8'),
 (7,'Chi phí chế biến khác','=GiaDinh!B9','=GiaDinh!B9'),
-(8,'Lãi gộp/kg','=B4-B5-B6-B7','=C4-C5-C6-C7'),
-(9,'Biên lãi gộp','=B8/B4','=C8/C4'),
+(8,'Số dư đảm phí/kg','=B4-B5-B6-B7','=C4-C5-C6-C7'),
+(9,'Tỷ lệ số dư đảm phí','=B8/B4','=C8/C4'),
 ]
 for r,l,b,c_ in rws:
     s.cell(r,1,l); s[f'B{r}']=b; s[f'C{r}']=c_

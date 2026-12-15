@@ -134,7 +134,7 @@ for x, y, w, h, t, col, lines in blocks:
         ax.text(x + .18, y + h - .62 - k * .25, ln, fontsize=8.3, color=INK)
 # số nổi bật
 ax.text(2.5 * cw5, top_y + .5, f"{vn(GM)} đ/kg", ha="center", fontsize=15, fontweight="bold", color=G)
-ax.text(2.5 * cw5, top_y + .25, "lãi gộp ở năm ổn định (24,8%)", ha="center", fontsize=8, color=G2)
+ax.text(2.5 * cw5, top_y + .25, "số dư đảm phí ở năm ổn định (24,8%)", ha="center", fontsize=8, color=G2)
 bot = [(0, W / 2, "Cơ cấu chi phí", ["Xơ thô + hao hụt ≈ 95% chi phí biến đổi (243.080 đ/kg)", "Chế biến 13.960 đ/kg · chi phí cố định 3,84 tỷ/năm", "Khấu hao 3,2 tỷ/năm (nhà máy 25 tỷ/10 năm; trạm/5 năm)"]),
        (W / 2, W / 2, "Dòng doanh thu", ["Cúi và xơ bông hóa 338.000 đ/kg – 98,9% doanh thu", "Phế phẩm 3.900 đ/kg – 1,1%", f"Năm 2030: {vn(r30['rev'] / 1000, 1)} tỷ doanh thu, {vn(r30['ni'] / 1000, 1)} tỷ lợi nhuận sau thuế"])]
 for x, w, t, lines in bot:
@@ -148,7 +148,7 @@ save(fig, "i02_mo_hinh_kinh_doanh.png")
 # i03 – Phễu bán hàng và chu kỳ mua
 # =========================================================================
 fig, ax = canvas(11, 4.2)
-levels = [("20", "bộ mẫu thử", "cúi ghép 5–10 kg\n+ hồ sơ kỹ thuật", G3), ("8", "nhà máy chạy thử", "lô 200–500 kg,\nkỹ sư có mặt", G2), ("≥3", "hợp đồng khung", "tổng ≥250 t/năm,\ngiá ≥304.400 đ/kg", G)]
+levels = [("20", "bộ mẫu thử", "cúi ghép 5–10 kg\n+ hồ sơ kỹ thuật", G3), ("8", "nhà máy chạy thử", "lô 200–500 kg,\nkỹ sư có mặt", G2), ("≥5", "hợp đồng khung", "tổng ≥250 t/năm,\ngiá ≥304.400 đ/kg", G)]
 cx = 2.2; top = 3.85; hh = 1.1
 for k, (n, t, s, col) in enumerate(levels):
     w0 = 4.0 - k * .8; w1 = 4.0 - (k + 1) * .8
@@ -168,7 +168,7 @@ for k, (a, b) in enumerate(tl):
     ax.text(x, yl + .38, a, ha="center", fontsize=8.4, fontweight="bold", color=G)
     ax.text(x, yl - .32, b, ha="center", va="top", fontsize=8, color=INK, linespacing=1.15)
 box(ax, x0 - .35, .25, x1 - x0 + .45, .62, Y2, ec=Y, lw=1.4, r=.08)
-ax.text((x0 + x1) / 2, .56, "Gửi mẫu trong Q1/2027 → đủ 3 hợp đồng khung\ntrước Q3/2027 = điều kiện (1) để giải ngân đợt 2", ha="center", va="center", fontsize=8.6, color=G, fontweight="bold")
+ax.text((x0 + x1) / 2, .56, "Gửi mẫu trong Q1/2027 → đủ 5 hợp đồng khung\ntrước Q3/2027 = cổng (1) để giải ngân đợt 2", ha="center", va="center", fontsize=8.6, color=G, fontweight="bold")
 save(fig, "i03_pheu_ban_hang.png")
 
 # =========================================================================
@@ -179,7 +179,7 @@ box(ax, .1, 1.55, 1.9, 2.4, G2, r=.12)
 ax.text(1.05, 3.45, "ĐỢT 1", ha="center", fontsize=9, color="white", fontweight="bold")
 ax.text(1.05, 2.85, "5 tỷ", ha="center", fontsize=22, color="white", fontweight="bold")
 ax.text(1.05, 2.15, "Q1/2027\n2 trạm · 96 t qua\ngia công · 20 mẫu", ha="center", va="center", fontsize=8, color="white", linespacing=1.2)
-hyp = [("H1", "Giá bán", "≥3 hợp đồng ở\n≥304.400 đ/kg"), ("H2", "Chạy thử", "≥6/8 lô đạt\nchỉ tiêu khách"), ("H3", "Xơ thô tự làm", "≤200.000 đ/kg\n(đo 6 tháng)"),
+hyp = [("H1", "Giá bán", "≥5 hợp đồng ở\n≥304.400 đ/kg"), ("H2", "Chạy thử", "≥6/8 lô đạt\nchỉ tiêu khách"), ("H3", "Xơ thô tự làm", "≤200.000 đ/kg\n(đo 6 tháng)"),
        ("H4", "Kháng khuẩn", "đạt → mới dùng\nkhi chào hàng"), ("H5", "Nguồn lá", "≥80% kế hoạch\nlá theo tuần")]
 gx = 2.3
 ax.text(gx + 2.45, 4.62, "9 THÁNG ĐO BẰNG DỮ LIỆU THẬT (DỨATEX OS)", ha="center", fontsize=9, color=G, fontweight="bold")
@@ -202,14 +202,14 @@ ax.text(gx2 + .4, 4.72, "CỔNG Q3/2027", ha="center", fontsize=8.5, fontweight=
 arrow(ax, (7.3, 2.75), (gx2 - .02, 2.75))
 arrow(ax, (gx2 + .82, 3.25), (8.6, 3.25), col=G2, lw=2)
 arrow(ax, (gx2 + .82, 1.95), (8.6, 1.4), col=R, lw=1.6)
-ax.text(gx2 + .4, 2.75, "đạt\ncả 3?", ha="center", va="center", fontsize=8, color=G, fontweight="bold", rotation=0)
+ax.text(gx2 + .4, 2.75, "đủ\n5 cổng?", ha="center", va="center", fontsize=8, color=G, fontweight="bold", rotation=0)
 box(ax, 8.65, 2.55, 2.25, 1.45, G, r=.12)
 ax.text(9.78, 3.68, "ĐẠT → ĐỢT 2 · 25 tỷ", ha="center", fontsize=8.8, color=Y, fontweight="bold")
 ax.text(9.78, 3.05, "Gói chuyển giao +\nnhà máy 45 t/tháng\n(83% tổng vốn)", ha="center", va="center", fontsize=8, color="white", linespacing=1.2)
 box(ax, 8.65, .55, 2.25, 1.35, R2, ec=R, lw=1.1, r=.12)
 ax.text(9.78, 1.6, "KHÔNG ĐẠT", ha="center", fontsize=8.8, color=R, fontweight="bold")
-ax.text(9.78, 1.06, "Dừng ở quy mô gia công\nrủi ro tối đa: 5 tỷ", ha="center", va="center", fontsize=8, color=INK, linespacing=1.2)
-ax.text(5.5, .2, "Ba điều kiện giải ngân đợt 2: (1) ≥3 hợp đồng khung, tổng ≥250 t/năm · (2) giá thành xơ thô đo thực tế ≤200.000 đ/kg · (3) cúi đạt chuẩn chất lượng của khách",
+ax.text(9.78, 1.06, "Dừng ở quy mô gia công\nvốn đã giải ngân: 5 tỷ", ha="center", va="center", fontsize=8, color=INK, linespacing=1.2)
+ax.text(5.5, .2, "5 cổng giải ngân đợt 2: (1) ≥5 hợp đồng khung, ≥250 t/năm · (2) xơ thô đo thực tế ≤200.000 đ/kg · (3) QC đạt · (4) hợp đồng chuyển giao đã ký · (5) hạn mức vốn lưu động được duyệt",
         ha="center", fontsize=7.8, color=GR, style="italic")
 save(fig, "i04_cong_giai_ngan.png")
 
@@ -223,7 +223,7 @@ for (t, col), x in zip(actors, xs):
     ax.add_patch(Circle((x, yc), .62, fc=col, ec="white", lw=3, zorder=3))
     ax.text(x, yc, t, ha="center", va="center", fontsize=8.6, fontweight="bold", color="white" if col in (G, G2, G3) else G, zorder=4, linespacing=1.1)
 prod = ["lá dứa", "xơ thô", "cúi ghép + gói dữ liệu lô", "sợi, vải"]
-gain = [f"~{vn(LEAF_MONEY, 1)} tỷ đ/năm tiền lá\nvốn bị đốt bỏ", "~11 tỷ đ/năm công tách xơ,\nphơi; ~48 lao động", "lãi gộp 84.860 đ/kg\nlợi nhuận 27,4 tỷ/năm", "dòng sợi biên cao;\nbỏ khâu chải; ~9 khách", "dữ liệu cho hộ chiếu số\nvà báo cáo bền vững"]
+gain = [f"~{vn(LEAF_MONEY, 1)} tỷ đ/năm tiền lá\nvốn bị đốt bỏ", "~11 tỷ đ/năm công tách xơ,\nphơi; ~48 lao động", "số dư đảm phí 84.860 đ/kg\nlợi nhuận 27,4 tỷ/năm", "dòng sợi biên cao;\nbỏ khâu chải; ~9 khách", "dữ liệu cho hộ chiếu số\nvà báo cáo bền vững"]
 for k in range(4):
     a, b = xs[k] + .66, xs[k + 1] - .66
     arrow(ax, (a, yc + .22), (b, yc + .22), col=G2, lw=2)
@@ -287,7 +287,7 @@ def node(x, y, w, h, title, val, col=G, thr=None, thr_col=R, big=False):
         ax.text(x + w - .1, y + .12, thr, ha="right", fontsize=7, color=thr_col, fontweight="bold")
 def link(a, b):
     ax.plot([a[0], (a[0] + b[0]) / 2, (a[0] + b[0]) / 2, b[0]], [a[1], a[1], b[1], b[1]], color="#C9C4B5", lw=1.4, zorder=0)
-node(.1, 2.0, 2.15, 1.25, "Lãi gộp / kg (2030)", f"{vn(GM)} đ", G, "24,8% doanh thu", G2, big=True)
+node(.1, 2.0, 2.15, 1.25, "Số dư đảm phí / kg (2030)", f"{vn(GM)} đ", G, "24,8% doanh thu", G2, big=True)
 lvl1 = [(3.85, "Doanh thu / kg", f"{vn(PRICE + WASTE)}", None), (2.1, "− Xơ thô gồm hao hụt / kg", f"{vn(RAW_LOSS)}", None), (.35, "− Chế biến / kg", f"{vn(PROC)}", None)]
 for y, t, v, thr in lvl1:
     node(2.85, y, 2.15, .95, t, v, G2)
@@ -302,7 +302,7 @@ lv3 = [(3.0, "Xơ thô tự làm", f"{vn(RAW_SELF)}", "mốc ≤200.000 · an to
 for y, t, v, thr in lv3:
     node(8.35, y, 2.55, .78, t, v, G if thr else G2, thr, "#8A6A10")
     link((7.75, 2.94), (8.35, y + .39))
-ax.text(.1, 5.5, "lãi gộp/kg = giá bán + phế phẩm − giá xơ thô bình quân × (1 + hao hụt) − chế biến", fontsize=9, color=G, fontweight="bold")
+ax.text(.1, 5.5, "số dư đảm phí/kg = giá bán + phế phẩm − giá xơ thô bình quân × (1 + hao hụt) − chế biến", fontsize=9, color=G, fontweight="bold")
 ax.text(.1, .05, "Đơn vị: đ/kg cúi. Số từ mô hình tài chính (năm 2030); ngưỡng = điểm NPV 5 năm bằng 0 hoặc mốc giải ngân. Mỗi nhánh lấy dữ liệu tự động từ DứaTex OS.", fontsize=7.4, color=GR, style="italic")
 save(fig, "i07_cay_chi_so.png")
 print("ok i01–i07")

@@ -65,7 +65,7 @@ function mockAnswer(db: DB, question: string): Mock {
     const stock = numAfter(q, /ton kho/);
     const input = { year, ar_days: ar && ar <= 120 ? ar : 30, stock_days: stock && stock <= 120 ? stock : 30, ap_days: 30 };
     const c = use<{ start: string; need_ty: number; trough_week: number; first_cash_in_week: number; steady_wc: { months: number; ty: number; model_months: number; model_ty: number }; vs_default_terms_ty: number; funding_ty: { pilot_wc: number; credit_line: number }; inventory: { cans: number; cans_with_evidence: number; value_with_evidence_ty: number; cover_days: number } }>("cash_plan", input);
-    const fit = c.need_ty <= c.funding_ty.credit_line ? `nằm trong hạn mức tín dụng dự phòng ${vnd(c.funding_ty.credit_line)} tỷ` : `vượt hạn mức dự phòng ${vnd(c.funding_ty.credit_line)} tỷ khoảng ${vnd(c.need_ty - c.funding_ty.credit_line, 1)} tỷ – cần dòng tiền hoạt động hoặc vốn chủ bù`;
+    const fit = c.need_ty <= c.funding_ty.credit_line ? `nằm trong hạn mức tín dụng ${vnd(c.funding_ty.credit_line)} tỷ` : `vượt hạn mức tín dụng ${vnd(c.funding_ty.credit_line)} tỷ khoảng ${vnd(c.need_ty - c.funding_ty.credit_line, 1)} tỷ – cần dòng tiền hoạt động hoặc vốn chủ bù`;
     return {
       calls,
       text: `**Năm ${year} cần ứng thêm khoảng ${vnd(c.need_ty, 1)} tỷ tiền mặt, thấp nhất ở tuần ${c.trough_week}; ${fit}.**\n` +
@@ -95,7 +95,7 @@ function mockAnswer(db: DB, question: string): Mock {
       text: `**${head}: NPV ${vnd(r.npv_ty, 1)} tỷ** (kế hoạch ${vnd(r.plan.npv_ty, 1)} tỷ).\n` +
         `- Giả định chạy: giá ${vnd(input.price)} đ/kg; xơ thô tự làm ${vnd(input.raw_self)} đ/kg; hao hụt ${pct(input.loss)}; công suất ${pct(input.util_mult, 0)} kế hoạch.\n` +
         `- IRR ${r.irr === null ? "không xác định" : pct(r.irr, 0)} (kế hoạch ${pct(r.plan.irr, 0)}); hoàn vốn ${r.payback_years === null ? "quá 5 năm" : vnd(r.payback_years, 1) + " năm"}.\n` +
-        `- Lãi gộp 2030: ${vnd(r.gross_margin_2030_per_kg)} đ/kg (kế hoạch 84.860).\n` +
+        `- Số dư đảm phí 2030: ${vnd(r.gross_margin_2030_per_kg)} đ/kg (kế hoạch 84.860).\n` +
         `- Ngưỡng an toàn từng biến: giá 304.400; xơ thô 217.500; công suất 48%.\n\nNguồn: mô hình tài chính 5 năm (NPV @12%, không tính giá trị cuối kỳ).`,
     };
   }
@@ -164,7 +164,7 @@ function mockAnswer(db: DB, question: string): Mock {
     return {
       calls,
       text: `**Còn thiếu ${f.gap.contracts} hợp đồng khung và ${vnd(f.gap.t)} t/năm để đạt điều kiện (1) giải ngân đợt 2.**\n` +
-        `- Phễu: ${f.samples}/20 mẫu đã gửi → ${f.trials}/8 chạy thử (${f.trialPass} đạt) → ${f.contracts}/3 hợp đồng, ${vnd(f.contractT)} t/năm.\n` +
+        `- Phễu: ${f.samples}/20 mẫu đã gửi → ${f.trials}/8 chạy thử (${f.trialPass} đạt) → ${f.contracts}/5 hợp đồng, ${vnd(f.contractT)} t/năm.\n` +
         s.priorities.map((p, i) => `- Ưu tiên ${i + 1}: **${p.name}** (${p.stage}, ~${p.est_t_per_year} t/năm) – ${p.action}. Giá khuyến nghị ${vnd(p.recommended_price)} đ/kg.`).join("\n") +
         `\n- Mở màn Bán hàng AI để soạn thư chào giá; giám đốc kinh doanh duyệt trước khi gửi.\n\nNguồn: phễu bán hàng (khách tiềm năng giả định, mô phỏng); thuyết minh 3.6–3.7.`,
     };
@@ -199,14 +199,14 @@ function mockAnswer(db: DB, question: string): Mock {
     };
   }
 
-  // 8. Lãi gộp / tổng quan (mặc định)
+  // 8. Số dư đảm phí / tổng quan (mặc định)
   const k = use<{ gross_margin_per_kg: number; gross_margin_pct: number; price: number; raw_self: number; self_share: number; loss: number; power_cost_per_kg: number; volume_share_of_plan: number; alerts: { level: string; branch: string; message: string }[] }>("kpi_summary", { week_from: 1, week_to: 8 });
   const late = use<{ gross_margin_per_kg: number; raw_self: number; alerts: { message: string }[] }>("kpi_summary", { week_from: 7, week_to: 8 });
   const open = use<unknown[]>("list_alerts", { only_open: true });
   const delta = late.gross_margin_per_kg - k.gross_margin_per_kg;
   return {
     calls,
-    text: `**Lãi gộp 8 tuần ${vnd(k.gross_margin_per_kg)} đ/kg (${pct(k.gross_margin_pct)}), khớp kế hoạch 84.860; 2 tuần gần nhất ${delta < 0 ? "giảm" : "tăng"} còn ${vnd(late.gross_margin_per_kg)} đ/kg.**\n` +
+    text: `**Số dư đảm phí 8 tuần ${vnd(k.gross_margin_per_kg)} đ/kg (${pct(k.gross_margin_pct)}), khớp kế hoạch 84.860; 2 tuần gần nhất ${delta < 0 ? "giảm" : "tăng"} còn ${vnd(late.gross_margin_per_kg)} đ/kg.**\n` +
       `- Nguyên nhân chính: xơ thô tự làm tuần 7–8 là ${vnd(late.raw_self)} đ/kg (8 tuần: ${vnd(k.raw_self)}).\n` +
       `- Hao hụt ${pct(k.loss)}; điện ${vnd(k.power_cost_per_kg)} đ/kg (định mức 5.021); sản lượng ${pct(k.volume_share_of_plan, 0)} kế hoạch.\n` +
       `- ${open.length} cảnh báo chưa xử lý${k.alerts.length ? `; nhánh vượt ngưỡng: ${k.alerts.map((a) => a.branch).join(", ")}` : ""}.\n` +

@@ -9,10 +9,11 @@
 
 - **Cuộc thi:** IP Open Connect 2026 – "Khởi nghiệp đổi mới sáng tạo" (Cục SHTT – Bộ KH&CN và Cục KHCN&TT – Bộ GD&ĐT).
 - **Hạn nộp hồ sơ sơ khảo: hết 10/12/2026.** Nộp qua email `vieniptd@gmail.com`. Bán kết + chung kết: **chiều 18/12/2026 tại ĐH Bách khoa Hà Nội**.
-- **Đề tài đã chọn:** sáng chế số 1 – *Công nghệ sản xuất xơ dứa bông hóa* của VietFiber (ThS. Trần Thị Mỹ Hải).
+- **Đề tài đã chọn:** sáng chế số 1 – *Công nghệ sản xuất xơ dứa bông hóa* của ThS. Trần Thị Mỹ Hải (tác giả, chủ đơn theo Công báo mục 75); VietFiber là đơn vị triển khai công nghệ.
 - **Dự án:** **DứaTex Hub** – doanh nghiệp nhận chuyển giao công nghệ VietFiber, **tự làm chủ xơ thô** qua mạng trạm tách xơ tại HTX (Phần 1 của sáng chế), bán **cúi ghép xơ dứa 338.000 đ/kg** cho nhà máy sợi. Ngách đầu tiên: **"xơ có hồ sơ" cho dệt kim sát da** (tất, đồ lót, khăn).
-- **Phát hiện cốt lõi (vũ khí thắng cặp bán kết):** trong phương án của tác giả, mua xơ thô 260.000 đ/kg = **81% biến phí** → lãi gộp chỉ **21.140 đ/kg (6,2%)**. Tự làm 60% xơ thô ở 170.000 đ/kg → lãi gộp **84.860 đ/kg (24,8%)**, gấp 4 lần.
-- **Gọi vốn:** **30 tỷ, 2 đợt theo mốc** – 5 tỷ thí điểm (Q1/2027, thuê VietFiber gia công) + 25 tỷ gói chuyển giao (Q4/2027, chỉ khi đạt mốc). ~40% cổ phần.
+- **Phát hiện cốt lõi (vũ khí thắng cặp bán kết):** trong phương án của tác giả, mua xơ thô 260.000 đ/kg, cộng hao hụt 46.800 = 306.800 = **95,6% biến phí** (không phải 81%: con số đó bỏ sót hao hụt) → số dư đảm phí chỉ **21.140 đ/kg (6,2%)**. Xơ thô tự làm 170.000 đ/kg: năm 2028 tự làm 50% → **74.240 đ/kg (21,7%)**; từ 2029 tự làm 60% → **84.860 đ/kg (24,8%)**, gấp 4 lần. ("Số dư đảm phí" = doanh thu − chi phí biến đổi; trước 15/12 gọi là "lãi gộp".)
+- **Gọi vốn:** **30 tỷ vốn cổ phần, 2 đợt** – 5 tỷ thí điểm (Q1/2027, thuê VietFiber gia công) + 25 tỷ gói chuyển giao (Q4/2027, chỉ khi qua đủ **5 cổng**: đầu ra ≥5 hợp đồng khung ≥250 t/năm giá ≥304.400; xơ thô ≤200k; QC; hợp đồng chuyển giao; hạn mức vốn lưu động). Cổ phần 10% sau đợt 1 → ~40% sau đợt 2 (cùng giá, định giá trước 45 tỷ – đề xuất). Riêng vận hành: hạn mức tín dụng ~9 tỷ (đề xuất; lãi vay chưa có trong mô hình).
+- **Bán kết 18/12:** kịch bản nói bản 5 + Q&A + checklist ở `video/demo/kich-ban.md`; trạng thái phiên mới nhất ở `HANDOFF.md` mục 0.
 - **Chỉ tiêu (5 năm, không giá trị cuối kỳ):** NPV@12% **33,4 tỷ**, IRR **54%**, hoàn vốn **2,9 năm**, hòa vốn ~15% công suất.
 - **Nền tảng số DứaTex OS:** 4 lớp, 17 tính năng, mỗi tính năng gắn một điểm đau trong hồ sơ VietFiber (xem §7). Đây là phần cần hoàn thiện thêm trong Claude Code.
 
@@ -22,13 +23,15 @@
 
 | Sản phẩm | Nơi lưu | Trạng thái |
 | --- | --- | --- |
-| Thuyết minh kế hoạch khởi nghiệp (bản chính) | Claude Doc: https://claude.ai/artifact/L7qGx4cd8f9wd22ujA3uZe · bản xuất: `docs/thuyet-minh.md` | Hoàn chỉnh nội dung; còn placeholder (§9) |
-| Slide thuyết trình (16 slide, có speaker notes) | Claude Slides: https://claude.ai/artifact/RwW9jsbj5muYMjtwmDbWjr · mã nguồn: `deck/` | Hoàn chỉnh; còn placeholder tên đội |
+| Thuyết minh kế hoạch khởi nghiệp (bản chính) | Claude Doc: https://claude.ai/artifact/L7qGx4cd8f9wd22ujA3uZe · bản xuất: `docs/thuyet-minh.md` | Đã nộp sơ khảo; bản 15/12 khớp kịch bản bán kết (DOCX/PDF 44 trang trong `docs/`) |
+| Slide thuyết trình (16 slide + 2 phụ lục Q&A, có speaker notes; PDF `deck/DuaTex Hub - Slide.pdf`) | Claude Slides: https://claude.ai/artifact/RwW9jsbj5muYMjtwmDbWjr · mã nguồn: `deck/` | Đồng bộ với kịch bản bán kết bản 5 (15/12) |
 | Bảng tính tài chính có công thức (125 công thức, 0 lỗi) | `data/DuaTex Hub - Bang tinh tai chinh.xlsx` | Khớp 100% với thuyết minh và slide |
 | Mô hình tài chính Python | `model/financial_model.py` (hàm `run()`), `model/build_xlsx.py` | Dùng để tái tạo xlsx và chạy độ nhạy |
 | Video giới thiệu (~2 phút, slide + quay màn hình, phụ đề) | `video/DuaTex Hub - Video gioi thieu.mp4` (`video/make_video.mjs`) | Xong; chưa có lời thoại |
 | Phim sản phẩm DứaTex OS (96 s, kiểu SaaS, có nhạc) | `video/DuaTex OS - Phim san pham v2.mp4` (bản dựng của đội, dùng để nộp); bản trước: `video/DuaTex OS - Phim san pham.mp4` (`video/film/`) | Xong – cảnh 3D dựng khối bằng Blender/Cycles; v2 thêm nhịp dựng và hiệu ứng âm thanh (10/12) |
 | Nền tảng số DứaTex OS (demo chạy được) | `platform/` (README, KICH_BAN) | 11 màn hình, 129 unit + 116 e2e test |
+| Kịch bản bán kết + video tổng duyệt | `video/demo/kich-ban.md` (bản 5; bản cũ `kich-ban-v1..v4.md`) | Kịch bản đã xong; video chưa làm (chờ giọng mẫu) |
+| Phim sản phẩm có lời MC (ElevenLabs "Đức – Clear, Calm MC") | `video/DuaTex OS - Phim san pham v3.mp4` (`video/film/vo/`) | Người dùng đã duyệt |
 | Tài liệu chiến lược (phân tích thể lệ, so sánh 4 sáng chế, góc nhìn BGK) | Claude Doc: https://claude.ai/artifact/8eQtdBPBsRJgTQAFJ1N9fN | **Lưu ý:** số tài chính trong tài liệu này là bản cũ (7 năm, IRR ~57%) – KHÔNG dùng khi nộp |
 
 **Quy tắc nhất quán:** mọi con số trong thuyết minh, slide và xlsx phải khớp với `model/financial_model.py`. Nếu đổi giả định → chạy lại model → cập nhật cả 3.
@@ -83,7 +86,7 @@ Trồng bông: 8.920 m³ nước/t (số VietFiber). CO₂ tránh được: 4.50
 
 **Định hướng thương mại hóa của tác giả:** (1) chuyển giao công nghệ + thiết bị trọn gói **25 tỷ/dự án**, 16 hạng mục máy (nhiều máy đã qua sử dụng), công suất 1,5 t/ngày, xưởng ~1.000 m², điện 3 pha 104,6 kW, 3–4 công nhân/ca, 11 lao động trực tiếp; (2) **mạng trạm sơ chế xơ thô vệ tinh** sát vùng trồng; sắp ra **máy tách xơ thô mini 30–70 kg/ca**, giá 1/10–1/15 máy Trung Quốc (máy TQ 100 kg/ca, chào 87.000 USD); (3) sản phẩm: xơ/cúi ghép giá mục tiêu **13.000 USD/t = 338.000 đ/kg**, sợi pha (Ne 10–30), vải dứa, B2C **"Tất Dứa Mộc" 78.000 đ/đôi**; (4) mở rộng đa xơ libe (tre, gai xanh, gai dầu, lanh).
 
-**Kinh tế đơn vị của tác giả (đ/kg xơ bông hóa):** giá bán 338.000 + phế phẩm 3.900 (Excel) / 4.680 (slide). Biến phí 320.760 = xơ thô 260.000 + hao hụt 46.800 (~18%) + vận chuyển 2.000 + điện 5.021 + nhân công 3.667 + vật tư 2.222 + bao bì 1.050. Định phí 544,17 tr/tháng = khấu hao 20 năm 104,17 + thuê 100 + bộ máy 40 + lãi vay 250 + khác 50. Lãi gộp 21.140–21.920 đ/kg. Slide tác giả: 324 → 432 → 540 t (2027–2029), DT 111 → 148 → 185 tỷ, hòa vốn 55,2%, hoàn vốn 5,58 năm. TAM/SAM (tác giả): xơ dệt toàn cầu 135 tr t (2026) → 160 tr t (2034); xơ dứa 108.300 t → 190.500 t; "thị trường có thể phục vụ" 11,9 t (2025), 71,5 t (2026).
+**Kinh tế đơn vị của tác giả (đ/kg xơ bông hóa):** giá bán 338.000 + phế phẩm 3.900 (Excel) / 4.680 (slide). Biến phí 320.760 = xơ thô 260.000 + hao hụt 46.800 (~18%) + vận chuyển 2.000 + điện 5.021 + nhân công 3.667 + vật tư 2.222 + bao bì 1.050. Định phí 544,17 tr/tháng = khấu hao 20 năm 104,17 + thuê 100 + bộ máy 40 + lãi vay 250 + khác 50. Số dư đảm phí 21.140–21.920 đ/kg. Slide tác giả: 324 → 432 → 540 t (2027–2029), DT 111 → 148 → 185 tỷ, hòa vốn 55,2%, hoàn vốn 5,58 năm. TAM/SAM (tác giả): xơ dệt toàn cầu 135 tr t (2026) → 160 tr t (2034); xơ dứa 108.300 t → 190.500 t; "thị trường có thể phục vụ" 11,9 t (2025), 71,5 t (2026).
 
 **6 điểm vênh trong hồ sơ tác giả (hỏi khéo, không "bắt lỗi"):**
 1. Công suất: docx/slide 45 t/tháng vs Excel 90 t/tháng (Excel cho hoàn vốn 1,75–3,6 năm; slide 5,58 năm).
@@ -92,6 +95,15 @@ Trồng bông: 8.920 m³ nước/t (số VietFiber). CO₂ tránh được: 4.50
 4. Định phí có lãi vay 250 tr/tháng nhưng phương án là gọi vốn.
 5. Khấu hao 20 năm cho máy phần lớn đã qua sử dụng.
 6. Lương bộ máy gián tiếp 40 tr/tháng – quá thấp.
+
+**Đối chiếu lại hồ sơ gốc ngày 15/12** (đã đọc Công báo, docx 7 trang, xlsx 2 sheet, 11/12 trang slide tác giả; chưa đọc lại VietFiber.pptx):
+- **Chủ đơn:** Công báo mục (75) ghi chủ đơn là cá nhân **Trần Thị Mỹ Hải**, không phải VietFiber. Mọi thỏa thuận khai thác phải có chủ đơn.
+- **95,6%:** bảng hòa vốn ghi riêng dòng "tiêu hao nguyên liệu 46.800" (= 18% × 260.000). Vì vậy xơ thô kèm hao hụt chiếm 95,6% biến phí. Tác giả gọi khoản 21.140 là "chênh lệch thu – biến phí", tức số dư đảm phí.
+- **Máy tách xơ mini 30–70 kg/ca:** docx ghi "sắp tới sẽ cho ra đời", tức **chưa có sẵn**. Cần chốt mốc giao trước Q1/2027.
+- **Gói 25 tỷ:** gồm 16 hạng mục, nhiều máy đã qua sử dụng; công suất 1,5 t/ngày. Không gồm nhà xưởng (~1.000 m², thuê ~100 tr/tháng – đã có trong định phí 1,2 tỷ/năm của đội) và vốn lưu động. **Chưa rõ có gồm lắp đặt không.**
+- **Giá trị cho khách:** cúi ghép giúp nhà máy sợi bỏ qua cung bông và chải thô (hai công đoạn khó nhất với xơ 100% dứa), giảm dừng máy vệ sinh, tránh lẫn xơ. Đây là tuyên bố của VietFiber, phải kiểm chứng qua 8 lần chạy thử.
+- **Slide kế hoạch của tác giả:** lộ trình 3 → 5 → 6 khách cho 324 → 432 → 540 t (~108 t/khách). Mua toàn bộ xơ thô thì lợi nhuận sau thuế chỉ 0,46 / 2,35 / 4,25 tỷ (2027–2029). Doanh thu/kg 342.680 (phế phẩm 4.680, khác Excel 3.900).
+- **Thị trường:** nhu cầu xơ dứa toàn cầu 108.300 t (2026), nên "0,3%" = 324 / 108.300 có nguồn. Tuy vậy, bài nói và slide đã bỏ con số này.
 
 ---
 
@@ -142,7 +154,7 @@ Trồng bông: 8.920 m³ nước/t (số VietFiber). CO₂ tránh được: 4.50
 | Lũy kế | –28,3 | –19,8 | 3,1 | 31,9 | 62,5 |
 | Số dư tiền (vốn góp 30 tỷ) | 1,7 | 10,2 | 33,1 | 61,9 | 92,5 |
 
-- NPV@12% (5 năm) 33,4 tỷ · IRR 54% · hoàn vốn 2,9 năm · lãi gộp/kg 84.860 (24,8%) · hòa vốn ~83 t/năm (15%).
+- NPV@12% (5 năm) 33,4 tỷ · IRR 54% · hoàn vốn 2,9 năm · số dư đảm phí/kg 84.860 (24,8%) · hòa vốn ~83 t/năm (15%).
 - 10 năm (2032–36 = 2031): IRR 68%, NPV 101 tỷ.
 - Đối chứng "mua 100% xơ thô" (cùng giả định): NPV5 –30,2 tỷ, IRR âm; 10 năm IRR ~5%.
 
@@ -160,7 +172,7 @@ Trồng bông: 8.920 m³ nước/t (số VietFiber). CO₂ tránh được: 4.50
 
 **Ngưỡng an toàn (NPV5 = 0):** giá bán ≥ 304.400 đ/kg · xơ thô tự làm ≤ 217.500 đ/kg · sản lượng ≥ 48% kế hoạch.
 
-**Gọi vốn:** Đợt 1 – 5 tỷ (trạm 1,5; VLĐ thí điểm 2,5; mẫu thử/kiểm định/truy xuất 0,6; pháp lý/dự phòng 0,4), điều kiện: ký với VietFiber + ≥2 HTX. Đợt 2 – 25 tỷ (gói chuyển giao), điều kiện: ≥3 hợp đồng khung ≥250 t/năm; xơ thô đo thực tế ≤200k; QC đạt. Hạn mức tín dụng VLĐ ~5 tỷ dự phòng. Nhà đầu tư ~40% cổ phần, cổ tức 40% LNST từ 2029 → ~12,5 tỷ (2029–31); MOIC 2,6–3,3x; IRR nhà đầu tư 27–35% (P/E 6–8 cuối 2031). Đề xuất (chưa hỏi tác giả): VietFiber nhận ≤10% cổ phần thay một phần giá gói.
+**Gọi vốn:** Đợt 1 – 5 tỷ (trạm 1,5; VLĐ thí điểm 2,5; mẫu thử/kiểm định/truy xuất 0,6; pháp lý/dự phòng 0,4), điều kiện: thống nhất quyền dùng công nghệ cho thí điểm với chủ đơn + VietFiber, ký ≥2 HTX. Đợt 2 – 25 tỷ (gói chuyển giao, trả theo nghiệm thu – đề xuất), điều kiện 5 cổng: ≥5 hợp đồng khung ≥250 t/năm giá ≥304,4k; xơ thô đo thực tế ≤200k; QC đạt; hợp đồng chuyển giao đã ký; hạn mức VLĐ được duyệt. Hạn mức tín dụng VLĐ ~9 tỷ (đề xuất, ngoài vốn cổ phần; đỉnh nhu cầu ~6,9 tỷ; lãi vay chưa tính). Cổ phần theo đợt cùng giá (định giá trước 45 tỷ): 10% sau đợt 1, 40% sau đợt 2. Nhà đầu tư ~40% cổ phần, doanh nghiệp chia 40% LNST từ 2029 → ~12,5 tỷ (2029–31); MOIC 2,6–3,3x; IRR nhà đầu tư 27–35% (P/E 6–8 cuối 2031). Đề xuất (chưa hỏi tác giả): VietFiber nhận ≤10% cổ phần thay một phần giá gói.
 
 ---
 
@@ -215,7 +227,7 @@ Chuỗi phả hệ: **lô lá → lô xơ thô → kiện bông hóa → thùng 
 - **M4 Trợ lý vận hành AI** – hỏi tiếng Việt/giọng nói; RAG chỉ trên SOP + sổ tay VietFiber + lịch sử sự cố, luôn dẫn nguồn; ngoài tài liệu → chuyển kỹ thuật viên, câu trả lời được bổ sung vào tài liệu.
 
 **Lớp Thị trường & chứng từ (T)**
-- **T1 Phòng chạy thử số** – vòng đời bộ mẫu (gửi → đánh giá → chạy thử → đơn nhỏ); log máy sợi khách, tỷ lệ pha, chi số, kết quả; gợi ý thông số chạy thử cho khách mới; tự sinh báo cáo. KPI: ≥6/8 chạy thử đạt (H2); mỗi khách thêm ≈ 4,6 tỷ lãi gộp/năm.
+- **T1 Phòng chạy thử số** – vòng đời bộ mẫu (gửi → đánh giá → chạy thử → đơn nhỏ); log máy sợi khách, tỷ lệ pha, chi số, kết quả; gợi ý thông số chạy thử cho khách mới; tự sinh báo cáo. KPI: ≥6/8 chạy thử đạt (H2); mỗi khách thêm ≈ 4,6 tỷ số dư đảm phí/năm.
 - **T2 CRM + trợ lý bán hàng** – phễu 20 → 8 → 3; TDS + báo giá song ngữ từ phiếu thử thật. KPI: phản hồi ≤24h; mẫu → chạy thử ≥40%.
 - **T3 Hồ sơ lô** – QR trên thùng cúi; trang công khai tối giản + bản đầy đủ có phân quyền; xuất JSON/CSV theo trường JRC đề xuất (thành phần xơ, cơ sở sản xuất…), cập nhật khi đạo luật ban hành. KPI: hồ sơ ≤24h sau giao.
 - **T4 CO₂ & nước theo lô** – từ kWh thực (M3) × hệ số lưới điện + km vận chuyển (S3) + điện trạm; công bố phương pháp; sẵn sàng thẩm định độc lập.
@@ -228,8 +240,8 @@ Chuỗi phả hệ: **lô lá → lô xơ thô → kiện bông hóa → thùng 
 - **N3 Đo sản lượng minh bạch** – từ cân + cảm biến, nhật ký chỉ thêm (append-only) → nền cho phí bản quyền theo sản lượng nếu tác giả muốn.
 - Mô hình TM đề xuất (**chưa hỏi tác giả**): VietFiber tích hợp lớp N vào gói chuyển giao; DứaTex thu phí thuê bao.
 
-**Dashboard điều hành = cây KPI của lãi gộp/kg**
-`lãi gộp/kg = giá bán + phế phẩm − giá xơ thô BQ × (1 + hao hụt) − chi phí chế biến`
+**Dashboard điều hành = cây KPI của số dư đảm phí/kg**
+`số dư đảm phí/kg = giá bán + phế phẩm − giá xơ thô BQ × (1 + hao hụt) − chi phí chế biến`
 
 | Nhánh | Nguồn | Cảnh báo |
 | --- | --- | --- |
@@ -267,7 +279,7 @@ Chi phí: ~250 tr (2027, trong khoản 0,6 tỷ đợt 1); ~300 tr/năm từ 202
 - –1 điểm % hao hụt → ~1,0 tỷ/năm (2.060 đ/kg × 486 t).
 - Tránh 1% công suất dừng máy → ~0,46 tỷ/năm.
 - –0,25 tháng VLĐ → ~2,6 tỷ tiền mặt.
-- +1 khách (~54 t/năm) → ~4,6 tỷ lãi gộp/năm.
+- +1 khách (~54 t/năm) → ~4,6 tỷ số dư đảm phí/năm.
 
 ### 7.8. Gợi ý việc làm tiếp cho nền tảng (trong Claude Code)
 - Viết **PRD** cho từng module (user story, luồng màn hình, trường dữ liệu, tiêu chí chấp nhận).
@@ -289,17 +301,41 @@ Deck (`deck/deck.json` order): cover, van-de, sang-che, phat-hien, giai-phap, sa
 
 ---
 
-## 9. Việc còn phải làm trước khi nộp (hạn 23:59 10/12)
+## 9. Việc còn lại trước bán kết 18/12 (cập nhật 15/12)
 
-- [ ] Điền **tên đội, thành viên, vai trò, liên hệ** (thuyết minh: bảng đầu + mục 13; slide cover + doi-ngu).
-- [ ] Email BTC xin **mẫu thuyết minh**; nếu có → chép nội dung sang mẫu.
-- [ ] Gọi **VietFiber** (0989 202 718): phí gia công (giả định 45.000), giá máy tách xơ mini, **chi phí xơ thô tự tách thực tế** (giả định 170.000 – quyết định toàn dự án), lượng lá/ha (giả định ~85 t), ý kiến về đề xuất cổ phần ≤10% và lớp N/thuê bao.
-- [ ] Mục 3.6: điền hoặc xóa "[số phản hồi, tỷ lệ quan tâm – điền sau]".
-- [ ] Hỏi BTC: 3 hay 4 sáng chế; cách phân 6 suất bán kết.
-- [ ] Xuất PDF thuyết minh + PDF slide; đính kèm xlsx; gửi trước 22:00 với đúng tiêu đề email.
-- [ ] (11–17/12) Lấy 1–3 LOI/email quan tâm; tập pitch 10' và 5'; chuẩn bị Q&A (10 câu hỏi BGK trong tài liệu chiến lược); làm demo/mockup DứaTex OS.
+Hồ sơ sơ khảo đã nộp. Chi tiết nằm ở `video/demo/kich-ban.md`: mục 6 là việc đội phải quyết, mục 9 là checklist.
 
-**Nếu đổi giả định:** sửa `model/financial_model.py` → `python model/build_xlsx.py` → chạy `recalc` (LibreOffice) → cập nhật bảng 6.1–6.5, mục 8–10 thuyết minh và slide `tai-chinh`, `do-nhay`, `goi-von`, `phat-hien`.
+**Bằng chứng (ưu tiên cao nhất):**
+- [ ] Gọi ít nhất một nhà máy sợi (kỹ thuật hoặc thu mua). Hỏi: tiêu chuẩn xơ đầu vào, quy trình duyệt vật liệu mới, mức giá chấp nhận.
+- [ ] Chốt vùng và HTX cụ thể cho 2 trạm thí điểm và cho 13.400 t lá năm 2028, kèm mùa vụ.
+- [ ] Hỏi VietFiber các điểm sau:
+  - mốc giao máy mini, giá máy, năng suất đã đo;
+  - gói 25 tỷ có gồm lắp đặt không;
+  - phí gia công (giả định 45.000);
+  - giá thành xơ thô tự tách thực tế (giả định 170.000).
+- [ ] Rà soát những gì đã công bố tại P4G 2025 và cuộc thi 2024 so với yêu cầu bảo hộ (rủi ro tính mới; thời hạn ân hạn theo Điều 60 Luật SHTT – hỏi luật sư).
+
+**Đội cần quyết:**
+- [ ] Các đề xuất đã ghi vào hồ sơ: ≥5 hợp đồng / ≥250 t, 5 cổng, hạn mức ~9 tỷ, 2 ca/ngày, trả 25 tỷ theo nghiệm thu, cổ phần 10% / 40% cùng giá.
+- [ ] Quyền của nhà đầu tư nếu dừng sau đợt 1.
+- [ ] Phương án nếu ngân hàng không cấp hạn mức.
+- [ ] Có tính lãi vay vào mô hình hay không.
+
+**Sân khấu:**
+- [ ] Mẫu vật lý: xơ thô, xơ bông hóa, cúi ghép.
+- [ ] Video demo dự phòng.
+- [ ] Luyện Q&A; bấm giờ thật (mục tiêu ≤9:30).
+- [ ] Video tổng duyệt: clone giọng 5 thành viên bằng VoiceStudio (cần file mẫu và lời đồng ý) → Whisper → quay demo → dựng.
+
+**Nếu đổi giả định:** chạy lần lượt:
+1. Sửa `model/financial_model.py`.
+2. `python model/build_xlsx.py`.
+3. `python deck/charts.py`.
+4. Sửa số trong `docs/thuyet-minh.md` và `deck/slides/*.html`.
+5. `bash docs/build.sh`.
+6. `node deck/export.mjs`.
+
+Hai bước dựng (5 và 6) cần `npm install --no-save docx@9 playwright@1.64.0` ở thư mục gốc. Ghi file trên Windows phải giữ LF.
 
 ---
 

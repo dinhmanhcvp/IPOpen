@@ -6,7 +6,7 @@ import { vnd, pct } from "@/lib/calc/format";
 
 type Mode = "self" | "buy";
 
-/** Thác nước lãi gộp 1 kg cúi: số lấy từ kpiTree (lib/calc/kpi.ts), giống cây KPI ở /dieu-hanh. */
+/** Thác nước số dư đảm phí 1 kg cúi: số lấy từ kpiTree (lib/calc/kpi.ts), giống cây KPI ở /dieu-hanh. */
 export function Economics({ e }: { e: JourneyData["economics"] }) {
   const [mode, setMode] = useState<Mode>("self");
   const root = useRef<HTMLDivElement>(null);
@@ -48,19 +48,19 @@ export function Economics({ e }: { e: JourneyData["economics"] }) {
           ))}
         </div>
         <div className="mt-10">
-          <div className="kicker text-mute">Lãi gộp trên 1 kg cúi</div>
+          <div className="kicker text-mute">Số dư đảm phí trên 1 kg cúi</div>
           <div className="display text-forest text-[clamp(72px,10vw,152px)] num mt-2 leading-[.85]">
             <span ref={gmRef} data-testid="econ-gm">{vnd(cur.gm)}</span><span className="text-[.32em] ml-2 align-top">đ</span>
           </div>
           <div className="mt-4 text-[17px] text-[#3E4743] max-w-md">
             {mode === "self"
-              ? <>Biên lãi gộp <b className="num">{pct(cur.pct)}</b>. Gấp <b className="num">{vnd(ratio, 1)} lần</b> phương án chỉ mua xơ thô – vì xơ thô tự tách ước {vnd(e.rawSelf)} đ/kg thay vì {vnd(e.rawBuy)} đ/kg <span className="text-mute">(giả định – cần kiểm chứng)</span>.</>
-              : <>Biên lãi gộp chỉ <b className="num">{pct(cur.pct)}</b>. Xơ thô mua ngoài {vnd(e.rawBuy)} đ/kg chiếm <b className="num">{pct(e.rawShareOfVc, 0)}</b> chi phí biến đổi trong bảng tính của tác giả – một biến động nhỏ của giá xơ thô là mất lãi.</>}
+              ? <>Tỷ lệ số dư đảm phí <b className="num">{pct(cur.pct)}</b>. Gấp <b className="num">{vnd(ratio, 1)} lần</b> phương án chỉ mua xơ thô – vì xơ thô tự tách ước {vnd(e.rawSelf)} đ/kg thay vì {vnd(e.rawBuy)} đ/kg <span className="text-mute">(giả định – cần kiểm chứng)</span>.</>
+              : <>Tỷ lệ số dư đảm phí chỉ <b className="num">{pct(cur.pct)}</b>. Xơ thô mua ngoài {vnd(e.rawBuy)} đ/kg, cộng hao hụt, chiếm <b className="num">{pct(e.rawShareOfVc, 1)}</b> chi phí biến đổi trong bảng tính của tác giả – một biến động nhỏ của giá xơ thô là mất lãi.</>}
           </div>
         </div>
       </div>
       <div>
-        <div className="relative h-[360px] border-b border-[#BDB097]" aria-label="Biểu đồ thác nước lãi gộp">
+        <div className="relative h-[360px] border-b border-[#BDB097]" aria-label="Biểu đồ thác nước số dư đảm phí">
           {[0.25, 0.5, 0.75, 1].map((g) => <div key={g} className="absolute left-0 right-0 border-t border-dashed border-[#D7CCB4]" style={{ bottom: `${g * 100}%` }} />)}
           <div className="absolute inset-0 grid grid-cols-6 gap-3 px-1">
             {bars.map((b) => (

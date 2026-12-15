@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { defaultParams, evaluateAlerts, kpiTree } from "@/lib/calc/kpi";
 import { THRESHOLDS } from "@/lib/calc/constants";
 
-describe("cây KPI lãi gộp/kg", () => {
+describe("cây KPI số dư đảm phí/kg", () => {
   it("2029–2031 ra đúng 84.860 đ/kg (24,8%)", () => {
     for (const y of [2029, 2030, 2031] as const) {
       const t = kpiTree(defaultParams(y));

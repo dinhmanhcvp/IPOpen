@@ -114,14 +114,14 @@ export function KpiDashboard({ actual }: { actual: { price: number; rawSelf: num
 
       <div className="space-y-5">
         <div className="grid grid-cols-4 gap-3">
-          <Node title={`Lãi gộp/kg · ${year}`} value={`${vnd(tree.grossMargin)} đ`} sub={`${pct(tree.grossMarginPct)} doanh thu · KH ${vnd(planGm)} đ`} lvl={gmLvl} big testid="gm" />
+          <Node title={`Số dư đảm phí/kg · ${year}`} value={`${vnd(tree.grossMargin)} đ`} sub={`${pct(tree.grossMarginPct)} doanh thu · KH ${vnd(planGm)} đ`} lvl={gmLvl} big testid="gm" />
           <Node title="NPV 5 năm (r = 12%)" value={`${ty(fin.npv)} tỷ`} sub={`Kế hoạch ${ty(base.npv)} tỷ`} lvl={fin.npv < 0 ? "alert" : "ok"} big testid="npv" />
           <Node title="IRR dự án" value={fin.irr === null ? "—" : pct(fin.irr)} sub={`Kế hoạch ${pct(base.irr!)}`} lvl={fin.irr === null || fin.irr < 0.12 ? "alert" : "ok"} big testid="irr" />
           <Node title="Hoàn vốn" value={fin.payback === null ? "> 5 năm" : `${vnd(fin.payback, 1)} năm`} sub={`Kế hoạch ${vnd(base.payback!, 1)} năm`} lvl={fin.payback === null ? "alert" : "ok"} big testid="payback" />
         </div>
 
         <div className="card">
-          <div className="label mb-3">Cây KPI: lãi gộp/kg = giá bán + phế phẩm − xơ thô × (1 + hao hụt) − chế biến</div>
+          <div className="label mb-3">Cây KPI: số dư đảm phí/kg = giá bán + phế phẩm − xơ thô × (1 + hao hụt) − chế biến</div>
           <div className="grid grid-cols-3 gap-3 items-start">
             <div className="space-y-3">
               <Node title="Doanh thu/kg" value={vnd(tree.revenue)} sub="giá bán + phế phẩm 3.900" />

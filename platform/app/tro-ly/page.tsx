@@ -8,7 +8,7 @@ import { recentInteractions } from "@/lib/ai/log";
 export const dynamic = "force-dynamic";
 
 const SUGGESTIONS = [
-  "Tình hình lãi gộp tuần này thế nào?",
+  "Tình hình số dư đảm phí tuần này thế nào?",
   "Trạm nào làm giá xơ thô tăng?",
   "Nếu giá bán 310.000 và hao hụt 20% thì NPV ra sao?",
   "Kiện nào bất thường và mất ở đâu?",

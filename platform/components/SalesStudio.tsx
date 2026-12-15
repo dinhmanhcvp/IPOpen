@@ -123,7 +123,7 @@ export function SalesStudio({ prospects, priorities, cans }: { prospects: Prospe
           </label>
         </div>
         <div className={`mt-2 chip ${check.level === "ok" ? "chip-ok" : check.level === "warn" ? "chip-warn" : "chip-alert"}`} data-testid="price-check">
-          {check.message} Lãi gộp ≈ {fmt(check.margin)} đ/kg.
+          {check.message} Số dư đảm phí ≈ {fmt(check.margin)} đ/kg.
         </div>
         {check.level === "block" && (
           <input value={override} onChange={(e) => setOverride(e.target.value)} placeholder="Lý do giám đốc duyệt giá dưới ngưỡng (≥10 ký tự)"

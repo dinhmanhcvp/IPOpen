@@ -28,7 +28,7 @@ Phiên bản nộp vòng sơ khảo · 10/12/2026
 
 > **Ba từ cần biết trước khi đọc.** *Xơ thô* là bó xơ vừa tách khỏi lá dứa, còn cứng và dính. *Bông hóa* là làm tơi bó xơ đó thành từng sợi xơ mảnh, mềm như bông để máy kéo sợi bông dùng được. *Cúi ghép* (tiếng Anh: sliver) là dải xơ đã chải thẳng, xếp song song, cuộn trong thùng – nhà máy sợi đưa thẳng vào máy kéo sợi, không phải tự chải. Đây là sản phẩm DứaTex bán.
 
-> **Kết luận trong một câu.** Sáng chế của VietFiber đã hạ chi phí chế biến xơ dứa xuống 7.714 đ/kg; nhưng trong phương án tham chiếu, xơ thô mua ngoài chiếm 81% chi phí biến đổi nên lãi gộp chỉ còn 6,2%. DứaTex Hub tự làm 60% xơ thô tại trạm hợp tác xã bằng Phần 1 của chính sáng chế, đưa lãi gộp lên 84.860 đ/kg (24,8%) – gấp 4 lần.
+> **Kết luận trong một câu.** Sáng chế của ThS. Trần Thị Mỹ Hải, do VietFiber triển khai, đã hạ chi phí chế biến xơ dứa xuống 7.714 đ/kg; nhưng trong phương án tham chiếu, xơ thô mua ngoài cùng phần hao hụt chiếm 95,6% chi phí biến đổi nên số dư đảm phí chỉ còn 6,2%. DứaTex Hub tự làm 60% xơ thô tại trạm hợp tác xã bằng Phần 1 của chính sáng chế, đưa số dư đảm phí lên 84.860 đ/kg (24,8%) – gấp 4 lần.
 
 | Chỉ tiêu | Giá trị | Ghi chú |
 | --- | --- | --- |
@@ -46,7 +46,7 @@ Phiên bản nộp vòng sơ khảo · 10/12/2026
 
 1. **Giữ giá trị ở khâu xơ thô.** Dự án triển khai cả Phần 1 (tách xơ thô từ lá) và Phần 2 (bông hóa – làm tơi xơ) của sáng chế, đúng hai hướng thương mại hóa tác giả đã nêu: chuyển giao trọn gói 25 tỷ và mạng trạm sơ chế vệ tinh [2].
 2. **"Xơ có hồ sơ" cho hàng dệt kim mặc sát người.** Mỗi lô cúi ghép có mã QR truy ngược đến hợp tác xã, kèm phiếu kiểm tra chất lượng (QC), điện năng, CO₂ và nước của chính lô đó. Đây là gói dữ liệu nhãn hàng cần khi lập hộ chiếu số sản phẩm (DPP) cho quần áo bán vào EU [19–21].
-3. **Vốn đi theo bằng chứng.** 5 tỷ đầu tiên dùng để đo giá thành xơ thô và nhu cầu thật; 25 tỷ cho nhà máy chỉ giải ngân khi đạt 3 mốc định lượng.
+3. **Vốn đi theo bằng chứng.** 5 tỷ đầu tiên dùng để đo giá thành xơ thô và nhu cầu thật; 25 tỷ cho nhà máy chỉ giải ngân khi qua đủ 5 cổng: đầu ra, giá thành, chất lượng, pháp lý, tài chính.
 
 ![Hình 1. Một ki-lô-gam xơ DứaTex qua từng khâu, từ lá đến sợi pha](figures/h01_hanh_trinh.png)
 
@@ -164,7 +164,7 @@ Mọi tài liệu của dự án ghi "đơn sáng chế đã công bố, đang t
 | Vận hành gọn: 3–4 công nhân/ca; 104,6 kW; ~1.000 m² [2], [3] | Bí quyết vận hành chuyển giao kèm đơn | Vốn và nhân sự vừa sức doanh nghiệp khởi nghiệp |
 | Uy tín đã kiểm chứng: nhà máy thực nghiệm Tây Ninh; P4G 2025 [28]; Giải Nhất toàn quốc Phụ nữ khởi nghiệp sáng tạo 2024; đoàn Bộ KH&CN kiểm tra quy trình [2] | – | Giảm rủi ro công nghệ cho khách và nhà đầu tư |
 
-**Tính sáng tạo của phương án khai thác.** Phương án tham chiếu của tác giả mua xơ thô 260.000 đ/kg về bông hóa [3]. Đội chỉ ra rằng lợi thế chi phí của sáng chế chỉ thành lợi nhuận khi làm chủ được xơ thô, khoản chiếm 81% chi phí biến đổi (260.000 / 320.760 đ/kg). Do đó dự án:
+**Tính sáng tạo của phương án khai thác.** Phương án tham chiếu của tác giả mua xơ thô 260.000 đ/kg về bông hóa [3]. Đội chỉ ra rằng lợi thế chi phí của sáng chế chỉ thành lợi nhuận khi làm chủ được xơ thô, khoản cùng phần hao hụt chiếm 95,6% chi phí biến đổi ((260.000 + 46.800) / 320.760 đ/kg, theo bảng hòa vốn của tác giả). Do đó dự án:
 
 - đưa **Phần 1** của sáng chế thành mạng trạm tách xơ vận hành cùng hợp tác xã, đúng hướng "trạm sơ chế xơ thô vệ tinh" tác giả đã nêu [2];
 - gắn **mã lô** cho từng mẻ xơ từ thửa dứa đến thùng cúi giao khách, biến dữ liệu sản xuất thành chứng từ bán hàng;
@@ -216,7 +216,7 @@ Tác giả công bố bốn hướng thương mại hóa [2], [4]. Bảng dướ
 | --- | --- | --- |
 | Chuyển giao công nghệ + thiết bị trọn gói 25 tỷ/dự án | Mua gói chuyển giao Q4/2027 bằng toàn bộ vốn đợt 2 | Doanh thu 25 tỷ; một nhà máy tham chiếu thương mại |
 | Mạng trạm sơ chế xơ thô vệ tinh; máy tách xơ mini 30–70 kg/ca | 4 → 12 máy tại 4–5 trạm HTX (2027–2029) | Khách hàng đầu tiên của dòng máy mini |
-| Bán xơ/cúi ghép cho doanh nghiệp qua bộ mẫu thử, lượng đặt tối thiểu | Sản phẩm chủ lực; phễu 20 mẫu → 8 chạy thử → ≥3 hợp đồng khung | Thị trường được mở bởi bên thứ ba |
+| Bán xơ/cúi ghép cho doanh nghiệp qua bộ mẫu thử, lượng đặt tối thiểu | Sản phẩm chủ lực; phễu 20 mẫu → 8 chạy thử → ≥5 hợp đồng khung | Thị trường được mở bởi bên thứ ba |
 | Đa loại xơ thực vật (tre, gai, gai dầu, lanh) | Chạy vào mùa ít lá dứa từ 2030 | Thêm dữ liệu vận hành cho thư viện công thức |
 
 Ba thỏa thuận cụ thể với VietFiber:
@@ -224,7 +224,7 @@ Ba thỏa thuận cụ thể với VietFiber:
 | Thỏa thuận | Nội dung | Thời điểm |
 | --- | --- | --- |
 | Hợp đồng gia công bông hóa | VietFiber gia công xơ thô của dự án tại nhà máy thực nghiệm Tây Ninh; phí 45.000 đ/kg (**giả định – chờ VietFiber báo giá**) | 2027 |
-| Hợp đồng cung cấp máy tách xơ + quyền sử dụng Phần 1 | Máy tách xơ 30–70 kg/ca do VietFiber phát triển, đặt tại trạm HTX | Từ Q1/2027 |
+| Hợp đồng cung cấp máy tách xơ + quyền sử dụng Phần 1 | Máy tách xơ 30–70 kg/ca do VietFiber phát triển (hồ sơ chuyển giao ghi máy "sắp ra đời" – cần chốt mốc giao trước Q1/2027), đặt tại trạm HTX | Từ Q1/2027 |
 | Hợp đồng chuyển giao công nghệ và thiết bị trọn gói | 16 hạng mục thiết bị, quyền sử dụng sáng chế, đào tạo, kiểm tra chất lượng (QC), tư vấn kéo sợi; 25 tỷ đồng | Q4/2027, khi đạt mốc |
 
 Đội đề xuất thêm phương án VietFiber nhận tối đa 10% cổ phần thay một phần giá gói, để gắn lợi ích dài hạn (**đề xuất, cần thống nhất với tác giả**).
@@ -237,11 +237,11 @@ Ba thỏa thuận cụ thể với VietFiber:
 | Xơ thô bình quân | 260.000 | 206.000 (0,4 × 260.000 + 0,6 × 170.000) |
 | Hao hụt 18% (cần 1,18 kg xơ thô cho 1 kg thành phẩm) | 46.800 | 37.080 |
 | Chế biến tại nhà máy | 13.960 | 13.960 |
-| **Lãi gộp** | **21.140 (6,2%)** | **84.860 (24,8%)** |
+| **Số dư đảm phí** | **21.140 (6,2%)** | **84.860 (24,8%)** |
 
 *Nguồn: bảng tính hòa vốn VietFiber [3]; mô hình tài chính của đội.*
 
-![Hình 4. Lãi gộp trên 1 kg xơ: phương án tham chiếu và DứaTex Hub](figures/h03_kinh_te_don_vi.png)
+![Hình 4. Số dư đảm phí trên 1 kg xơ: phương án tham chiếu và DứaTex Hub](figures/h03_kinh_te_don_vi.png)
 
 *Nguồn: bảng tính hòa vốn VietFiber [3] (chi phí biến đổi 320.760 đ/kg); mô hình tài chính của đội.*
 
@@ -298,7 +298,7 @@ Sàn giao dịch carbon trong nước vận hành thí điểm từ 29/06/2026, 
 
 *Nguồn: hồ sơ VietFiber, mục III [2]; kế hoạch sản lượng của đội.*
 
-**Đọc bảng này thế nào.** Kế hoạch 2028 (324 t) lớn hơn "thị trường có thể phục vụ" 2026 của tác giả (71,5 t). Đội không coi đây là mâu thuẫn cần che đi. Con số 71,5 t phản ánh lượng khách đang mua xơ thành phẩm; thị trường thật sẽ chỉ mở khi có nguồn cúi ghép ổn định và hồ sơ đi kèm. Vì vậy kế hoạch không dựa vào số dự báo: nhà máy chỉ được xây khi đã có ≥3 hợp đồng khung, tổng ≥250 t/năm (giả thuyết H1, mục 3.7).
+**Đọc bảng này thế nào.** Kế hoạch 2028 (324 t) lớn hơn "thị trường có thể phục vụ" 2026 của tác giả (71,5 t). Đội không coi đây là mâu thuẫn cần che đi. Con số 71,5 t phản ánh lượng khách đang mua xơ thành phẩm; thị trường thật sẽ chỉ mở khi có nguồn cúi ghép ổn định và hồ sơ đi kèm. Vì vậy kế hoạch không dựa vào số dự báo: nhà máy chỉ được xây khi đã có ≥5 hợp đồng khung, tổng ≥250 t/năm (giả thuyết H1, mục 3.7).
 
 ### 3.2. Động lực tạo cầu
 
@@ -355,7 +355,7 @@ Hồ sơ tác giả liệt kê nhiều quy định thị trường xuất khẩu
 | Mua hàng / nhân viên phát triển đơn hàng dệt kim | Nguồn cung không đều, giá biến động, thiếu chứng từ | Giá cố định, giao đúng hạn, hồ sơ đủ | Hợp đồng khung giữ giá 6–12 tháng; tồn kho đệm; gói dữ liệu theo đơn |
 | Phát triển bền vững của nhãn hàng | Bị cáo buộc tẩy xanh | Số liệu nước, CO₂, nguồn gốc có chứng từ | Hồ sơ lô truy đến HTX; phương pháp tính công bố |
 
-**Phễu bán hàng 2027:** 20 bộ mẫu thử (cúi ghép 5–10 kg + hồ sơ kỹ thuật) → 8 nhà máy chạy thử lô 200–500 kg → ≥3 hợp đồng khung (mốc giải ngân đợt 2). Khách hàng xơ dứa thường chỉ mua khi đã tự kéo sợi thử [15], nên chu kỳ mua ước 3–6 tháng: nhận mẫu (tuần 0) → thử nội bộ (tuần 2–4) → chạy thử (tháng 2) → đơn nhỏ 1–2 t (tháng 3–4) → hợp đồng khung (tháng 4–6). Bộ mẫu phải gửi trong Q1/2027 để kịp mốc Q3/2027.
+**Phễu bán hàng 2027:** 20 bộ mẫu thử (cúi ghép 5–10 kg + hồ sơ kỹ thuật) → 8 nhà máy chạy thử lô 200–500 kg → ≥5 hợp đồng khung, tổng ≥250 t/năm (cổng đầu ra của đợt 2). Khách hàng xơ dứa thường chỉ mua khi đã tự kéo sợi thử [15], nên chu kỳ mua ước 3–6 tháng: nhận mẫu (tuần 0) → thử nội bộ (tuần 2–4) → chạy thử (tháng 2) → đơn nhỏ 1–2 t (tháng 3–4) → hợp đồng khung (tháng 4–6). Bộ mẫu phải gửi trong Q1/2027 để kịp mốc Q3/2027.
 
 ![Hình 8. Phễu bán hàng 2027 và chu kỳ mua của một nhà máy sợi](figures/i03_pheu_ban_hang.png)
 
@@ -369,7 +369,7 @@ Hồ sơ tác giả liệt kê nhiều quy định thị trường xuất khẩu
 
 | # | Giả thuyết | Phép thử | Ngưỡng đạt | Nếu không đạt |
 | --- | --- | --- | --- | --- |
-| H1 | Nhà máy sợi chấp nhận giá ≥304.400 đ/kg (ngưỡng NPV = 0) | Báo giá 338.000 cho 20 nhà máy | ≥3 hợp đồng khung hoặc thư ý định mua (LOI) ở giá ≥304.400, tổng ≥250 t/năm | Không xây nhà máy; giữ quy mô gia công |
+| H1 | Nhà máy sợi chấp nhận giá ≥304.400 đ/kg (ngưỡng NPV = 0) | Báo giá 338.000 cho 20 nhà máy | ≥5 hợp đồng khung ở giá ≥304.400, tổng ≥250 t/năm (thư ý định mua – LOI – chỉ dùng để mở chạy thử, không đủ để giải ngân) | Không xây nhà máy; giữ quy mô gia công |
 | H2 | Cúi ghép chạy được trên máy kéo sợi của khách, không phải chỉnh máy nhiều | 8 lần chạy thử tại nhà máy khách | ≥6/8 lô đạt chỉ tiêu sợi của khách | Cùng VietFiber chỉnh thông số bông hóa, thử lại |
 | H3 | Giá thành xơ thô tự làm ≤200.000 đ/kg | Đo 6 tháng tại 2 trạm qua DứaTex OS | Trung bình 3 tháng cuối ≤200.000 | Giảm tỷ lệ tự làm; đàm phán mua dài hạn |
 | H4 | Vải pha 20–30% dứa có hoạt tính kháng khuẩn | Phòng thí nghiệm công nhận, trước và sau giặt | Đạt mức hoạt tính theo phương pháp thử đã chọn | Bỏ tuyên bố kháng khuẩn; giữ định vị "xơ có hồ sơ" |
@@ -403,7 +403,7 @@ Trước vòng bán kết (18/12/2026), đội khảo sát nhanh một số nhà
 
 | Giai đoạn | Thời gian | Mục tiêu | Sản lượng | Mốc chuyển giai đoạn |
 | --- | --- | --- | --- | --- |
-| GĐ1 – Chứng minh | 2027 | Thuê VietFiber gia công; 2 trạm, 4 máy; 20 bộ mẫu | 96 t (8 t/tháng) | ≥3 hợp đồng khung ≥250 t/năm; xơ thô tự làm ≤200.000 đ/kg; QC đạt chuẩn khách |
+| GĐ1 – Chứng minh | 2027 | Thuê VietFiber gia công; 2 trạm, 4 máy; 20 bộ mẫu | 96 t (8 t/tháng) | 5 cổng: ≥5 hợp đồng khung ≥250 t/năm; xơ thô tự làm ≤200.000 đ/kg; QC đạt chuẩn khách; hợp đồng chuyển giao đã ký; hạn mức vốn lưu động được duyệt |
 | GĐ2 – Xây dựng | 2028 | Nhà máy 45 t/tháng (gói chuyển giao); 8 máy | 324 t (60% công suất) | 6 khách định kỳ; dòng tiền hoạt động dương |
 | GĐ3 – Mở rộng | 2029–2031 | 60% xơ thô tự làm; 12 máy; xuất khẩu; thêm xơ tre, gai, lanh | 432 → 486 t (80–90%) | Xem xét nhà máy thứ hai bằng dòng tiền tự có |
 
@@ -413,7 +413,7 @@ Trước vòng bán kết (18/12/2026), đội khảo sát nhanh một số nhà
 
 | Lớp tài sản | Đối tượng | Cách xác lập | Thời điểm |
 | --- | --- | --- | --- |
-| 1. Quyền sử dụng sáng chế (nhận từ VietFiber) | Đơn 1-2026-06654, Phần 1 và Phần 2, kèm bí quyết | Hợp đồng chuyển giao công nghệ theo Luật Chuyển giao công nghệ 07/2017/QH14 [27], hiệu lực từ ngày ký; khi có bằng (sáng chế hoặc giải pháp hữu ích), ký hợp đồng sử dụng và đăng ký tại Cục SHTT để có giá trị với bên thứ ba (Luật SHTT, Điều 148 [26]). Hợp đồng ghi: độc quyền sử dụng trong vùng nguyên liệu; điều khoản khi đơn chuyển sang giải pháp hữu ích hoặc bị từ chối; ai nộp phí duy trì hiệu lực | Q1/2027 (máy tách xơ, gia công); Q4/2027 (trọn gói) |
+| 1. Quyền sử dụng sáng chế (thỏa thuận với chủ đơn ThS. Trần Thị Mỹ Hải và VietFiber) | Đơn 1-2026-06654, Phần 1 và Phần 2, kèm bí quyết | Hợp đồng chuyển giao công nghệ theo Luật Chuyển giao công nghệ 07/2017/QH14 [27], hiệu lực từ ngày ký; khi có bằng (sáng chế hoặc giải pháp hữu ích), ký hợp đồng sử dụng và đăng ký tại Cục SHTT để có giá trị với bên thứ ba (Luật SHTT, Điều 148 [26]). Hợp đồng ghi: độc quyền sử dụng trong vùng nguyên liệu; điều khoản khi đơn chuyển sang giải pháp hữu ích hoặc bị từ chối; ai nộp phí duy trì hiệu lực | Q1/2027, trước khi vận hành thí điểm (quyền dùng Phần 1 và gia công); Q4/2027, trước đợt 2 (trọn gói) |
 | 2. Nhãn hiệu | "DứaTex" và logo cho xơ dệt thô (nhóm 22), sợi (nhóm 23), dịch vụ phần mềm truy xuất (nhóm 42) | Nộp đơn tại Cục SHTT; mở rộng qua hệ thống Madrid khi xuất khẩu | Q1/2027; quốc tế 2029 |
 | 3. Quyền tác giả | Phần mềm DứaTex OS (ứng dụng trạm, mô hình phân cấp xơ, cổng hồ sơ lô) | Đăng ký quyền tác giả chương trình máy tính | 2027 |
 | 4. Giải pháp hữu ích và bí mật kinh doanh | Cải tiến kỹ thuật tại trạm (đồ gá cấp lá, bàn cân gắn mã lô, khuôn ép kiện xơ thô); bộ ảnh xơ thô đã gán nhãn; dữ liệu vùng nguyên liệu; công thức máy và công thức pha theo khách | Cải tiến có tính mới và áp dụng được thì nộp đơn **giải pháp hữu ích** – không cần trình độ sáng tạo, bảo hộ 10 năm [26]; còn lại bảo vệ bằng thỏa thuận bảo mật, phân quyền | Đơn giải pháp hữu ích đầu tiên dự kiến 2028, sau một năm vận hành trạm |
@@ -551,7 +551,7 @@ Trong bản demo, CO₂ của mỗi lô tính từ điện năng mô phỏng, g�
 
 #### Cây chỉ số điều hành
 
-Bảng điều hành tách một chỉ số duy nhất thành các nhánh (Hình 12): **lãi gộp/kg = giá bán + phế phẩm − giá xơ thô bình quân × (1 + hao hụt) − chi phí chế biến**. Với tham số 2030, công thức cho đúng 84.860 đ/kg.
+Bảng điều hành tách một chỉ số duy nhất thành các nhánh (Hình 12): **số dư đảm phí/kg = giá bán + phế phẩm − giá xơ thô bình quân × (1 + hao hụt) − chi phí chế biến**. Với tham số 2030, công thức cho đúng 84.860 đ/kg.
 
 | Nhánh | Dữ liệu từ | Ngưỡng cảnh báo tự động |
 | --- | --- | --- |
@@ -562,7 +562,7 @@ Bảng điều hành tách một chỉ số duy nhất thành các nhánh (Hình
 | Điện/kg | M3 | >5.021 đ/kg |
 | Sản lượng so kế hoạch | M3, T6 | <48% |
 
-![Hình 12. Cây chỉ số: lãi gộp 84.860 đ/kg tách thành từng nhánh có ngưỡng cảnh báo](figures/i07_cay_chi_so.png)
+![Hình 12. Cây chỉ số: số dư đảm phí 84.860 đ/kg tách thành từng nhánh có ngưỡng cảnh báo](figures/i07_cay_chi_so.png)
 
 *Nguồn: đội dự án tổng hợp từ mô hình tài chính (bảng tính nộp kèm), năm 2030; ngưỡng an toàn là điểm NPV 5 năm bằng 0.*
 
@@ -593,7 +593,7 @@ Nhà đầu tư nhận báo cáo hàng tháng từ cùng dữ liệu gốc. Các
 | Giảm 1 điểm % hao hụt | S4, M1, M2 | ~1,0 tỷ đ/năm |
 | Tránh 1% công suất mất do dừng máy | M3 | ~0,46 tỷ đ/năm |
 | Giảm 0,25 tháng vốn lưu động | T6 | ~2,6 tỷ đ tiền mặt giải phóng |
-| Thêm 1 khách định kỳ (~54 t/năm) | T1–T3 | ~4,6 tỷ đ lãi gộp/năm |
+| Thêm 1 khách định kỳ (~54 t/năm) | T1–T3 | ~4,6 tỷ đ số dư đảm phí/năm |
 
 ## 6. Hiệu quả tài chính
 
@@ -626,7 +626,7 @@ Nhà đầu tư nhận báo cáo hàng tháng từ cùng dữ liệu gốc. Các
 | --- | --- | --- | --- |
 | 1 | Công suất: hồ sơ ghi 1,5 t/ngày (45 t/tháng) [2], bảng tính hoàn vốn dùng 3 t/ngày (90 t/tháng) [3] | Dùng 45 t/tháng | Thận trọng; cần xác nhận với VietFiber |
 | 2 | Thị trường phục vụ 71,5 t (2026) [2] so với kế hoạch bán 324 t (2027) [4] | Năm đầu chỉ 96 t qua gia công; xây nhà máy khi có hợp đồng ≥250 t/năm | Rủi ro cầu được khóa bằng mốc giải ngân |
-| 3 | Vốn lưu động chưa nằm trong 25 tỷ (chi phí biến đổi ~8,66 tỷ/tháng ở 60% công suất) [4] | Tính 1,5 tháng chi phí biến đổi; đợt 1 có 2,5 tỷ vốn lưu động; hạn mức tín dụng dự phòng ~5 tỷ | Dòng tiền thực tế hơn |
+| 3 | Vốn lưu động chưa nằm trong 25 tỷ (chi phí biến đổi ~8,66 tỷ/tháng ở 60% công suất) [4] | Tính 1,5 tháng chi phí biến đổi; đợt 1 có 2,5 tỷ vốn lưu động; hạn mức tín dụng ~9 tỷ (đề xuất; đỉnh nhu cầu ~6,9 tỷ, đệm >2 tỷ) | Dòng tiền thực tế hơn |
 | 4 | Định phí có lãi vay 250 triệu/tháng [3] trong khi phương án là gọi vốn | Bỏ lãi vay; vốn chủ sở hữu | Định phí phản ánh đúng cơ cấu vốn |
 | 5 | Khấu hao 20 năm cho máy phần lớn đã qua sử dụng [3] | Khấu hao 10 năm | Lợi nhuận kế toán thận trọng hơn |
 | 6 | Lương bộ máy gián tiếp 40 triệu/tháng [3] | 1,44 tỷ/năm (120 triệu/tháng) | Đủ cho CEO, CFO, bán hàng, QC |
@@ -638,7 +638,7 @@ Nhà đầu tư nhận báo cáo hàng tháng từ cùng dữ liệu gốc. Các
 | Sản lượng (t) | 96 | 324 | 432 | 486 | 486 |
 | Doanh thu | 32,8 | 110,8 | 147,7 | 166,2 | 166,2 |
 | Chi phí biến đổi | 28,9 | 86,7 | 111,0 | 124,9 | 124,9 |
-| Lãi gộp | 4,0 | 24,1 | 36,7 | 41,2 | 41,2 |
+| Số dư đảm phí | 4,0 | 24,1 | 36,7 | 41,2 | 41,2 |
 | Chi phí cố định bằng tiền | 1,8 | 3,8 | 3,8 | 3,8 | 3,8 |
 | Lợi nhuận trước khấu hao (EBITDA) | 2,2 | 20,2 | 32,8 | 37,4 | 37,4 |
 | Khấu hao | 0,3 | 3,0 | 3,2 | 3,2 | 3,2 |
@@ -649,7 +649,7 @@ Nhà đầu tư nhận báo cáo hàng tháng từ cùng dữ liệu gốc. Các
 
 *Nguồn: mô hình tài chính của đội (bảng tính nộp kèm).*
 
-![Hình 13. Doanh thu, lãi gộp và lợi nhuận sau thuế 2027–2031](figures/h06_ket_qua_kinh_doanh.png)
+![Hình 13. Doanh thu, số dư đảm phí và lợi nhuận sau thuế 2027–2031](figures/h06_ket_qua_kinh_doanh.png)
 
 *Nguồn: mô hình tài chính của đội.*
 
@@ -676,7 +676,7 @@ Nhà đầu tư nhận báo cáo hàng tháng từ cùng dữ liệu gốc. Các
 | NPV @12% (5 năm) | **33,4 tỷ** | –30,2 tỷ |
 | IRR (5 năm) | **54%** | âm |
 | Thời gian hoàn vốn | **2,9 năm** | Không hoàn vốn trong 5 năm |
-| Lãi gộp/kg khi ổn định | 84.860 đ (24,8%) | 21.140 đ (6,2%) |
+| Số dư đảm phí/kg khi ổn định | 84.860 đ (24,8%) | 21.140 đ (6,2%) |
 | Điểm hòa vốn (chi phí cố định 7,04 tỷ/năm, gồm khấu hao) | ~83 t/năm (~15% công suất) | ~333 t/năm (~62%); tác giả tính 55–57% với chi phí cố định của tác giả [3], [4] |
 | Vòng đời 10 năm (2027–2036, tham khảo) | IRR 68%, NPV 101 tỷ | IRR ~5% |
 
@@ -749,13 +749,13 @@ Nhà đầu tư nhận báo cáo hàng tháng từ cùng dữ liệu gốc. Các
 
 ## 1. Nhu cầu vốn
 
-**Kết luận:** DứaTex Hub gọi 30 tỷ đồng vốn cổ phần, chia 2 đợt theo mốc, đổi lấy khoảng 40% cổ phần sau hai đợt. Rủi ro tối đa của nhà đầu tư trước khi mô hình được chứng minh là 5 tỷ.
+**Kết luận:** DứaTex Hub gọi 30 tỷ đồng vốn cổ phần, chia 2 đợt theo mốc, đổi lấy khoảng 40% cổ phần sau hai đợt. Trước khi mô hình được chứng minh, vốn giải ngân được giới hạn ở 5 tỷ. Hạn mức tín dụng vốn lưu động là khoản riêng, không thuộc 30 tỷ.
 
 | Đợt | Thời điểm | Số vốn | Mục đích | Điều kiện giải ngân |
 | --- | --- | --- | --- | --- |
-| 1 – Thí điểm | Q1/2027 | 5 tỷ | Chứng minh chi phí xơ thô và nhu cầu thị trường với 96 t qua gia công | Ký thỏa thuận với VietFiber và ≥2 HTX |
-| 2 – Nhà máy | Q4/2027 | 25 tỷ | Gói chuyển giao công nghệ + thiết bị nhà máy 45 t/tháng | (1) ≥3 hợp đồng khung, tổng ≥250 t/năm; (2) giá thành xơ thô đo thực tế ≤200.000 đ/kg; (3) cúi ghép đạt chuẩn chất lượng của khách |
-| Dự phòng | Từ 2028 | Hạn mức tín dụng ~5 tỷ | Vốn lưu động theo mùa vụ | Bảo đảm bằng hàng tồn kho, khoản phải thu |
+| 1 – Thí điểm | Q1/2027 | 5 tỷ | Chứng minh chi phí xơ thô và nhu cầu thị trường với 96 t qua gia công | Thống nhất bằng văn bản quyền sử dụng công nghệ cho thí điểm với chủ đơn và VietFiber; ký với ≥2 HTX |
+| 2 – Nhà máy | Q4/2027 | 25 tỷ | Gói chuyển giao công nghệ + thiết bị nhà máy 45 t/tháng (16 hạng mục, nhiều máy đã qua sử dụng hoặc làm mới [2]); thanh toán theo tiến độ bàn giao và nghiệm thu công suất (đề xuất, cần thống nhất với tác giả) | 5 cổng: (1) đầu ra: ≥5 hợp đồng khung, tổng ≥250 t/năm, giá ≥304.400 đ/kg; (2) giá thành: xơ thô đo thực tế ≤200.000 đ/kg qua nhiều lô; (3) chất lượng: cúi ghép đạt chuẩn trên dây chuyền khách; (4) pháp lý: hợp đồng chuyển giao toàn phần đã ký; (5) tài chính: ngân hàng chấp thuận hạn mức vốn lưu động |
+| Vận hành (ngoài vốn cổ phần) | Từ 2028 | Hạn mức tín dụng ~9 tỷ (đề xuất) | Vốn lưu động theo mùa vụ; đỉnh nhu cầu ~6,9 tỷ, đệm >2 tỷ | Ngân hàng chấp thuận trước đợt 2 (cổng 5). Tài sản bảo đảm dự kiến: hàng tồn kho, khoản phải thu – chưa có ngân hàng xác nhận. Lãi vay chưa tính trong mô hình |
 
 **Phù hợp định hướng của tác giả:** toàn bộ đợt 2 dùng mua gói chuyển giao 25 tỷ của VietFiber; đợt 1 phát triển mạng trạm xơ thô vệ tinh mà tác giả đã đề xuất [2].
 
@@ -778,14 +778,16 @@ Trạm bổ sung (1 tỷ năm 2028, 1 tỷ năm 2029) và vốn lưu động tă
 
 ## 3. Hiệu quả đầu tư
 
-| Chỉ tiêu | Cấp dự án | Cấp nhà đầu tư (40% cổ phần; cổ tức 40% lợi nhuận sau thuế từ 2029) |
+| Chỉ tiêu | Cấp dự án | Cấp nhà đầu tư (40% cổ phần; doanh nghiệp chia 40% lợi nhuận sau thuế từ 2029, nhà đầu tư nhận theo tỷ lệ sở hữu ≈ 16% lợi nhuận) |
 | --- | --- | --- |
 | Tổng vốn | 30 tỷ | 30 tỷ |
 | Lợi nhuận sau thuế lũy kế 2027–2031 | 93,8 tỷ | – |
-| Hoàn vốn | 2,9 năm | Cổ tức 2029–2031: ~12,5 tỷ |
+| Hoàn vốn | 2,9 năm | Cổ tức 2029–2031: ~12,5 tỷ (40% × 40% × 78,4 tỷ lợi nhuận) |
 | NPV @12% (5 năm) | 33,4 tỷ | – |
 | IRR | 54% (5 năm); 68% (10 năm) | ~27% (định giá bằng 6 lần lợi nhuận – P/E 6 – cuối 2031); ~35% (P/E 8) |
 | Bội số vốn (MOIC) đến cuối 2031 | – | ~2,6 lần (P/E 6) – 3,3 lần (P/E 8) |
+
+**Cổ phần theo đợt (đề xuất đàm phán):** hai đợt cùng một giá, định giá trước đầu tư 45 tỷ. Sau đợt 1 nhà đầu tư giữ 5 / 50 = 10%; sau đợt 2 giữ 30 / 75 = 40%. Nếu dừng sau đợt 1, nhà đầu tư giữ 10%; các quyền khác do hai bên thống nhất trong thỏa thuận cổ đông. Bội số vốn là kịch bản, không phải cam kết.
 
 **Phương án thoái vốn:** nhóm sáng lập mua lại theo giá trị sổ sách có điều chỉnh sau 2031; chuyển nhượng cho nhà đầu tư chiến lược ngành dệt may; hoặc gọi vốn vòng sau cho nhà máy thứ hai.
 
@@ -808,7 +810,7 @@ Ba đối tác chính đều có lợi ích riêng từ dự án: VietFiber có 
 
 **Năm lý do đầu tư:**
 
-1. **Cùng một sáng chế, lãi gộp gấp 4 lần.** Đội đã chỉ ra nơi tạo giá trị trong chuỗi là xơ thô, và dùng chính Phần 1 của sáng chế để giữ giá trị đó.
+1. **Cùng một sáng chế, số dư đảm phí gấp 4 lần.** Đội đã chỉ ra nơi tạo giá trị trong chuỗi là xơ thô, và dùng chính Phần 1 của sáng chế để giữ giá trị đó.
 2. **Thị trường có hạn chót.** Chỉ thị (EU) 2024/825 đã áp dụng; đạo luật ESPR cho dệt may dự kiến Q4/2027. Ngành dệt may ~46 tỷ USD xuất khẩu cần nguyên liệu có chứng từ.
 3. **Vốn được bảo vệ bằng thiết kế.** 5 tỷ đầu tiên mua thông tin. 25 tỷ sau chỉ giải ngân khi có hợp đồng và giá thành thực tế.
 4. **Tác động đo được theo từng lô.** Không đốt ~24.100 t lá/năm; 0 m³ nước chế biến; thu nhập ~7,2 tỷ/năm cho người trồng.
@@ -819,12 +821,12 @@ Ba đối tác chính đều có lợi ích riêng từ dự án: VietFiber có 
 | Câu hỏi | Trả lời ngắn | Xem |
 | --- | --- | --- |
 | Giá xơ thô 170.000 đ/kg lấy ở đâu? | Ước tính từ dưới lên ~70.000; dùng 170.000 để dự phòng; đo thực tế 6 tháng, mốc giải ngân ≤200.000; ngưỡng an toàn 217.500 | II.5.3, II.6.6 |
-| Có ai mua 324 t khi thị trường phục vụ chỉ 71,5 t? | Chưa xây nhà máy cho đến khi có ≥3 hợp đồng khung ≥250 t/năm; năm đầu chỉ 96 t qua gia công | II.3.1, III.1 |
+| Có ai mua 324 t khi thị trường phục vụ chỉ 71,5 t? | Chưa xây nhà máy cho đến khi có ≥5 hợp đồng khung ≥250 t/năm; năm đầu chỉ 96 t qua gia công | II.3.1, III.1 |
 | Đơn chưa cấp bằng thì quyền khai thác có vững? | Hợp đồng chuyển giao gồm bí quyết, đào tạo, hỗ trợ kỹ thuật; khi có bằng thì đăng ký hợp đồng sử dụng sáng chế | II.1.1, II.4.4 |
 | Vì sao VietFiber không tự làm trạm xơ thô? | Tác giả tập trung bán công nghệ và đã nêu hướng trạm vệ tinh; DứaTex là khách mua máy mini và gói 25 tỷ | II.2.2 |
 | Máy đã qua sử dụng có an toàn? | Khấu hao 10 năm; bảo hành, phụ tùng trong hợp đồng; cảm biến giám sát máy | II.5.4, II.7.2 |
 | Nếu giá bán giảm 10%? | NPV ≈ 0, IRR 12%, vẫn hoàn vốn 4,3 năm | II.6.6 |
-| Vốn lưu động có đủ? | 1,5 tháng chi phí biến đổi; cọc 30%; hạn mức ~5 tỷ dự phòng; số dư tiền không âm | II.6.4 |
+| Vốn lưu động có đủ? | 1,5 tháng chi phí biến đổi; cọc 30%; hạn mức ~9 tỷ (đề xuất) cho đỉnh ~6,9 tỷ; số dư tiền không âm | II.6.4 |
 | "Xơ có DPP" có đúng không? | Không. Xơ là sản phẩm trung gian, nằm ngoài phạm vi hộ chiếu số sản phẩm (DPP) theo nghiên cứu JRC; DứaTex cung cấp gói dữ liệu lô cho DPP của nhãn hàng | II.2.5 |
 | Lợi thế gì khi đối thủ mua cùng gói chuyển giao? | Mạng HTX và vùng nguyên liệu; dữ liệu lô; bộ ảnh xơ có nhãn; công thức máy – đều là bí mật kinh doanh | II.4.4, II.5.6 |
 | Nhà đầu tư thoát vốn thế nào? | Mua lại bởi sáng lập; bán cho nhà đầu tư chiến lược dệt may; gọi vốn vòng sau | III.3 |
@@ -956,7 +958,7 @@ Ba đối tác chính đều có lợi ích riêng từ dự án: VietFiber có 
 | B2B | Bán cho doanh nghiệp, không bán lẻ cho người tiêu dùng. |
 | Hợp đồng khung | Hợp đồng năm cố định giá và sản lượng dự kiến; giao theo từng đơn nhỏ. |
 | LOI (thư ý định mua) | Văn bản khách hàng cam kết ý định mua, chưa ràng buộc như hợp đồng. |
-| Lãi gộp | Doanh thu trừ chi phí biến đổi (xơ thô, hao hụt, chế biến), tính trên 1 kg cúi ghép. |
+| Số dư đảm phí | Doanh thu trừ chi phí biến đổi (xơ thô, hao hụt, chế biến), tính trên 1 kg cúi ghép. |
 | Chi phí biến đổi, chi phí cố định | Biến đổi: tăng theo sản lượng (xơ thô, điện). Cố định: phải trả dù sản xuất ít hay nhiều (lương quản lý, thuê đất). |
 | Vốn lưu động | Tiền nằm trong tồn kho và công nợ khách hàng để duy trì sản xuất. |
 | Lợi nhuận trước khấu hao (EBITDA) | Lợi nhuận trước lãi vay, thuế và khấu hao; gần với tiền mặt hoạt động tạo ra. |
@@ -973,7 +975,7 @@ Ba đối tác chính đều có lợi ích riêng từ dự án: VietFiber có 
 
 ## Phụ lục F. Cam kết của đội thi
 
-Đội thi cam kết các nội dung trong thuyết minh là trung thực, có căn cứ và được xây dựng độc lập trên cơ sở thông tin sáng chế do Ban Tổ chức cung cấp. Đội tôn trọng quyền sở hữu trí tuệ của tác giả và chủ đơn. Mọi việc khai thác sáng chế chỉ thực hiện khi có thỏa thuận bằng văn bản với VietFiber. Số liệu do đội giả định được ghi rõ nguồn và sẽ kiểm chứng trong giai đoạn thí điểm.
+Đội thi cam kết các nội dung trong thuyết minh là trung thực, có căn cứ và được xây dựng độc lập trên cơ sở thông tin sáng chế do Ban Tổ chức cung cấp. Đội tôn trọng quyền sở hữu trí tuệ của tác giả và chủ đơn. Mọi việc khai thác sáng chế chỉ thực hiện khi có thỏa thuận bằng văn bản với chủ đơn và VietFiber. Số liệu do đội giả định được ghi rõ nguồn và sẽ kiểm chứng trong giai đoạn thí điểm.
 
 Hà Nội, ngày 10 tháng 12 năm 2026
 

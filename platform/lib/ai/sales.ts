@@ -6,7 +6,7 @@ import type { DB } from "../db/client";
 import { PRICE, THRESHOLDS, WASTE_REVENUE, PROCESSING, RAW_BUY, RAW_SELF, LOSS } from "../calc/constants";
 import { kpiTree } from "../calc/kpi";
 
-export const FUNNEL_GOAL = { samples: 20, trials: 8, contracts: 3, contractT: 250 } as const; // thuyết minh 3.6–3.7
+export const FUNNEL_GOAL = { samples: 20, trials: 8, contracts: 5, contractT: 250 } as const; // thuyết minh 3.6–3.7
 export const FOLLOW_UP_DAYS = 21; // hành trình mua: thử nội bộ tuần 2–4 → quá 21 ngày chưa phản hồi thì gọi lại
 
 export type Stage = "sample" | "positive" | "negative" | "trial_pass" | "trial_fail" | "small_order" | "offer" | "contract" | "lost";
@@ -54,7 +54,7 @@ export function nextAction(stage: Stage, daysSince: number, p: { est: number; la
     case "trial_fail":
       return { title: "Cùng VietFiber chỉnh thông số, đề nghị chạy thử lại", why: `Lỗi lô thử: ${p.lastNote ?? "chưa ghi"}. Theo H2: chỉnh thông số bông hóa rồi thử lại.`, channel: "engineering", urgent: true, draftable: true };
     case "small_order":
-      return { title: "Gửi chào giá hợp đồng khung 6–12 tháng", why: "Đã giao đơn nhỏ. Đây là ứng viên gần nhất cho mốc 3 hợp đồng khung.", channel: "offer", urgent: true, draftable: true };
+      return { title: "Gửi chào giá hợp đồng khung 6–12 tháng", why: "Đã giao đơn nhỏ. Đây là ứng viên gần nhất cho mốc 5 hợp đồng khung.", channel: "offer", urgent: true, draftable: true };
     case "offer":
       return { title: "Chốt hợp đồng khung", why: `Chào giá đã gửi ${daysSince} ngày. ${p.lastNote ?? ""}`.trim(), channel: "call", urgent: true, draftable: true };
     case "contract":
@@ -122,7 +122,7 @@ export function recommendPrice(tPerYear: number) {
   return Math.max(PRICE_POLICY.floor, raw);
 }
 
-/** Lãi gộp/kg ở một mức giá, các tham số khác theo kế hoạch 2030. */
+/** Số dư đảm phí/kg ở một mức giá, các tham số khác theo kế hoạch 2030. */
 export function marginAt(price: number) {
   const t = kpiTree({ price, waste: WASTE_REVENUE, rawBuy: RAW_BUY, rawSelf: RAW_SELF, selfShare: 0.6, loss: LOSS, processing: PROCESSING });
   return { grossMargin: t.grossMargin, grossMarginPct: t.grossMarginPct };

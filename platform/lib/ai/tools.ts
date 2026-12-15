@@ -31,7 +31,7 @@ const def = <S extends z.ZodType>(t: ToolDef<S>) => t as unknown as ToolDef;
 export const TOOLS: ToolDef[] = [
   def({
     name: "kpi_summary", label: "Cây KPI từ dữ liệu vận hành",
-    description: "Lãi gộp/kg thực tế và từng nhánh (giá bán, giá xơ thô tự làm/mua, tỷ lệ tự làm, hao hụt, điện/kg, sản lượng so kế hoạch) trong khoảng tuần, kèm các cảnh báo vượt ngưỡng. Dùng cho câu hỏi về lãi, chi phí, hiệu quả vận hành.",
+    description: "Số dư đảm phí/kg thực tế và từng nhánh (giá bán, giá xơ thô tự làm/mua, tỷ lệ tự làm, hao hụt, điện/kg, sản lượng so kế hoạch) trong khoảng tuần, kèm các cảnh báo vượt ngưỡng. Dùng cho câu hỏi về lãi, chi phí, hiệu quả vận hành.",
     schema: z.object({ week_from: z.number().int().min(1).max(8).default(1).describe("Tuần bắt đầu, 1–8 (mặc định 1)"), week_to: z.number().int().min(1).max(8).default(8).describe("Tuần kết thúc, 1–8 (mặc định 8)") }),
     run: (db, { week_from, week_to }) => {
       const k = actualKpi(db, [Math.min(week_from, week_to), Math.max(week_from, week_to)]);
@@ -101,7 +101,7 @@ export const TOOLS: ToolDef[] = [
   }),
   def({
     name: "sensitivity", label: "Độ nhạy NPV/IRR",
-    description: "Chạy lại mô hình tài chính 5 năm với giả định khác (giá bán, giá xơ thô tự làm, hao hụt, hệ số công suất, hệ số tỷ lệ tự làm). Trả NPV, IRR, hoàn vốn và lãi gộp/kg 2030.",
+    description: "Chạy lại mô hình tài chính 5 năm với giả định khác (giá bán, giá xơ thô tự làm, hao hụt, hệ số công suất, hệ số tỷ lệ tự làm). Trả NPV, IRR, hoàn vốn và số dư đảm phí/kg 2030.",
     schema: z.object({
       price: z.number().min(200_000).max(450_000).default(338_000).describe("Giá bán đ/kg, kế hoạch 338000"),
       raw_self: z.number().min(100_000).max(300_000).default(170_000).describe("Giá thành xơ thô tự làm đ/kg, kế hoạch 170000"),
@@ -167,7 +167,7 @@ export const TOOLS: ToolDef[] = [
   }),
   def({
     name: "sales_pipeline", label: "Phễu bán hàng và việc ưu tiên",
-    description: "Phễu bán hàng so mục tiêu 20 mẫu → 8 chạy thử → 3 hợp đồng khung (≥250 t/năm), khoảng cách tới mốc giải ngân và danh sách việc nên làm tiếp theo thứ tự ưu tiên. Khách là giả định (mô phỏng).",
+    description: "Phễu bán hàng so mục tiêu 20 mẫu → 8 chạy thử → 5 hợp đồng khung (≥250 t/năm), khoảng cách tới mốc giải ngân và danh sách việc nên làm tiếp theo thứ tự ưu tiên. Khách là giả định (mô phỏng).",
     schema: z.object({ top: z.number().int().min(1).max(20).default(5).describe("Số việc ưu tiên cần lấy") }),
     run: (db, { top }) => ({
       funnel: funnel(db),
@@ -178,7 +178,7 @@ export const TOOLS: ToolDef[] = [
   }),
   def({
     name: "price_check", label: "Kiểm tra giá chào",
-    description: "Kiểm tra một mức giá chào cho một sản lượng: so ngưỡng 304.400, giá khuyến nghị theo bậc và lãi gộp/kg tại giá đó.",
+    description: "Kiểm tra một mức giá chào cho một sản lượng: so ngưỡng 304.400, giá khuyến nghị theo bậc và số dư đảm phí/kg tại giá đó.",
     schema: z.object({ price: z.number().min(100_000).max(500_000), t_per_year: z.number().min(1).max(600) }),
     run: (_db, { price, t_per_year }) => ({ ...checkPrice(price, t_per_year), recommended: recommendPrice(t_per_year) }),
   }),

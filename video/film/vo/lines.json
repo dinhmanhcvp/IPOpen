@@ -1,0 +1,16 @@
+[
+  { "t": 0.7,  "key": "^sau mỗi",                  "text": "Sau mỗi vụ thu hoạch, lá dứa bị đốt bỏ — cùng với khoảng sáu mươi ba nghìn tấn xơ mỗi năm." },
+  { "t": 7.5,  "key": "^việt nam",                 "text": "Việt Nam có năm mươi hai nghìn héc-ta dứa. Vậy mà ngành dệt may vẫn nhập gần như toàn bộ bông." },
+  { "t": 13.6, "key": "^việt (fi|phai)",           "text": "Việt Phai-bơ có lời giải: xơ dứa bông hóa. Cơ học, không nước, không hóa chất. Đơn sáng chế đã công bố, đang thẩm định nội dung." },
+  { "t": 23.6, "key": "^chúng tôi",                "text": "Chúng tôi biến sáng chế ấy thành một chuỗi cung ứng có dữ liệu." },
+  { "t": 27.4, "key": "^(tách|taxer|text|tạch)",   "text": "Tách xơ thô ngay tại trạm hợp tác xã." },
+  { "t": 31.1, "key": "^dứa (tech|téc|tex|tếch)",  "text": "Dứa Téc Ô Ét. Mỗi ki-lô-gam xơ đều có hồ sơ lô." },
+  { "t": 34.8, "key": "^tại trạm",                 "text": "Tại trạm hợp tác xã: cân lá, trả tiền cho từng hộ, tạo lô xơ có mã Kiu A. Chạy được cả khi mất mạng." },
+  { "t": 42.0, "key": "^quét",                     "text": "Quét mã, khách hàng thấy ngay nguồn gốc, chất lượng và lượng Xê Ô Hai của từng thùng cúi." },
+  { "t": 49.6, "key": "^lô vượt",                  "text": "Lô vượt định mức? Hệ thống chỉ ra ngay công đoạn và nguyên nhân." },
+  { "t": 57.6, "key": "^hỏi",                      "text": "Hỏi trợ lý Ây Ai bằng tiếng Việt. Nhận câu trả lời bằng con số, có nguồn." },
+  { "t": 65.6, "key": "^(ai|ây) soạn",             "text": "Ây Ai soạn thư chào giá theo lô thật. Giám đốc duyệt, và mọi bước đều có nhật ký." },
+  { "t": 73.2, "key": "^(11|mười)",                "text": "Mười một màn hình. Một nguồn dữ liệu duy nhất: lô. Ây Ai gợi ý, con người quyết định." },
+  { "t": 80.8, "key": "^tự làm",                   "text": "Tự làm xơ thô tại hợp tác xã là đòn bẩy lợi nhuận. Hoàn vốn sau hai phẩy chín năm. Gọi vốn ba mươi tỷ, giải ngân theo mốc dữ liệu." },
+  { "t": 90.3, "key": "^dứa (tác|téc|tech|tex)",   "text": "Dứa Téc Hấp. Xơ dứa có hồ sơ, cho dệt may Việt Nam." }
+]

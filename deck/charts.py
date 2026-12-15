@@ -71,6 +71,8 @@ ref_vck = sum(ref.values())
 assert round(ref_vck) == round(Rref[1]["vck"]), "lệch model: biến phí/kg đối chứng"
 dt_vck = R[2]["vck"]  # 2029+: 60% tự làm
 gp_ref, gp_dt = rev_kg - ref_vck, rev_kg - dt_vck
+gp_50 = rev_kg - R[1]["vck"]  # 2028: tự làm 50%
+assert round(gp_50) == 74240 and round(gp_dt) == 84860, "lệch model: số dư đảm phí 50%/60%"
 
 
 def cost81():
@@ -81,8 +83,9 @@ def cost81():
     for name, v, c, tc in parts:
         w = v / ref_vck * W
         out.append(f'<rect x="{x + (2 if x else 0):.1f}" y="0" width="{w - (2 if x else 0):.1f}" height="64" rx="4" fill="{c}"/>')
-        if w > 260:
-            out.append(t(x + 22, 41, f"{vi(v)} đ · {v / ref_vck * 100:.0f}%", 24, tc, weight=600))
+        if name == "Xơ thô mua ngoài":  # nhãn gộp xơ thô + hao hụt: 306.800 = 95,6% (bảng hòa vốn của tác giả)
+            rl = ref["raw"] + ref["loss"]
+            out.append(t(x + 22, 41, f"{vi(rl)} đ · {vi(rl / ref_vck * 100, 1)}% xơ thô + hao hụt", 24, tc, weight=600))
         x += w
     lg = [("Xơ thô mua ngoài · 260.000", GOLDL), (f"Hao hụt · {vi(ref['loss'])}", "#5E9C86"), (f"Chế biến · {vi(PROC)}", "#9DB5AA")]
     lx = 0
@@ -93,17 +96,18 @@ def cost81():
 
 
 def gp():
-    W, H = 820, 250
+    W, H = 820, 300
     mx = 100000
-    rows = [("Mua 100% xơ thô", gp_ref, gp_ref / rev_kg, "#6F8F82"), ("DứaTex Hub · tự làm 60%", gp_dt, gp_dt / rev_kg, GOLDL)]
+    rows = [("Mua 100% xơ thô", gp_ref, gp_ref / rev_kg, "#6F8F82"), ("Tự làm 50% · năm 2028", gp_50, gp_50 / rev_kg, "#C9A65A"),
+            ("Tự làm 60% · từ 2029", gp_dt, gp_dt / rev_kg, GOLDL)]
     out = []
     for i, (name, v, m, c) in enumerate(rows):
-        y = 10 + i * 118
+        y = 6 + i * 98
         out.append(t(0, y + 18, name, 21, ON2))
         bw = v / mx * 560
         out.append(bar_h(0, y + 34, bw, 44, c))
         out.append(t(bw + 18, y + 68, f'{vi(v)} đ<tspan dx="18" font-size="21" font-weight="400" fill="{ON3}">biên {vi(m * 100, 1)}%</tspan>', 34, ON, weight=600))
-    return svg(W, H, "".join(out), "Lãi gộp mỗi kg cúi ghép: mua 100% xơ thô so với tự làm 60%")
+    return svg(W, H, "".join(out), "Số dư đảm phí mỗi kg cúi ghép: mua 100% xơ thô, tự làm 50% và 60%")
 
 
 def protect():
@@ -226,8 +230,8 @@ def funds():
     wa = a / (a + b) * W
     out = [f'<rect x="0" y="0" width="{wa - 2:.1f}" height="64" rx="4" fill="{GOLDL}"/>',
            f'<rect x="{wa + 2:.1f}" y="0" width="{W - wa - 2:.1f}" height="64" rx="4" fill="#2E6B5A"/>',
-           t(20, 41, "Đợt 1 · 5 tỷ", 24, FOREST, weight=600), t(wa + 24, 41, "Đợt 2 · 25 tỷ · chỉ giải ngân khi đạt 3 mốc", 24, ON, weight=600),
-           t(20, 104, "Q1/2027", 19, ON2), t(wa + 24, 104, "Q4/2027 · gói chuyển giao công nghệ + 16 hạng mục thiết bị VietFiber", 19, ON2)]
+           t(20, 41, "Đợt 1 · 5 tỷ", 24, FOREST, weight=600), t(wa + 24, 41, "Đợt 2 · 25 tỷ · chỉ giải ngân khi qua đủ 5 cổng", 24, ON, weight=600),
+           t(20, 104, "Q1/2027", 19, ON2), t(wa + 24, 104, "Q4/2027 · thiết bị nhà máy 45 t/tháng (16 hạng mục) + quyền khai thác công nghệ + đào tạo · trả theo nghiệm thu (đề xuất)", 19, ON2)]
     return svg(W, H, "".join(out), "Cơ cấu 30 tỷ đồng theo hai đợt")
 
 
@@ -255,4 +259,4 @@ if __name__ == "__main__":
             f.write_text(new, encoding="utf-8")
             n += 1
     print(f"Đã cập nhật biểu đồ trong {n} slide. NPV {npv / 1000:.1f} tỷ · IRR {irr * 100:.0f}% · hoàn vốn {pb:.1f} năm · "
-          f"lãi gộp/kg {vi(gp_ref)} → {vi(gp_dt)}")
+          f"số dư đảm phí/kg {vi(gp_ref)} → {vi(gp_dt)}")
