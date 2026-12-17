@@ -3,6 +3,10 @@
 Chạy (không cần mở Blender):
     python3 -m venv .venv-blender && .venv-blender/bin/pip install bpy   # Blender 5.x dạng module
     .venv-blender/bin/python art/build_journey_assets.py -- public/models/journey.glb [--render public/journey/poster.jpg]
+Hoặc bằng Blender cài sẵn (đã thử 4.5):
+    blender --background --python art/build_journey_assets.py -- public/models/journey.glb
+Kiểm tra cụm liền khối (mảnh rời, khe hở) + ảnh từng cụm:
+    blender --background --python art/inspect_glb.py -- public/models/journey.glb [--render out_dir]
 
 Mọi hình đều dựng bằng mã (tất định, seed 20301218) để sửa và dựng lại được:
   plant_*   cây dứa sau thu hoạch – 34 lá xếp theo góc vàng 137,5°, quả có mắt theo 8/13 vòng xoắn, chồi ngọn
@@ -18,7 +22,7 @@ import random
 import sys
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OUT = ARGS[0] if ARGS else "journey.glb"
@@ -198,29 +202,72 @@ lv, lf = leaf_strip(base=(-0.85, 0, 0), phi=0, pitch0=math.radians(10), length=1
 obj("leaf", lv, lf, MAT["leaf"])
 
 # ---------------- 3. Máy tách xơ (Phần 1 sáng chế) ----------------
+# Một cụm liền: mọi trục có ổ đỡ trên khung, khung đứng trên sàn, băng tải ôm hai trục,
+# lá nằm trên băng, xơ nằm trên máng ra, động cơ nối trục dao bằng đai.
 steel, belt, fib, green = Mesh(), Mesh(), Mesh(), Mesh()
-belt.add(*box((-0.55, 0, 0.30), (1.3, 0.36, 0.03)))
-for x in (-1.2, 0.1):
+RAIL_Y, PLATE_Y = 0.22, 0.245
+# Băng tải: vòng đai hình sân vận động ôm hai trục (tâm z 0.30, r 0.045)
+prof = [(-1.2 + 0.048 * math.cos(a), 0.30 + 0.048 * math.sin(a)) for a in [math.pi / 2 + math.pi * i / 12 for i in range(13)]]
+prof += [(0.1 + 0.048 * math.cos(a), 0.30 + 0.048 * math.sin(a)) for a in [-math.pi / 2 + math.pi * i / 12 for i in range(13)]]
+belt.add([Vector((x, y, z)) for y in (-0.18, 0.18) for x, z in prof], ring_faces(2, len(prof), closed=True))
+for x in (-1.2, 0.1):  # trục băng tải, hai đầu gác lên thanh ray
     steel.add(*cylinder((x, 0, 0.30), 0.045, 0.40, axis="y", segs=20))
-for x in (-1.15, -0.35, 0.05, 0.65, 0.95):
-    for y in (-0.21, 0.21):
-        steel.add(*box((x, y, 0.15), (0.04, 0.04, 0.30)))
-for z in (0.40, 0.255):  # cặp trục ép
+    steel.add(*cylinder((x, 0, 0.30), 0.015, 2 * RAIL_Y + 0.04, axis="y", segs=10))
+for y in (-RAIL_Y, RAIL_Y):
+    steel.add(*box((-0.53, y, 0.28), (1.42, 0.04, 0.04)))      # ray dọc băng tải, nối vào khung đầu máy
+    steel.add(*box((-0.53, y, 0.05), (1.42, 0.03, 0.03)))      # giằng dưới
+    for x in (-1.15, -0.55, 0.05):
+        steel.add(*box((x, y, 0.15), (0.04, 0.04, 0.30)))       # chân
+for x in (-1.15, -0.55, 0.05):
+    steel.add(*box((x, 0, 0.05), (0.03, 2 * RAIL_Y, 0.03)))    # giằng ngang
+# Khung đầu máy: hai khung bên (trụ + thanh) đỡ ổ trục ép và trục dao
+for y in (-PLATE_Y, PLATE_Y):
+    for x in (0.14, 0.80):
+        steel.add(*box((x, y, 0.21), (0.04, 0.02, 0.42)))
+    steel.add(*box((0.47, y, 0.42), (0.70, 0.02, 0.04)))       # thanh trên, đỡ ổ trục dao
+    steel.add(*box((0.47, y, 0.05), (0.70, 0.02, 0.04)))       # thanh dưới
+    for z in (0.40, 0.255):
+        steel.add(*box((0.20, y, z), (0.08, 0.03, 0.07)))       # ổ đỡ trục ép
+    steel.add(*box((0.55, y, 0.42), (0.10, 0.03, 0.09)))       # ổ đỡ trục dao
+for x in (0.14, 0.80):
+    steel.add(*box((x, 0, 0.05), (0.04, 2 * PLATE_Y, 0.03)))   # giằng ngang khung đầu
+for z in (0.40, 0.255):  # cặp trục ép, trục xuyên qua ổ
     steel.add(*cylinder((0.20, 0, z), 0.06, 0.42, axis="y", segs=24))
+    steel.add(*cylinder((0.20, 0, z), 0.018, 2 * PLATE_Y + 0.03, axis="y", segs=10))
 steel.add(*cylinder((0.55, 0, 0.42), 0.20, 0.44, axis="y", segs=40))  # trục dao
-for k in range(18):
+steel.add(*cylinder((0.55, -0.03, 0.42), 0.03, 0.60, axis="y", segs=12))  # trục chính, đầu trái mang puli
+for k in range(18):  # dao gắn trên trục
     a = 2 * math.pi * k / 18
     bx, bz = 0.55 + 0.215 * math.cos(a), 0.42 + 0.215 * math.sin(a)
     v, f = box((0, 0, 0), (0.06, 0.44, 0.018))
     rot = [Vector((p.x * math.cos(a) - p.z * math.sin(a) + bx, p.y, p.x * math.sin(a) + p.z * math.cos(a) + bz)) for p in v]
     steel.add(rot, f)
-steel.add(*box((0.55, 0, 0.71), (0.55, 0.48, 0.03)))  # nắp che
-for j in range(3):  # lá tươi trên băng tải
-    green.add(*leaf_strip(base=(-1.15 + 0.08 * j, -0.1 + 0.1 * j, 0.32), phi=rnd.uniform(-0.08, 0.08), pitch0=0.0,
-                          length=1.15, width=0.05, droop=0.0, twist=0.2, seg=20, channel=0.2))
-for k in range(46):  # chùm xơ thô ra khỏi máy
-    y0 = rnd.uniform(-0.17, 0.17)
-    path = [(0.8 + 0.6 * s, y0 * (1 + 0.6 * s), 0.38 - 0.22 * s * s + 0.015 * math.sin(9 * s + k)) for s in [i / 24 for i in range(25)]]
+# Nắp che nửa trụ, mép ngồi lên thanh trên của khung
+hood = [Vector((0.55 + 0.26 * math.cos(a), y, 0.42 + 0.26 * math.sin(a))) for y in (-0.255, 0.255) for a in [math.pi * i / 24 for i in range(25)]]
+steel.add(hood, ring_faces(2, 25))
+# Động cơ + đai truyền tới trục dao
+steel.add(*box((0.55, -0.33, 0.025), (0.22, 0.19, 0.05)))      # đế động cơ, chạm thanh dưới khung
+steel.add(*cylinder((0.55, -0.36, 0.12), 0.075, 0.12, axis="y", segs=24))
+steel.add(*cylinder((0.55, -0.285, 0.12), 0.012, 0.03, axis="y", segs=8))
+steel.add(*cylinder((0.55, -0.285, 0.12), 0.04, 0.025, axis="y", segs=20))   # puli động cơ
+steel.add(*cylinder((0.55, -0.31, 0.42), 0.07, 0.025, axis="y", segs=24))    # puli trục dao
+vbelt = [(0.55 + 0.075 * math.cos(a), -0.30, 0.42 + 0.075 * math.sin(a)) for a in [math.pi * i / 16 for i in range(17)]]
+vbelt += [(0.55 + 0.045 * math.cos(a), -0.30, 0.12 + 0.045 * math.sin(a)) for a in [math.pi + math.pi * i / 16 for i in range(17)]]
+belt.add(*tube(vbelt + vbelt[:1], 0.008, sides=6))
+# Máng ra xơ: từ dưới trục dao dốc xuống, gác lên khung đầu và một cặp chân
+chute_z = lambda x: 0.17 - (x - 0.62) * (0.09 / 0.78)
+cx = [0.62 + 0.78 * i / 12 for i in range(13)]
+tray = [Vector((x, y, chute_z(x) + h)) for x in cx for y, h in ((-PLATE_Y + 0.01, 0.05), (-0.2, 0), (0.2, 0), (PLATE_Y - 0.01, 0.05))]
+steel.add(tray, [(i * 4 + k, i * 4 + k + 1, i * 4 + k + 5, i * 4 + k + 4) for i in range(12) for k in range(3)])
+for y in (-0.21, 0.21):
+    steel.add(*box((1.32, y, chute_z(1.32) / 2), (0.04, 0.04, chute_z(1.32))))
+for j in range(3):  # lá tươi nằm trên mặt băng (z 0.348), ngọn lá đi vào khe trục ép
+    green.add(*leaf_strip(base=(-1.12 + 0.08 * j, -0.1 + 0.1 * j, 0.349), phi=rnd.uniform(-0.05, 0.05), pitch0=0.0,
+                          length=1.3 - 0.08 * j, width=0.05, droop=0.0, twist=0.0, seg=20, channel=0.2))
+for k in range(46):  # chùm xơ thô ra khỏi trục dao, nằm dọc theo máng
+    y0 = rnd.uniform(-0.15, 0.15)
+    path = [(0.62 + 0.78 * s, y0 * (1 + 0.3 * s), chute_z(0.62 + 0.78 * s) + 0.004 + 0.012 * abs(math.sin(9 * s + k)))
+            for s in [i / 24 for i in range(25)]]
     fib.add(*tube(path, 0.004, sides=4))
 obj("decort_steel", steel.v, steel.f, MAT["steel"])
 obj("decort_belt", belt.v, belt.f, MAT["belt"])
@@ -235,6 +282,10 @@ can.add(cv, cf)
 can.add(cv2, cf2)
 rim = [(0.345 * math.cos(2 * math.pi * k / 96), 0.345 * math.sin(2 * math.pi * k / 96), 0.9) for k in range(97)]
 can.add(*tube(rim, 0.014, sides=8))
+# Đáy nâng lò xo như thùng cúi thật: giữ cuộn cúi ở miệng thùng, lò xo đứng trên đáy thùng
+can.add(*cylinder((0, 0, 0.5425), 0.33, 0.015, segs=64))
+spring = [(0.24 * math.cos(i * 0.2), 0.24 * math.sin(i * 0.2), 0.035 + 0.5 * i / 400) for i in range(401)]
+can.add(*tube(spring, 0.012, sides=6))
 obj("can_body", can.v, can.f, MAT["can"])
 sliver_path = []
 steps = 2600
@@ -248,27 +299,46 @@ sv, sf = tube(sliver_path, 0.03, sides=6)
 obj("can_sliver", sv, sf, MAT["fibre"])
 
 # ---------------- 5. Búp sợi quấn chéo ----------------
-core_v, core_f = cylinder((0, 0, 0.36), 0.06, 0.74, segs=24, cap=False)
-obj("cone_core", core_v, core_f, MAT["paper"])
+# Lõi giấy hình côn (đáy r 0.06, đỉnh r 0.035); sợi quấn bắt đầu sát mặt lõi rồi dày dần ra ngoài
+core_r = lambda z: 0.06 - 0.025 * z / 0.74
+core_v = [Vector((core_r(z) * math.cos(2 * math.pi * k / 24), core_r(z) * math.sin(2 * math.pi * k / 24), z)) for z in (-0.01, 0.73) for k in range(24)]
+obj("cone_core", core_v, ring_faces(2, 24, closed=True), MAT["paper"])
 yarn_path = []
 for i in range(4200):
     s = i / 4200
     a = i * 0.21
     tri = abs(((i * 0.0062) % 2) - 1)  # đi lại lên xuống: quấn chéo
     z = 0.08 + 0.58 * tri
-    layer = 0.12 + 0.12 * s
-    r = 0.07 + layer * (1 - 0.6 * (z - 0.08) / 0.58)
+    outer = 0.31 - 0.144 * (z - 0.08) / 0.58  # vỏ ngoài búp sợi khi quấn đủ (giữ dáng cũ)
+    inner = core_r(z) + 0.006                 # vòng đầu tiên chạm lõi
+    r = inner + (outer - inner) * s
     yarn_path.append((r * math.cos(a), r * math.sin(a), z))
 yv, yf = tube(yarn_path, 0.006, sides=4)
 obj("cone_yarn", yv, yf, MAT["fibre"])
 
+# ---------------- Cụm: mỗi cụm một empty cha, gốc = tâm đáy cụm, đơn vị mét, xếp thành hàng ----------------
+# Tên node con giữ nguyên (stage.ts gọi getObjectByName); vị trí cụm không ảnh hưởng web vì stage.ts chuẩn hóa từng hình.
+ASSEMBLIES = {"plant": 0.0, "leaf": 2.2, "decort": 5.0, "can": 8.0, "cone": 9.4}
+for name, x in ASSEMBLIES.items():
+    kids = [o for o in list(scene.objects) if o.type == "MESH" and (o.name == name or o.name.startswith(name + "_"))]
+    pts = [v.co for o in kids for v in o.data.vertices]
+    base = Vector(((min(p.x for p in pts) + max(p.x for p in pts)) / 2, (min(p.y for p in pts) + max(p.y for p in pts)) / 2,
+                   min(p.z for p in pts)))
+    root = bpy.data.objects.new(name + "_asm" if name == "leaf" else name, None)
+    scene.collection.objects.link(root)
+    root.location = (x, 0, 0)
+    for o in kids:
+        o.data.transform(Matrix.Translation(-base))
+        o.parent = root
+
 # ---------------- Xuất GLB ----------------
+# Không xuất pháp tuyến: web chỉ lấy mẫu điểm trên bề mặt (MeshSurfaceSampler), bỏ normal giảm ~40% dung lượng.
 os.makedirs(os.path.dirname(os.path.abspath(OUT)), exist_ok=True)
 for o in scene.objects:
     o.select_set(True)
 bpy.ops.export_scene.gltf(filepath=os.path.abspath(OUT), export_format="GLB", use_selection=True, export_apply=True,
-                          export_yup=True, export_normals=True, export_texcoords=False, export_materials="EXPORT")
-print("GLB", OUT, os.path.getsize(OUT), "bytes;", {o.name: len(o.data.vertices) for o in scene.objects})
+                          export_yup=True, export_normals=False, export_texcoords=False, export_materials="EXPORT")
+print("GLB", OUT, os.path.getsize(OUT), "bytes;", {o.name: len(o.data.vertices) for o in scene.objects if o.type == "MESH"})
 
 # ---------------- Ảnh tĩnh (dự phòng khi máy không có WebGL) ----------------
 if RENDER:
