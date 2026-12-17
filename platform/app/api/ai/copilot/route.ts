@@ -3,7 +3,6 @@ import { askCopilot, type ChatTurn } from "@/lib/ai/copilot";
 import { cleanQuestion, MAX_QUESTION } from "@/lib/ai/guard";
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 120;
 
 export async function POST(req: Request) {
   const body = (await req.json().catch(() => ({}))) as { question?: unknown; history?: unknown };

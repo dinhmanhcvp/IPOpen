@@ -8,7 +8,9 @@ import fs from "node:fs";
 const require = createRequire(import.meta.url);
 const { chromium, devices } = require("playwright");
 const PORT = process.env.E2E_PORT || "3210";
-const BASE = `http://localhost:${PORT}`;
+// E2E_BASE: kiểm thử bản đã deploy (bỏ qua bật server cục bộ)
+const REMOTE = process.env.E2E_BASE?.replace(/\/$/, "");
+const BASE = REMOTE || `http://localhost:${PORT}`;
 // E2E_SHOTS: chụp ra thư mục khác khi OneDrive/trình quét khóa ảnh vừa ghi trong demo/screenshots
 const SHOTS = process.env.E2E_SHOTS || path.join(process.cwd(), "demo", "screenshots");
 fs.mkdirSync(SHOTS, { recursive: true });
@@ -16,10 +18,10 @@ fs.mkdirSync(SHOTS, { recursive: true });
 let failures = 0, passes = 0;
 const check = (cond, label) => { if (cond) { passes++; console.log("  ✓", label); } else { failures++; console.log("  ✗", label); } };
 
-const portBusy = await fetch(BASE).then(() => true, () => false);
+const portBusy = !REMOTE && await fetch(BASE).then(() => true, () => false);
 if (portBusy) { console.error(`Cổng ${PORT} đang bận – tắt server cũ hoặc đặt E2E_PORT khác.`); process.exit(2); }
 // chạy trực tiếp binary của next (không qua npx) để kill được tiến trình server
-const server = spawn(process.execPath, [require.resolve("next/dist/bin/next"), "start", "-p", PORT], { stdio: ["ignore", "ignore", "inherit"], env: { ...process.env, NODE_NO_WARNINGS: "1", DUATEX_AI_MODE: process.env.DUATEX_AI_MODE || "mock" } });
+const server = REMOTE ? null : spawn(process.execPath, [require.resolve("next/dist/bin/next"), "start", "-p", PORT], { stdio: ["ignore", "ignore", "inherit"], env: { ...process.env, NODE_NO_WARNINGS: "1", DUATEX_AI_MODE: process.env.DUATEX_AI_MODE || "mock" } });
 const ready = async () => { for (let i = 0; i < 60; i++) { try { if ((await fetch(BASE + "/api/lot/x")).status) return; } catch {} await new Promise((r) => setTimeout(r, 500)); } throw new Error("server không lên"); };
 
 try {
@@ -393,7 +395,7 @@ try {
   console.error(e);
 } finally {
   await fetch(BASE + "/api/reset", { method: "POST" }).catch(() => {});
-  server.kill("SIGTERM");
+  server?.kill("SIGTERM");
   console.log(`\n${passes} đạt, ${failures} lỗi`);
   process.exit(failures ? 1 : 0);
 }

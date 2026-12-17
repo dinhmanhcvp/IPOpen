@@ -5,6 +5,7 @@ import { SCHEMA } from "./schema";
 
 export type DB = DatabaseSync;
 
+// Vercel: DUATEX_DB=/tmp/... là riêng từng function; vercel.json để mọi route chung cấu hình nên Vercel gom chung một function (route nào khai maxDuration riêng sẽ bị tách → mất dữ liệu ghi).
 export function dbPath(): string {
   return process.env.DUATEX_DB || path.join(process.cwd(), "data", "duatex.db");
 }

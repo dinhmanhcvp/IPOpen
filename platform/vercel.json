@@ -1,0 +1,3 @@
+{
+  "functions": { "app/**/*": { "maxDuration": 120 } }
+}

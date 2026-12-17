@@ -3,7 +3,6 @@ import { askLot } from "@/lib/ai/lotQa";
 import { cleanQuestion } from "@/lib/ai/guard";
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 60;
 
 export async function POST(req: Request) {
   const b = (await req.json().catch(() => ({}))) as { code?: unknown; question?: unknown };

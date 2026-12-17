@@ -2,7 +2,6 @@ import { getDb } from "@/lib/db/client";
 import { draftOffer, type Lang } from "@/lib/ai/offer";
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 120;
 
 export async function POST(req: Request) {
   const b = (await req.json().catch(() => ({}))) as Record<string, unknown>;
