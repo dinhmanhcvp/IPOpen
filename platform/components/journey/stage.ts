@@ -25,7 +25,8 @@ const META: Record<TargetName, Meta> = {
   cone: { scale: 1.0, tiltX: 0.24, rotY: 0, spin: 0.3, x: 1.55, y: 0.18 },
 };
 
-type Cloud = { pos: Float32Array; col: Float32Array };
+type Fit = { c: THREE.Vector3; k: number };
+type Cloud = { pos: Float32Array; col: Float32Array; fit?: Fit };
 
 const col = (hex: string) => new THREE.Color(hex);
 const PAL = {
@@ -101,6 +102,9 @@ export class Stage {
   private geo = new THREE.BufferGeometry();
   private mat!: THREE.ShaderMaterial;
   private targets = new Map<TargetName, Cloud>();
+  /** Mô hình khối thật (từ glb) hiện khi dừng ở cảnh; hạt chỉ dùng cho đoạn chuyển cảnh. */
+  private solids = new Map<TargetName, { g: THREE.Group; mats: THREE.Material[] }>();
+  private solidShown: TargetName | null = null;
   private n: number;
   private seg = -1;
   private progress = 0;
@@ -121,6 +125,10 @@ export class Stage {
     this.n = opts.mobile ? 12_000 : 26_000;
     this.camera.position.set(0, 0.35, 7.2);
     this.scene.add(this.group);
+    this.scene.add(new THREE.HemisphereLight(0xf3ead2, 0x1a2a20, 1.6));
+    const key = new THREE.DirectionalLight(0xffffff, 2.2);
+    key.position.set(3, 4, 6);
+    this.scene.add(key);
     this.resize();
   }
 
@@ -155,6 +163,12 @@ export class Stage {
     this.targets.set("can", this.sample([{ m: mesh("can_body"), w: 0.3, pal: PAL.can }, { m: mesh("can_sliver"), w: 0.7, pal: PAL.fibre }], N, 2.4));
     this.targets.set("qr", this.qr());
     this.targets.set("cone", this.sample([{ m: mesh("cone_yarn"), w: 0.86, pal: PAL.fibre }, { m: mesh("cone_core"), w: 0.14, pal: PAL.paper }], N, 2.4));
+    const solid = (t: TargetName, names: string[]) => this.solid(t, names.map(mesh), this.targets.get(t)!.fit!);
+    solid("plant", ["plant_leaves", "plant_fruit", "plant_crown", "plant_stalk"]);
+    solid("leaf", ["leaf"]);
+    solid("decort", ["decort_steel", "decort_belt", "decort_leaves", "decort_fibre"]);
+    solid("can", ["can_body", "can_sliver"]);
+    solid("cone", ["cone_yarn", "cone_core"]);
     this.build();
     this.ready = true;
     this.start();
@@ -181,11 +195,26 @@ export class Stage {
         colr.set([c.r, c.g, c.b], i * 3);
       }
     });
-    normalize(pos, size);
+    const fit = normalize(pos, size);
     if (tint) for (let k = 0; k < n; k++) {
       v.fromArray(pos, k * 3); c.fromArray(colr, k * 3); tint(v, c); c.toArray(colr, k * 3);
     }
-    return { pos, col: colr };
+    return { pos, col: colr, fit };
+  }
+
+  /** Ghép các bộ phận thành một cụm khối, cùng phép chuẩn hóa với đám hạt để khớp vị trí khi chuyển. */
+  private solid(t: TargetName, meshes: THREE.Mesh[], fit: Fit) {
+    const g = new THREE.Group(), mats: THREE.Material[] = [];
+    for (const m of meshes) {
+      const geo = m.geometry.clone().applyMatrix4(m.matrixWorld).translate(-fit.c.x, -fit.c.y, -fit.c.z).scale(fit.k, fit.k, fit.k);
+      const mat = (m.material as THREE.Material).clone();
+      Object.assign(mat, { transparent: true, opacity: 0, side: THREE.DoubleSide });
+      mats.push(mat);
+      g.add(new THREE.Mesh(geo, mat));
+    }
+    g.visible = false;
+    this.group.add(g);
+    this.solids.set(t, { g, mats });
   }
 
   private field(plant: Cloud): Cloud {
@@ -328,7 +357,7 @@ export class Stage {
   }
 
   stats() {
-    return { ready: this.ready, frames: this.frames, segment: this.seg, progress: this.progress, target: TARGETS[Math.round(this.progress)], points: this.n };
+    return { ready: this.ready, frames: this.frames, segment: this.seg, progress: this.progress, target: TARGETS[Math.round(this.progress)], solid: this.solidShown, points: this.n };
   }
 
   private start() {
@@ -382,6 +411,16 @@ export class Stage {
     const s = lerp(A.scale, B.scale) * (mobile ? 0.62 : 1);
     this.group.scale.setScalar(s);
     this.group.position.set(mobile ? 0 : lerp(A.x, B.x), lerp(A.y, B.y) + (mobile ? 1.05 : 0), 0);
+    // gần đúng một cảnh có mô hình → hiện khối, mờ hạt; đang chuyển cảnh → chỉ hạt
+    const k = Math.round(P), near = TARGETS[k];
+    const w = this.intro < 1 ? 0 : this.opts.reduced ? 1 : 1 - smooth(0.05, 0.22, Math.abs(P - k));
+    for (const [name, { g, mats }] of this.solids) {
+      const o = name === near ? w : 0;
+      g.visible = o > 0.01;
+      for (const m of mats) { m.opacity = o; m.depthWrite = o > 0.6; }
+    }
+    this.solidShown = this.solids.has(near) && w > 0.5 ? near : null;
+    this.mat.uniforms.uAlpha.value = (this.opts.mobile ? 0.42 : 0.58) * (this.solids.has(near) ? 1 - 0.85 * w : 1);
     this.dust.rotation.y = time * 0.01;
     this.dust.position.y = Math.sin(time * 0.1) * 0.2;
     this.renderer.render(this.scene, this.camera);
@@ -391,6 +430,7 @@ export class Stage {
   dispose() {
     cancelAnimationFrame(this.raf);
     this.geo.dispose();
+    for (const { g, mats } of this.solids.values()) { g.traverse((o) => (o as THREE.Mesh).geometry?.dispose()); mats.forEach((m) => m.dispose()); }
     this.mat?.dispose();
     this.renderer.dispose();
   }
@@ -409,6 +449,7 @@ function normalize(pos: Float32Array, size: number) {
   for (let i = 0; i < pos.length; i += 3) {
     pos[i] = (pos[i] - c.x) * k; pos[i + 1] = (pos[i + 1] - c.y) * k; pos[i + 2] = (pos[i + 2] - c.z) * k;
   }
+  return { c, k };
 }
 const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const easeOut = (x: number) => 1 - Math.pow(1 - x, 3);
